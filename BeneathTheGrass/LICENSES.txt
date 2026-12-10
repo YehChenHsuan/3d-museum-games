@@ -1,0 +1,5 @@
+草葉之下 Beneath the Grass
+本專案的程式、幾何模型、材質紋理、介面與導覽內容均為本專案原創（第三方函式庫除外）。原創部分採 MIT 授權，Copyright (c) 2026 Beneath the Grass contributors。
+Three.js 0.180.0 與其 addons 採 MIT 授權。完整 MIT 許可條款及 Three.js 著作權聲明見隨附的 THREE-LICENSE.txt（原始套件位於 node_modules/three/LICENSE）。同一 MIT 許可條款亦適用於前述原創部分。
+開發工具 esbuild（MIT）、playwright-core（Apache-2.0）之授權隨 npm 套件提供。遊戲使用系統字型。
+

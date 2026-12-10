@@ -1,0 +1,30 @@
+# dependencies / caches
+node_modules/
+.npm-cache/
+# build output (CI rebuilds it)
+dist/
+_site/
+# secrets
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+secrets.*
+credentials*.json
+# local tooling / verification screenshots
+.serena/
+evidence/
+# OS / editor
+Thumbs.db
+.DS_Store
+*.log
+.vscode/
+.idea/
+# size guard
+*.zip
+*.mp4
+*.mov
+*.psd
+*.blend

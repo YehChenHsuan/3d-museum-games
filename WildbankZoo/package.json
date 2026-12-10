@@ -1,0 +1,14 @@
+{
+  "name": "wildbank-zoo",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "start": "node scripts/serve.mjs",
+    "test": "node --test tests/simulation.test.mjs",
+    "test:browser": "node scripts/browser-test.mjs"
+  },
+  "dependencies": { "three": "0.180.0" },
+  "devDependencies": { "esbuild": "0.25.12", "playwright-core": "1.56.1" }
+}
