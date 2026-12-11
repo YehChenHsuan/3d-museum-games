@@ -12,7 +12,7 @@ function voice(lang){const v=speechSynthesis.getVoices();return v.find(x=>x.lang
 export function runTour({script,api,shell,game=script.game}){
   const sig={stopped:false,list:[]},capture=params.has('capture'),useVoice=shell.settings.narration!==false&&!capture;
   const segs=script.segments.filter(s=>!s.game||s.game===game);
-  let audio=null;const mark=capture?marker():null;
+  let audio=null;const mark=capture&&!window.__frameCapture?marker():null;
   async function speak(seg){
     if(!useVoice)return;
     if(seg.audio){audio=new Audio(new URL(seg.audio,location.href));audio.volume=shell.settings.master;try{await audio.play();}catch{}return;}
@@ -30,6 +30,7 @@ export function runTour({script,api,shell,game=script.game}){
       speak(seg);window.__tourSeg=seg.id;
       await sleep(seg.dur*1000,sig);
     }
+    window.__tourDone=true;
   }
   const done=run();
   return {done,stop(){sig.stopped=true;sig.list.forEach(f=>f());try{speechSynthesis.cancel();}catch{}audio?.pause();}};

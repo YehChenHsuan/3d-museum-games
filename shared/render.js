@@ -60,6 +60,8 @@ export function createPipeline(renderer,scene,camera,settings,{bloom=.32,thresho
   }
   return {
     render(){
+      // 逐格錄影時，錄影程式只在要拍下的那一格才讓畫面重畫
+      if(globalThis.__skipRender)return;
       if(settings.quality!==applied)build();
       frames++;if(auto())adapt();
       // 陰影圖：精緻每格更新，其他等級隔一格更新一次
