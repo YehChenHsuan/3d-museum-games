@@ -233,6 +233,13 @@ body.locked .gx-cross{opacity:1}
   .gx-back{bottom:calc(14px + var(--sb))!important;left:calc(10px + var(--sl));font-size:16px!important;padding:10px 16px!important}
   .gx-specimen{top:calc(58px + var(--st));bottom:calc(96px + var(--sb));transform:none;max-height:none;overflow:auto;width:min(300px,38vw)}
 }
-/* 觀察時字幕不要壓住生物卡 */
-@media(max-width:600px){body:has(.gx-specimen) .gx-sub{top:calc(62px + var(--st));bottom:auto}}
-@media(max-height:500px) and (min-width:601px){body:has(.gx-specimen) .gx-sub{left:calc(12px + var(--sl));right:calc(min(300px,38vw) + 34px);transform:none;max-width:none}}
+/* 小螢幕（直式手機、矮螢幕）：觀察時不顯示介紹文字卡，只留生物名稱小標籤（語音照常唸，文字可到圖鑑看） */
+@media(max-width:600px),(max-height:500px){
+  .gx-zone{right:auto!important;max-width:calc(100vw - 20px)!important;padding:4px 12px 5px!important;border-width:3px!important;border-radius:16px!important}
+  .gx-zone .k,.gx-zone small{display:none!important}
+  .gx-zone strong{font-size:15px!important;line-height:1.35}
+  .gx-specimen{top:calc(52px + var(--st))!important;left:calc(8px + var(--sl))!important;right:auto!important;bottom:auto!important;transform:none!important;width:auto!important;max-width:calc(100vw - 20px);max-height:none!important;overflow:visible!important;padding:0!important;border-width:3px!important;border-radius:16px!important;box-shadow:0 4px 0 #0000001a!important}
+  .gx-specimen .k,.gx-specimen em,.gx-specimen p,.gx-specimen .gx-habit{display:none!important}
+  .gx-specimen h2{padding:5px 14px 6px!important;font-size:17px!important;text-shadow:0 2px 0 var(--leaf-d)}
+  body:has(.gx-specimen:not(.gx-hidden)) .gx-zone{visibility:hidden}
+}
