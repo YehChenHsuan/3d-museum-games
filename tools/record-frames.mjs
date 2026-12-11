@@ -15,7 +15,8 @@ const marks={fps:FPS,segments:[],parts:{}};
 const now=()=>n/FPS,log=(...a)=>console.log(`[${((Date.now()-t0)/1000).toFixed(0)}s f${n}]`,...a);
 async function open(url){
   const page=await ctx.newPage();page.on('pageerror',e=>console.error('pageerror',e.message));
-  await page.clock.install({time:new Date('2026-05-01T09:00:00')});
+  // install 之後時間仍會跟著真實時間走；立刻暫停，之後只靠 runFor 前進，拍照再慢畫面也不會跳格
+  await page.clock.install({time:new Date('2026-05-01T09:00:00')});await page.clock.pauseAt(new Date('2026-05-01T09:00:01'));
   await page.goto(url);
   const cdp=await ctx.newCDPSession(page);await cdp.send('Animation.enable');
   return {page,cdp};
