@@ -18,7 +18,7 @@ while(Date.now()<deadline){
   if(st.seg&&st.seg!==last){last=st.seg;marks.push({id:st.seg,t:(Date.now()-t0)/1000});console.log(st.seg,marks.at(-1).t);}
   if(st.done)break;await page.waitForTimeout(100);
 }
-await page.waitForTimeout(1500);
+await page.waitForTimeout(4000);
 const total=(Date.now()-t0)/1000;
 await ctx.close();await browser.close();
 const vid=(await readdir(out)).find(f=>f.endsWith('.webm'));await rename(out+'/'+vid,out+'/raw.webm');
