@@ -10,14 +10,17 @@ import {createShell,params,nextFrame} from '../../shared/shell.js';
 import {createPipeline} from '../../shared/render.js';
 import {createHabits} from '../../shared/habits.js';
 import {runTour} from '../../shared/tour.js';
+import {createVoice} from '../../shared/voice.js';
+import {createFlight} from '../../shared/flight.js';
+import {setupPointer} from '../../shared/pointer.js';
 const $=id=>document.getElementById(id),canvas=$('world'),on={};
-const EMBLEM='<svg viewBox="0 0 100 100"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3c8"/><stop offset="1" stop-color="#b8862f"/></linearGradient></defs><circle cx="50" cy="50" r="46" fill="#0b1610" stroke="url(#g)" stroke-width="3"/><circle cx="50" cy="50" r="39" fill="none" stroke="#e9c87755"/><path d="M50 18C72 30 76 58 50 82C24 58 28 30 50 18Z" fill="none" stroke="url(#g)" stroke-width="4"/><path d="M50 24V80M50 40L38 32M50 52L62 44M50 64L40 58" stroke="url(#g)" stroke-width="3" fill="none"/></svg>';
+const EMBLEM='<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#7ed957" stroke="#fff" stroke-width="6"/><path d="M50 16C74 30 78 58 50 84C22 58 26 30 50 16Z" fill="#c7f5a6"/><path d="M50 22V80M50 40L38 32M50 52L62 44M50 64L40 58" stroke="#46a82b" stroke-width="4" fill="none" stroke-linecap="round"/><ellipse cx="64" cy="70" rx="13" ry="10" fill="#ff5a5f" stroke="#fff" stroke-width="2"/><circle cx="60" cy="67" r="2.4" fill="#4a3320"/><circle cx="68" cy="73" r="2.4" fill="#4a3320"/><circle cx="53" cy="70" r="4" fill="#4a3320"/></svg>';
 const shell=createShell({
   id:'grass',title:'草葉之下',en:'BENEATH THE GRASS',zoneLabel:'HABITAT',emblem:EMBLEM,
   tagline:'縮小到一粒種子的高度，穿過露水與落葉、鑽進土壤深處，再從天光出口走向蕨坡、朽木與水塘。找出 36 種小生物，用對的方法和牠們互動。',
-  tips:['靠近生物時按 <b>E</b> 近距離觀察，再用 <b>1–7</b> 選工具和牠互動。','每種生物都有自己的習性：有的愛甜、有的怕碰、有的喜歡安靜。','選錯工具也沒關係，生物卡會給你一條線索。','按 <b>J</b> 打開圖鑑，看看還有哪些生物沒找到。'],
-  keys:'<span><span class="gx-key">W</span><span class="gx-key">A</span><span class="gx-key">S</span><span class="gx-key">D</span> 移動</span><span><span class="gx-key">Shift</span> 快跑</span><span><span class="gx-key">E</span> 觀察</span><span><span class="gx-key">J</span> 圖鑑</span><span><span class="gx-key">Esc</span> 選單</span>',
-  help:[['W A S D','移動'],['滑鼠 / 方向鍵','環顧'],['Shift','快跑'],['E','近距離觀察 / 返回'],['1 – 7','使用觀察工具'],['J','生物圖鑑'],['Esc','暫停選單'],['手把','左搖桿移動・右搖桿環顧・A 觀察・LB/RB 選工具・X 使用・Start 暫停']],
+  tips:['靠近生物時按 <b>E</b> 近距離觀察，再用 <b>1–7</b> 選工具和牠互動，按 <b>Esc</b> 結束觀察。','按<b>空白鍵</b>跳躍，連按兩次就能飛起來，從高處找生物。','每種生物都有自己的習性：有的愛甜、有的怕碰、有的喜歡安靜。','選錯工具也沒關係，生物卡會給你一條線索。','按 <b>J</b> 打開圖鑑，看看還有哪些生物沒找到。'],
+  keys:'<span><span class="gx-key">W</span><span class="gx-key">A</span><span class="gx-key">S</span><span class="gx-key">D</span> 移動</span><span><span class="gx-key">空白</span> 跳躍・連按兩次飛行</span><span><span class="gx-key">Shift</span> 快跑</span><span><span class="gx-key">E</span> 觀察</span><span><span class="gx-key">J</span> 圖鑑</span><span><span class="gx-key">Esc</span> 選單</span>',
+  help:[['W A S D','移動'],['滑鼠 / 方向鍵','環顧（先點一下畫面）'],['空白鍵','跳躍'],['連按兩次空白鍵','開始 / 結束飛行'],['飛行中 空白鍵 / Shift','上升 / 下降'],['Shift','快跑'],['E','近距離觀察'],['Esc 或 E','結束觀察'],['1 – 7','使用觀察工具'],['J','生物圖鑑'],['Esc（步行中）','暫停選單'],['手把','左搖桿移動・右搖桿環顧・A 觀察・Y 跳躍・LB/RB 選工具・X 使用・B 結束觀察']],
   helpNote:'沿著淡色的草籽前進。靠近生物時畫面下方會出現觀察提示。觀察後挑一樣工具：選對符合牠習性的東西，牠就會做出反應，圖鑑也會蓋上「習性」印章。進度會存在這台裝置上。',
   onHudAction:a=>on.hud?.(a),onPrompt:()=>on.prompt?.()
 });
@@ -25,7 +28,7 @@ function failure(e){$('error').textContent='3D 場景無法顯示。請在支援
 launch().catch(failure);
 async function launch(){
   shell.progress(.05,'建立渲染器…');await nextFrame();
-  const renderer=new T.WebGLRenderer({canvas,antialias:false,powerPreference:'high-performance'});
+  const renderer=new T.WebGLRenderer({canvas,antialias:(devicePixelRatio||1)<2,powerPreference:'high-performance'});
   renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;
   renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.13;
   const scene=new T.Scene(),camera=new T.PerspectiveCamera(63,1,.043,205);camera.rotation.order='YXZ';
@@ -54,7 +57,10 @@ async function launch(){
   try{found=new Set(JSON.parse(localStorage.getItem('grass-journal-v1')||'[]').filter(id=>sites.some(s=>s.id===id)));}catch{found=new Set();}
   const coarse=matchMedia('(pointer:coarse)').matches;
   const hints={'草根蟻徑':'沿草籽前行，留意螞蟻搬運的路線。','露葉草坡':'往前走進褐色落葉投下的陰影。','落葉底層':'循下坡走向前方的拱形根洞。','淺層根洞':'沿土壁前行，遠處的天光通向地表。','天光出口':'走過天光出口，找找閃亮的大蜘蛛網。','蕨影坡':'跟著蕨葉間的淡色草籽，朝倒下的樹幹走。','朽木廊':'穿過朽木中空的走廊，前方是季節水塘。','季節水塘':'沿著水邊前行，看看最後的蠑螈與家鼩。'};
-  const habits=createHabits({scene,camera,shell,tools,catalog:habitTable,sites,storageKey:'grass-habits-v1',getTarget:id=>targets[id],unit:.16,maxRoot:3.2});
+  const voice=createVoice(shell),speech={say:(k,t)=>{if(!auto)voice.say(k,t);},stop:()=>voice.stop()};
+  const habits=createHabits({scene,camera,shell,tools,catalog:habitTable,sites,storageKey:'grass-habits-v1',getTarget:id=>targets[id],unit:.16,maxRoot:3.2,voice:speech});
+  const flight=createFlight({jump:3.1,gravity:11,climb:2.6,maxAlt:()=>caveDepth(p.z)>.15?.3:7.5,onToggle:f=>{if(!auto)shell.toast(f?'飛行模式':'降落',f?'按住空白鍵上升、Shift 下降，連按兩次空白鍵降落。':'回到地面了。',{icon:f?'🕊':'⬇',kind:'info'});shell.sfx(f?'hop':'close');}});
+  let observeCount=0;
   shell.onBack=()=>leave();
   shell.onHabit=id=>{bonusReact(id);refreshStats();};
   const refreshStats=()=>shell.stats(found.size,sites.length,[...habits.done].filter(id=>sites.some(s=>s.id===id)).length);
@@ -84,37 +90,33 @@ async function launch(){
     const entries=[...sites].sort((a,b)=>b.z-a.z).map(s=>{const h=habits.info(s.id);return {id:s.id,name:s.name,latin:s.latin,zone:habitat(s.z),group:habitat(s.z),seen:found.has(s.id),habit:habits.done.has(s.id),habitName:h?.name};});
     shell.codex(entries,{title:'生物圖鑑',kicker:'FIELD CODEX',onGo:id=>{const s=sites.find(x=>x.id===id);if(!s)return;p.x=s.x*.35;p.z=s.z+1.6;yaw=Math.atan2(-(s.x-p.x),-(s.z-p.z));pitch=0;shell.closePanel();resume();}});
   }
-  function lock(){canvas.focus({preventScroll:true});if(!coarse&&!auto&&!document.pointerLockElement&&canvas.requestPointerLock){try{canvas.requestPointerLock()?.catch(()=>{});}catch{}}}
-  function unlock(){if(document.pointerLockElement===canvas)document.exitPointerLock();}
+  const ptr=setupPointer({canvas,coarse,active:()=>mode==='walk'&&!auto,look:(dx,dy)=>look(dx,dy),onLost:()=>pauseMenu()});
+  const lock=()=>{if(!auto)ptr.lock();},unlock=()=>ptr.unlock();
   function resume(){if(!begun)shell.banner('BENEATH THE GRASS',habitat(p.z));begun=true;mode='walk';keys.clear();shell.hideMenu();shell.closePanel?.();shell.showHud(true);$('touch').hidden=!coarse;lock();shell.audio.startMusic('grass');shell.audio.ambience('grass');}
   function returnFromFocus(){if(savedAngles){[yaw,pitch]=savedAngles;savedAngles=null;}focus=null;}
-  function observe(){if(mode!=='walk'||!closeSite)return;focus=closeSite;mode='observe';savedAngles=[yaw,pitch];keys.clear();
+  function observe(){if(mode!=='walk'||!closeSite)return;focus=closeSite;mode='observe';savedAngles=[yaw,pitch];keys.clear();if(!auto&&observeCount++<3)setTimeout(()=>shell.toast('結束觀察','按 Esc 或 E，或點左下角的「結束觀察」。',{icon:'✕',kind:'info'}),900);
     if(!found.has(focus.id)){found.add(focus.id);try{localStorage.setItem('grass-journal-v1',JSON.stringify([...found]));}catch{}shell.toast('新發現',focus.name,{icon:'👁'});shell.sfx('discover');}else shell.sfx('open');
     habits.show({...focus,zone:habitat(focus.z)});shell.prompt(null);shell.cross(false);refreshStats();unlock();$('touch').hidden=true;
   }
-  function leave(){if(mode!=='observe')return;returnFromFocus();habits.hide();shell.sfx('close');mode='walk';lock();$('touch').hidden=!coarse;}
+  function leave(byKey){if(mode!=='observe')return;returnFromFocus();habits.hide();shell.sfx('close');mode='walk';ptr.grace();if(byKey==='Escape'){if(!auto&&!coarse)shell.toast('繼續探索','點一下畫面就能再轉動視角。',{icon:'🖱',kind:'info'});}else lock();$('touch').hidden=!coarse;}
   on.hud=a=>{if(mode!=='walk'&&mode!=='observe')return;pauseMenu();if(a==='codex')openCodex();};
   on.prompt=observe;
-  document.addEventListener('pointerlockchange',()=>{if(mode==='walk'&&!document.pointerLockElement&&!coarse&&!auto)pauseMenu();});
   const sens=()=>shell.settings.sens,inv=()=>shell.settings.invertY?-1:1;
   function look(dx,dy){yaw-=dx*.0028*sens();pitch=clamp(pitch-dy*.00255*sens()*inv(),-1.3,1.3);}
-  document.addEventListener('mousemove',e=>{if(mode==='walk'&&document.pointerLockElement===canvas)look(e.movementX,e.movementY);});
-  canvas.addEventListener('pointerdown',e=>{if(mode==='walk'&&!document.pointerLockElement){if(!coarse)lock();drag=[e.clientX,e.clientY];canvas.setPointerCapture(e.pointerId);}});
-  canvas.addEventListener('pointermove',e=>{if(mode==='walk'&&drag&&!document.pointerLockElement){look(e.clientX-drag[0],e.clientY-drag[1]);drag=[e.clientX,e.clientY];}});
-  for(const name of ['pointerup','pointercancel','lostpointercapture'])canvas.addEventListener(name,()=>drag=null);
   for(const b of document.querySelectorAll('[data-key]')){
-    b.addEventListener('pointerdown',e=>{e.preventDefault();b.setPointerCapture(e.pointerId);keys.add(b.dataset.key);});
+    b.addEventListener('pointerdown',e=>{e.preventDefault();b.setPointerCapture(e.pointerId);keys.add(b.dataset.key);if(b.dataset.key==='Space'&&mode==='walk')flight.tap();});
     for(const n of ['pointerup','pointercancel','lostpointercapture'])b.addEventListener(n,()=>keys.delete(b.dataset.key));
   }
   document.addEventListener('keydown',e=>{
     if(auto){if(e.code==='Escape')stopTour();return;}
     if(shell.menuKey(e))return;
     if(mode==='pause'&&e.code==='Escape'&&!shell.panelOpen()){resume();return;}
-    if(mode==='observe'){if(!e.repeat&&(e.code==='KeyE'||e.code==='Escape')){leave();e.preventDefault();return;}if(habits.key(e.code))return;if(e.code==='KeyJ'){pauseMenu();openCodex();}return;}
+    if(mode==='observe'){if(!e.repeat&&(e.code==='KeyE'||e.code==='Escape')){leave(e.code);e.preventDefault();return;}if(habits.key(e.code))return;if(e.code==='KeyJ'){pauseMenu();openCodex();}return;}
     if(mode!=='walk')return;
     if(!e.repeat&&e.code==='KeyJ'){pauseMenu();openCodex();return;}
     if(!e.repeat&&e.code==='KeyE'){observe();return;}
-    if(e.code==='Escape'){pauseMenu();return;}
+    if(e.code==='Escape'){if(!ptr.inGrace())pauseMenu();return;}
+    if(e.code==='Space'){if(!e.repeat)flight.tap();keys.add('Space');e.preventDefault();return;}
     if(['KeyW','KeyA','KeyS','KeyD','ArrowLeft','ArrowRight','ArrowUp','ArrowDown','ShiftLeft','ShiftRight'].includes(e.code)){keys.add(e.code);e.preventDefault();}
   });
   document.addEventListener('keyup',e=>keys.delete(e.code));
@@ -127,19 +129,19 @@ async function launch(){
     if(shell.menuOpen()||shell.panelOpen()){
       if(edge('down'))shell.menuKey(fake('ArrowDown'));if(edge('up'))shell.menuKey(fake('ArrowUp'));
       if(edge('a'))shell.menuKey(fake('Enter'));if(edge('b')||edge('start')){if(shell.panelOpen())shell.closePanel();else if(mode==='pause')resume();}
-    }else if(mode==='walk'){if(edge('start'))pauseMenu();if(edge('a'))observe();yaw-=g.rx*dt*2.4*sens();pitch=clamp(pitch-g.ry*dt*1.8*sens()*inv(),-1.3,1.3);}
+    }else if(mode==='walk'){if(edge('start'))pauseMenu();if(edge('a'))observe();if(edge('y'))flight.tap();yaw-=g.rx*dt*2.4*sens();pitch=clamp(pitch-g.ry*dt*1.8*sens()*inv(),-1.3,1.3);}
     else if(mode==='observe'){if(edge('b'))leave();if(edge('rb'))habits.cycle(1);if(edge('lb'))habits.cycle(-1);if((edge('x')||edge('a'))&&habits.selected())habits.use(habits.selected());if(edge('start'))pauseMenu();}
     padPrev={...g};return mode==='walk'?g:null;
   }
   function walk(dt,g){
     const k=c=>Number(keys.has(c));yaw+=dt*1.5*(k('ArrowLeft')-k('ArrowRight'));pitch=clamp(pitch+dt*(k('ArrowUp')-k('ArrowDown')),-1.3,1.3);
     let f=k('KeyW')-k('KeyS'),r=k('KeyD')-k('KeyA');if(g){f-=g.ly;r+=g.lx;}
-    const run=keys.has('ShiftLeft')||keys.has('ShiftRight')||g?.run;
-    const d=dt*(run?4.45:2.55)/Math.max(1,Math.hypot(f,r));
+    const run=!flight.flying&&(keys.has('ShiftLeft')||keys.has('ShiftRight')||g?.run);
+    const d=dt*(flight.flying?4.8:run?4.45:2.55)/Math.max(1,Math.hypot(f,r));
     const dx=(-Math.sin(yaw)*f+Math.cos(yaw)*r)*d,dz=(-Math.cos(yaw)*f-Math.sin(yaw)*r)*d,x=p.x,z=p.z;
     const clear=(x,z)=>!world.solids.some(s=>Math.hypot(s.x-x,s.z-z)<s.r+.15);
     if(clear(p.x+dx,p.z))move(p,dx,0);if(clear(p.x,p.z+dz))move(p,0,dz);
-    gait+=Math.hypot(p.x-x,p.z-z);if(gait>stepAt){stepAt=gait+(run?.62:.5);shell.sfx('step');}
+    if(flight.grounded){gait+=Math.hypot(p.x-x,p.z-z);if(gait>stepAt){stepAt=gait+(run?.62:.5);shell.sfx('step');}}
   }
   // ---------- 旁白導覽的自動駕駛 ----------
   function autoStep(dt){
@@ -151,7 +153,8 @@ async function launch(){
   const api={
     begin(){resume();},
     walkTo(x,z,dur=4){if(mode==='observe')leave();auto.walk={x0:p.x,z0:p.z,x1:x,z1:z,dur,t:0};},
-    place(x,z,y=0){p.x=x;p.z=z;yaw=y;},
+    place(x,z,y=0){p.x=x;p.z=z;yaw=y;flight.reset();},
+    fly(on,alt,look){flight.set(on,alt);if(look!=null)pitch=look;},
     observe(id){if(mode==='observe')leave();closeSite=sites.find(s=>s.id===id);mode='walk';observe();},
     tool(id){habits.use(id);},
     leave(){leave();},
@@ -174,9 +177,10 @@ async function launch(){
     const dt=clamp((now-last)/1000,0,.12);last=now;t+=dt;
     const g=auto?null:pad(dt);
     if(auto)autoStep(dt);else if(mode==='walk')walk(dt,g);
+    const fy=mode==='walk'||mode==='observe'||auto?flight.update(dt,{up:keys.has('Space')||!!g?.y,down:keys.has('ShiftLeft')||keys.has('ShiftRight')}):flight.y;
     if(mode==='menu'&&!begun){yaw=.35*Math.sin(t*.07);pitch=.06+.04*Math.sin(t*.11);}
     targets=animals(t,p,mode==='observe'&&focus?.id==='ant');others(t,targets,p);beyond(t,p,targets);extra(t,targets);world.update(t);
-    camera.position.set(p.x,height(p.x,p.z)+.82+Math.sin(gait*5)*.015,p.z);
+    camera.position.set(p.x,height(p.x,p.z)+.82+fy+(fy>0?0:Math.sin(gait*5)*.015),p.z);
     const underground=caveDepth(p.z)/3.55;
     ambient.intensity=1.34-.53*underground;scene.fog.color.copy(surfaceFog).lerp(caveFog,underground*.96);scene.fog.density=.031+.018*underground;
     diffuse.position.copy(camera.position);diffuse.position.y+=.45;diffuse.intensity=1.0+3.8*underground;

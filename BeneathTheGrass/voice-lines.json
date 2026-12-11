@@ -1,0 +1,438 @@
+{
+ "lang": "zh-TW",
+ "note": "audio 為 null 時用瀏覽器 TTS 朗讀 text；填入音檔相對路徑（例如 voice/ant.mp3）就改播音檔。",
+ "lines": {
+  "intro:ant": {
+   "text": "搬運中的螞蟻。留意牠們交替抬起的六隻腳。有些工蟻用大顎銜住葉片，沿同伴走過的路線來回搬運。",
+   "audio": null
+  },
+  "habit:ant": {
+   "text": "成功了！螞蟻的習性是「循跡搬運」。工蟻聞到甜味後會留下氣味路徑，同伴跟著路線一起來搬運食物。",
+   "audio": null
+  },
+  "hint:ant": {
+   "text": "螞蟻好像沒有反應。小提示：螞蟻最愛甜甜的東西。",
+   "audio": null
+  },
+  "intro:beetle": {
+   "text": "葉面的七星瓢蟲。一道細縫把紅色鞘翅分成兩半。牠沿葉面緩緩爬行，越過葉脈時，腳也隨著葉面的坡度傾斜。",
+   "audio": null
+  },
+  "habit:beetle": {
+   "text": "成功了！七星瓢蟲的習性是「捕食蚜蟲」。七星瓢蟲是蚜蟲的天敵，一天可以吃掉好幾十隻蚜蟲。",
+   "audio": null
+  },
+  "hint:beetle": {
+   "text": "七星瓢蟲好像沒有反應。小提示：牠是農夫的好幫手，會吃小蟲。",
+   "audio": null
+  },
+  "intro:snail": {
+   "text": "落葉下的蝸牛。落葉遮住了直射的陽光。看牠以寬闊的腹足滑行，眼睛位於上方那一對較長的觸角末端。",
+   "audio": null
+  },
+  "habit:snail": {
+   "text": "成功了！陸生蝸牛的習性是「喜愛潮濕」。蝸牛需要濕潤才能分泌黏液滑行，下過雨後最活躍。",
+   "audio": null
+  },
+  "hint:snail": {
+   "text": "陸生蝸牛好像沒有反應。小提示：乾燥時牠會縮回殼裡。",
+   "audio": null
+  },
+  "intro:worm": {
+   "text": "根鬚間的蚯蚓。潮濕的土壁旁，一圈圈體節交替收縮、舒展。沿牠的身體看，可以找到比周圍稍寬、顏色較淡的環帶。",
+   "audio": null
+  },
+  "habit:worm": {
+   "text": "成功了！蚯蚓的習性是「雨後出洞」。土壤吸飽水後，蚯蚓會往上爬，用整個皮膚呼吸。",
+   "audio": null
+  },
+  "hint:worm": {
+   "text": "蚯蚓好像沒有反應。小提示：下雨天常在地面看到牠。",
+   "audio": null
+  },
+  "intro:spider": {
+   "text": "斑馬跳蛛。前排兩隻大眼朝向前方。跳蛛先伏低身體，再短跳一段並重新站穩。",
+   "audio": null
+  },
+  "habit:spider": {
+   "text": "成功了！斑馬跳蛛的習性是「跳躍捕獵」。跳蛛不結網，靠大眼睛鎖定獵物，再一躍撲上去。",
+   "audio": null
+  },
+  "hint:spider": {
+   "text": "斑馬跳蛛好像沒有反應。小提示：牠的大眼睛是用來找獵物的。",
+   "audio": null
+  },
+  "intro:dragonfly": {
+   "text": "杜松蜻蜓。積水上方有四片狹長透明翅。牠短暫懸停，再橫移到另一處水面。",
+   "audio": null
+  },
+  "habit:dragonfly": {
+   "text": "成功了！杜松蜻蜓的習性是「空中獵手」。蜻蜓在飛行中用腳圍成小籃子，直接在空中抓住小蟲。",
+   "audio": null
+  },
+  "hint:dragonfly": {
+   "text": "杜松蜻蜓好像沒有反應。小提示：牠在水面上巡邏找飛蟲。",
+   "audio": null
+  },
+  "intro:bee": {
+   "text": "西方蜜蜂。循白花尋找帶條紋的腹部。蜜蜂會在花旁振翅盤旋，再降到花心附近。",
+   "audio": null
+  },
+  "habit:bee": {
+   "text": "成功了！西方蜜蜂的習性是「採蜜傳粉」。蜜蜂吸食花蜜，身上的細毛同時沾滿花粉，幫植物傳粉。",
+   "audio": null
+  },
+  "hint:bee": {
+   "text": "西方蜜蜂好像沒有反應。小提示：牠整天在花朵間忙碌。",
+   "audio": null
+  },
+  "intro:butterfly": {
+   "text": "柑橘鳳蝶。淡黃與黑色的翅面一張一合，後翅拖著兩枚短尾。牠在花頂輕輕起落。",
+   "audio": null
+  },
+  "habit:butterfly": {
+   "text": "成功了！柑橘鳳蝶的習性是「虹吸花蜜」。鳳蝶把捲曲的口器伸直，像吸管一樣吸花蜜。",
+   "audio": null
+  },
+  "hint:butterfly": {
+   "text": "柑橘鳳蝶好像沒有反應。小提示：牠的口器像一條捲起的吸管。",
+   "audio": null
+  },
+  "intro:hopper": {
+   "text": "中華劍角蝗。綠色身軀細長，頭部像草尖。粗壯的後腿折起，再蹬地向前跳。",
+   "audio": null
+  },
+  "habit:hopper": {
+   "text": "成功了！中華劍角蝗的習性是「彈跳逃脫」。蝗蟲受到驚擾時，粗壯的後腿瞬間蹬地，一跳就是身長的十幾倍。",
+   "audio": null
+  },
+  "hint:hopper": {
+   "text": "中華劍角蝗好像沒有反應。小提示：看看牠粗壯的後腿。",
+   "audio": null
+  },
+  "intro:cricket": {
+   "text": "雙斑蟋蟀。兩條長觸鬚在落葉間探動。深褐色前翅略微抬起，彼此快速摩擦。",
+   "audio": null
+  },
+  "habit:cricket": {
+   "text": "成功了！雙斑蟋蟀的習性是「摩擦鳴唱」。雄蟋蟀在安靜的環境裡摩擦前翅發聲，用歌聲吸引雌蟲。",
+   "audio": null
+  },
+  "hint:cricket": {
+   "text": "雙斑蟋蟀好像沒有反應。小提示：牠只在覺得安全時才唱歌。",
+   "audio": null
+  },
+  "intro:woodlouse": {
+   "text": "普通球鼠婦。橢圓背部披著一道道灰色甲片。牠在潮濕的葉屑邊爬行，觸鬚不時掃地。",
+   "audio": null
+  },
+  "habit:woodlouse": {
+   "text": "成功了！普通球鼠婦的習性是「捲成球狀」。球鼠婦受到碰觸會把身體捲成一顆小球，用硬甲保護柔軟的腹部。",
+   "audio": null
+  },
+  "hint:woodlouse": {
+   "text": "普通球鼠婦好像沒有反應。小提示：牠有一個很有名的防身絕招。",
+   "audio": null
+  },
+  "intro:slug": {
+   "text": "灰庭蛞蝓。找找沒有外殼的軟身動物。背上的外套膜像小鞍，腹足以細微波動向前滑。",
+   "audio": null
+  },
+  "habit:slug": {
+   "text": "成功了！灰庭蛞蝓的習性是「啃食葉片」。蛞蝓用布滿小齒的齒舌刮食嫩葉，留下一道道痕跡。",
+   "audio": null
+  },
+  "hint:slug": {
+   "text": "灰庭蛞蝓好像沒有反應。小提示：牠喜歡新鮮的植物。",
+   "audio": null
+  },
+  "intro:millipede": {
+   "text": "紅褐圓馬陸。長長的圓筒形身體繞著根旁轉彎。體側兩排短腳以波浪般的順序擺動。",
+   "audio": null
+  },
+  "habit:millipede": {
+   "text": "成功了！紅褐圓馬陸的習性是「盤捲防禦」。馬陸被碰到時會把長長的身體盤成螺旋，保護頭部和腳。",
+   "audio": null
+  },
+  "hint:millipede": {
+   "text": "紅褐圓馬陸好像沒有反應。小提示：牠的防身方式和球鼠婦很像。",
+   "audio": null
+  },
+  "intro:springtail": {
+   "text": "帶紋跳蟲。留意土粒旁的微小斑紋。牠以腹面彈器迅速彈起，落地後收回彈器。",
+   "audio": null
+  },
+  "habit:springtail": {
+   "text": "成功了！帶紋跳蟲的習性是「彈器跳躍」。跳蟲腹部下的彈器猛然彈開，把身體彈到空中。",
+   "audio": null
+  },
+  "hint:springtail": {
+   "text": "帶紋跳蟲好像沒有反應。小提示：牠的名字已經告訴你答案。",
+   "audio": null
+  },
+  "intro:groundbeetle": {
+   "text": "粒步行蟲。青銅色鞘翅有縱向隆脊。步行蟲沿出口的土面疾走，停下再轉向。",
+   "audio": null
+  },
+  "habit:groundbeetle": {
+   "text": "成功了！粒步行蟲的習性是「夜間追獵」。步行蟲跑得很快，會在地面追捕小蟲和蛞蝓。",
+   "audio": null
+  },
+  "hint:groundbeetle": {
+   "text": "粒步行蟲好像沒有反應。小提示：牠是地面上的小獵人。",
+   "audio": null
+  },
+  "intro:mantis": {
+   "text": "中華大刀螳。三角形頭部左右張望，帶刺的捕捉足在胸前收折。",
+   "audio": null
+  },
+  "habit:mantis": {
+   "text": "成功了！中華大刀螳的習性是「伏擊捕捉」。螳螂靜靜等待，再用帶刺的捕捉足閃電般夾住獵物。",
+   "audio": null
+  },
+  "hint:mantis": {
+   "text": "中華大刀螳好像沒有反應。小提示：看看牠胸前那對帶刺的前腳。",
+   "audio": null
+  },
+  "intro:stick": {
+   "text": "越南竹節蟲。六條細長的腿橫跨枝條，身體隨草莖般的節奏緩緩擺動。",
+   "audio": null
+  },
+  "habit:stick": {
+   "text": "成功了！越南竹節蟲的習性是「擬態裝死」。竹節蟲受驚時會僵住不動，看起來就像一根樹枝。",
+   "audio": null
+  },
+  "hint:stick": {
+   "text": "越南竹節蟲好像沒有反應。小提示：牠最厲害的是「假裝自己不是蟲」。",
+   "audio": null
+  },
+  "intro:lacewing": {
+   "text": "普通草蛉。看金色眼睛與屋脊狀的透明翅；細密的綠色翅脈在光下特別清楚。",
+   "audio": null
+  },
+  "habit:lacewing": {
+   "text": "成功了！普通草蛉的習性是「夜間趨光」。草蛉多在夜晚活動，常被燈光吸引飛來。",
+   "audio": null
+  },
+  "hint:lacewing": {
+   "text": "普通草蛉好像沒有反應。小提示：牠是夜晚的訪客。",
+   "audio": null
+  },
+  "intro:hoverfly": {
+   "text": "長尾管蚜蠅。只有一對主要飛翼。牠先定點懸停，再突然橫移到下一朵花旁。",
+   "audio": null
+  },
+  "habit:hoverfly": {
+   "text": "成功了！長尾管蚜蠅的習性是「懸停訪花」。食蚜蠅能在空中定點懸停，再飛到花上吸蜜。",
+   "audio": null
+  },
+  "hint:hoverfly": {
+   "text": "長尾管蚜蠅好像沒有反應。小提示：牠長得像蜜蜂，也愛花。",
+   "audio": null
+  },
+  "intro:hawkmoth": {
+   "text": "紅天蛾。狹長的橄欖色翅上帶粉色斜紋，訪花時快速振翼。",
+   "audio": null
+  },
+  "habit:hawkmoth": {
+   "text": "成功了！紅天蛾的習性是「黃昏趨光」。天蛾在黃昏後活動，會被燈光吸引，也會快速振翅訪花。",
+   "audio": null
+  },
+  "hint:hawkmoth": {
+   "text": "紅天蛾好像沒有反應。小提示：牠在天黑以後才出門。",
+   "audio": null
+  },
+  "intro:earwig": {
+   "text": "歐洲蠼螋。注意尾端成對的彎鉗；牠繞過潮濕木屑時會把鉗子微微抬起。",
+   "audio": null
+  },
+  "habit:earwig": {
+   "text": "成功了！歐洲蠼螋的習性是「舉鉗威嚇」。蠼螋受到威脅時會把尾端的鉗子高高舉起嚇退敵人。",
+   "audio": null
+  },
+  "hint:earwig": {
+   "text": "歐洲蠼螋好像沒有反應。小提示：注意牠尾巴上的武器。",
+   "audio": null
+  },
+  "intro:stag": {
+   "text": "歐洲深山鍬形蟲。雄蟲的大顎像一對鹿角。沿腐木前行時，大顎會向兩側張開。",
+   "audio": null
+  },
+  "habit:stag": {
+   "text": "成功了！歐洲深山鍬形蟲的習性是「吸食樹液」。鍬形蟲用毛刷般的口器舔食樹幹流出的甜樹液。",
+   "audio": null
+  },
+  "hint:stag": {
+   "text": "歐洲深山鍬形蟲好像沒有反應。小提示：牠喜歡樹幹流出的甜汁。",
+   "audio": null
+  },
+  "intro:rhinoBeetle": {
+   "text": "獨角仙。分叉頭角從圓厚的鞘翅前伸出。牠抬起前身，在樹皮邊緣探路。",
+   "audio": null
+  },
+  "habit:rhinoBeetle": {
+   "text": "成功了！獨角仙的習性是「角力威嚇」。獨角仙被碰到時會抬起頭角，準備把對手挑開。",
+   "audio": null
+  },
+  "hint:rhinoBeetle": {
+   "text": "獨角仙好像沒有反應。小提示：雄蟲用頭上的角打架。",
+   "audio": null
+  },
+  "intro:shield": {
+   "text": "南方綠椿象。綠色盾形背部中央有一塊三角盾片，觸鬚交替探向前方。",
+   "audio": null
+  },
+  "habit:shield": {
+   "text": "成功了！南方綠椿象的習性是「釋放臭味」。椿象受驚時會從身體噴出難聞的氣味，讓天敵退避。",
+   "audio": null
+  },
+  "hint:shield": {
+   "text": "南方綠椿象好像沒有反應。小提示：牠也叫「臭蟲」。",
+   "audio": null
+  },
+  "intro:firefly": {
+   "text": "端黑螢。留意腹部末端：柔黃的光隨時間逐漸變亮，再漸漸熄下。",
+   "audio": null
+  },
+  "habit:firefly": {
+   "text": "成功了！端黑螢的習性是「閃光對話」。螢火蟲用腹部的光訊號互相溝通，看到同伴的光也會閃光回應。",
+   "audio": null
+  },
+  "hint:firefly": {
+   "text": "端黑螢好像沒有反應。小提示：黑暗中牠會用什麼「說話」？",
+   "audio": null
+  },
+  "intro:centipede": {
+   "text": "少棘蜈蚣。扁長的體節每側伸出一列腳，跨步波從頭端一路傳向尾端。",
+   "audio": null
+  },
+  "habit:centipede": {
+   "text": "成功了！少棘蜈蚣的習性是「快速獵食」。蜈蚣用第一對變成毒顎的腳快速抓住獵物。",
+   "audio": null
+  },
+  "hint:centipede": {
+   "text": "少棘蜈蚣好像沒有反應。小提示：牠是兇猛的肉食者。",
+   "audio": null
+  },
+  "intro:damselfly": {
+   "text": "青紋細蟌。細長青色腹部伸過水岸；停棲時兩對狹翅向背上收合。",
+   "audio": null
+  },
+  "habit:damselfly": {
+   "text": "成功了！青紋細蟌的習性是「水邊捕蟲」。豆娘停在水邊草莖上，看到小飛蟲就飛起捕捉。",
+   "audio": null
+  },
+  "hint:damselfly": {
+   "text": "青紋細蟌好像沒有反應。小提示：牠和蜻蜓是親戚。",
+   "audio": null
+  },
+  "intro:treefrog": {
+   "text": "日本樹蛙。腳趾末端的小吸盤貼住岸邊，淡色喉部隨呼吸鼓起。",
+   "audio": null
+  },
+  "habit:treefrog": {
+   "text": "成功了！日本樹蛙的習性是「雨夜鳴叫」。下雨後樹蛙會鼓起鳴囊大聲鳴叫，呼喚伴侶。",
+   "audio": null
+  },
+  "hint:treefrog": {
+   "text": "日本樹蛙好像沒有反應。小提示：牠最喜歡下雨天。",
+   "audio": null
+  },
+  "intro:newt": {
+   "text": "東方蠑螈。四條短腿貼著池岸，側扁的尾巴像波浪一樣彎向兩側。",
+   "audio": null
+  },
+  "habit:newt": {
+   "text": "成功了！東方蠑螈的習性是「水陸兩棲」。蠑螈的皮膚必須保持濕潤，水氣充足時才會出來活動。",
+   "audio": null
+  },
+  "hint:newt": {
+   "text": "東方蠑螈好像沒有反應。小提示：牠的皮膚怕乾。",
+   "audio": null
+  },
+  "intro:shrew": {
+   "text": "亞洲家鼩。尖長的吻與鬍鬚探過泥面，細尾巴跟著快速穿梭的身體擺動。",
+   "audio": null
+  },
+  "habit:shrew": {
+   "text": "成功了！亞洲家鼩的習性是「不停覓食」。家鼩新陳代謝很快，幾乎整天都在找蟲吃。",
+   "audio": null
+  },
+  "hint:shrew": {
+   "text": "亞洲家鼩好像沒有反應。小提示：牠肚子很容易餓。",
+   "audio": null
+  },
+  "intro:cicada": {
+   "text": "台灣熊蟬。牠緊抓著草莖，透明翅膀上有清楚的翅脈。雄蟬腹部下方的鳴器振動時，整個腹部都跟著共鳴。",
+   "audio": null
+  },
+  "habit:cicada": {
+   "text": "成功了！熊蟬的習性是「夏日合唱」。雄蟬用腹部的鳴器發出響亮蟬鳴，受到驚擾就會停止。",
+   "audio": null
+  },
+  "hint:cicada": {
+   "text": "熊蟬好像沒有反應。小提示：牠在安靜的時候最大聲。",
+   "audio": null
+  },
+  "intro:waterstrider": {
+   "text": "水面的水黽。牠用細長的中腳和後腳站在水面上，腳下壓出一個個小凹窩，卻不會沉下去。",
+   "audio": null
+  },
+  "habit:waterstrider": {
+   "text": "成功了！水黽的習性是「水面滑行」。水黽腳上的細毛不沾水，感覺到水面波紋就迅速滑走。",
+   "audio": null
+  },
+  "hint:waterstrider": {
+   "text": "水黽好像沒有反應。小提示：牠住在水面「上」。",
+   "audio": null
+  },
+  "intro:jewelbeetle": {
+   "text": "彩虹吉丁蟲。換個角度看，綠色的鞘翅會閃出金、紅、藍的光澤，兩側還有兩道紅紫色縱帶。",
+   "audio": null
+  },
+  "habit:jewelbeetle": {
+   "text": "成功了！吉丁蟲的習性是「結構色光澤」。吉丁蟲的鞘翅沒有色素，是微細構造反射光線形成金屬光澤。",
+   "audio": null
+  },
+  "hint:jewelbeetle": {
+   "text": "吉丁蟲好像沒有反應。小提示：有光照時牠最漂亮。",
+   "audio": null
+  },
+  "intro:caterpillar": {
+   "text": "柑橘鳳蝶幼蟲。胸部有一對像大眼睛的斑紋，是用來嚇唬小鳥的「假眼」。牠一節一節地收縮身體向前爬。",
+   "audio": null
+  },
+  "habit:caterpillar": {
+   "text": "成功了！鳳蝶幼蟲的習性是「伸出臭角」。鳳蝶幼蟲受驚時會從頭後伸出橘色的臭角並散發氣味。",
+   "audio": null
+  },
+  "hint:caterpillar": {
+   "text": "鳳蝶幼蟲好像沒有反應。小提示：碰碰看，牠有秘密武器。",
+   "audio": null
+  },
+  "intro:orbweaver": {
+   "text": "網中的人面蜘蛛。金黃色的大網在光下閃亮。牠倒掛在網中央，長腳上有黑黃相間的環紋。",
+   "audio": null
+  },
+  "habit:orbweaver": {
+   "text": "成功了！人面蜘蛛的習性是「網上捕獵」。人面蜘蛛感覺到網的震動，就迅速跑過去用絲把獵物包起來。",
+   "audio": null
+  },
+  "hint:orbweaver": {
+   "text": "人面蜘蛛好像沒有反應。小提示：牠靠網子的震動找獵物。",
+   "audio": null
+  },
+  "intro:longhorn": {
+   "text": "枝條上的星天牛。黑亮的鞘翅上散布白色斑點，觸角比身體還長，一節黑一節藍白。",
+   "audio": null
+  },
+  "habit:longhorn": {
+   "text": "成功了！星天牛的習性是「啃食枝葉」。星天牛用強壯的大顎啃食嫩枝和葉片。",
+   "audio": null
+  },
+  "hint:longhorn": {
+   "text": "星天牛好像沒有反應。小提示：牠是吃植物的甲蟲。",
+   "audio": null
+  }
+ }
+}

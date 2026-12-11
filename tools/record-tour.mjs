@@ -6,7 +6,7 @@ const [url='http://127.0.0.1:8080/',out='out']=process.argv.slice(2);
 await mkdir(out,{recursive:true});
 const browser=await chromium.launch({args:['--enable-unsafe-swiftshader','--use-angle=swiftshader','--ignore-gpu-blocklist','--autoplay-policy=no-user-gesture-required']});
 const ctx=await browser.newContext({viewport:{width:1280,height:720},deviceScaleFactor:1,recordVideo:{dir:out,size:{width:1280,height:720}}});
-await ctx.addInitScript(()=>{try{localStorage.setItem('museum-settings-v1',JSON.stringify({quality:'medium',narration:false,subtitles:true}));}catch{}});
+await ctx.addInitScript(()=>{try{localStorage.setItem('museum-settings-v1',JSON.stringify({v:2,quality:'high',narration:false,subtitles:true}));}catch{}});
 const page=await ctx.newPage();const t0=Date.now();const marks=[];let last=null;
 page.on('pageerror',e=>console.error('pageerror',e.message));
 await page.goto(url+'?capture');

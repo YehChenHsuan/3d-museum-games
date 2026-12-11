@@ -6,7 +6,8 @@
   "segments": [
     {"id":"g01","dur":5.5,"actions":[["place",0,13.6,0],["begin"]],"text":"歡迎來到草葉之下。在這裡，你只有一粒種子那麼大。","audio":null},
     {"id":"g02","dur":5,"actions":[["walkTo",-1.1,11.2,4.6]],"text":"沿著淡色的草籽前進，草根間的螞蟻正忙著搬運食物。","audio":null},
-    {"id":"g03","dur":4.5,"actions":[["observe","ant"]],"text":"靠近生物按下 E，就能近距離觀察牠。","audio":null},
+    {"id":"g02b","dur":5.5,"actions":[["fly",true,5,-0.6]],"text":"按兩下空白鍵就能飛起來，從高處看看整片草地。再按一下 Shift 就會慢慢降落。","audio":null},
+    {"id":"g03","dur":4.5,"actions":[["fly",false,0],["observe","ant"]],"text":"靠近生物按下 E，就能近距離觀察牠。","audio":null},
     {"id":"g04","dur":5,"actions":[["tool","nectar"]],"text":"每種生物都有自己的習性。螞蟻愛甜，送上一滴花蜜，牠就靠過來了。","audio":null},
     {"id":"g05","dur":5,"actions":[["place",-1.5,14.1,0.6],["observe","cicada"]],"text":"草莖上停著台灣熊蟬。牠很怕吵，一有動靜就不唱了。","audio":null},
     {"id":"g06","dur":5,"actions":[["tool","still"]],"text":"選擇靜候，安靜等一下，牠就放聲鳴唱。","audio":null},

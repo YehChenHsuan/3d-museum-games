@@ -1,21 +1,40 @@
-// 畫面管線：依「畫面品質」設定切換解析度、陰影與柔光後製
+// 畫面管線：依「畫面品質」切換解析度、陰影與柔光後製。
+// 預設「自動」：先依顯示卡猜一個等級，遊戲中持續量測每格時間，
+// 太慢就自動降低解析度，仍然太慢再關掉陰影；有餘裕時再慢慢把解析度調回來。
 import * as T from 'three';
 import {EffectComposer} from 'three/addons/postprocessing/EffectComposer.js';
 import {RenderPass} from 'three/addons/postprocessing/RenderPass.js';
 import {UnrealBloomPass} from 'three/addons/postprocessing/UnrealBloomPass.js';
 import {OutputPass} from 'three/addons/postprocessing/OutputPass.js';
+const LEVELS=['low','medium','high'];
+function guessLevel(renderer){
+  try{
+    const gl=renderer.getContext(),ext=gl.getExtension('WEBGL_debug_renderer_info');
+    const name=(ext?gl.getParameter(ext.UNMASKED_RENDERER_WEBGL):gl.getParameter(gl.RENDERER))||'';
+    if(/swiftshader|llvmpipe|software|mali|adreno|powervr|videocore/i.test(name))return 'low';
+    if(/nvidia|geforce|rtx|radeon rx|apple m\d/i.test(name)&&(navigator.hardwareConcurrency||4)>=6)return 'high';
+  }catch{}
+  if((navigator.deviceMemory||8)<=4||matchMedia('(pointer:coarse)').matches)return 'low';
+  return 'medium';
+}
 export function createPipeline(renderer,scene,camera,settings,{bloom=.32,threshold=.86}={}){
-  let composer=null,bloomPass=null,quality=null;
+  let composer=null,bloomPass=null,applied=null,level=null,scale=1,frames=0;
+  const auto=()=>settings.quality==='auto'||!LEVELS.includes(settings.quality);
+  let autoLevel=guessLevel(renderer);
+  const lights=[];scene.traverse(o=>{if(o.isDirectionalLight&&o.castShadow)lights.push(o);});
   function build(){
-    quality=settings.quality;
-    const ratio=Math.min(devicePixelRatio||1,quality==='high'?2:quality==='medium'?1.5:1);
-    renderer.setPixelRatio(ratio);
-    const shadows=quality!=='low';
+    applied=settings.quality;level=auto()?autoLevel:settings.quality;
+    const max=level==='high'?2:level==='medium'?1.25:.9;
+    renderer.setPixelRatio(Math.min(devicePixelRatio||1,max)*(auto()?scale:1));
+    const shadows=level!=='low';
+    renderer.shadowMap.type=level==='high'?T.PCFSoftShadowMap:T.PCFShadowMap;
+    for(const l of lights){const want=level==='high'?2048:1024;if(l.shadow.mapSize.x!==want){l.shadow.mapSize.set(want,want);l.shadow.map?.dispose();l.shadow.map=null;}}
     if(renderer.shadowMap.enabled!==shadows){renderer.shadowMap.enabled=shadows;scene.traverse(o=>{if(o.material)for(const m of [].concat(o.material))m.needsUpdate=true;});}
+    renderer.shadowMap.autoUpdate=false;renderer.shadowMap.needsUpdate=true;
     composer?.dispose?.();composer=null;
-    if(quality!=='low'){
+    if(level==='high'){
       const size=renderer.getDrawingBufferSize(new T.Vector2());
-      const target=new T.WebGLRenderTarget(size.x,size.y,{type:T.HalfFloatType,samples:quality==='high'?4:2});
+      const target=new T.WebGLRenderTarget(size.x,size.y,{type:T.HalfFloatType,samples:4});
       composer=new EffectComposer(renderer,target);composer.addPass(new RenderPass(scene,camera));
       bloomPass=new UnrealBloomPass(new T.Vector2(size.x,size.y),bloom,.55,threshold);composer.addPass(bloomPass);
       composer.addPass(new OutputPass());
@@ -28,7 +47,27 @@ export function createPipeline(renderer,scene,camera,settings,{bloom=.32,thresho
   }
   addEventListener('resize',resize);
   build();
-  return {render(){if(settings.quality!==quality)build();if(composer)composer.render();else renderer.render(scene,camera);},resize,get bloom(){return bloomPass;}};
+  // 自動調整：以最近 1.5 秒的平均每格時間判斷
+  let last=performance.now(),acc=0,n=0,good=0;
+  function adapt(){
+    const now=performance.now(),dt=now-last;last=now;if(dt>250||document.hidden)return;acc+=dt;n++;
+    if(acc<1500)return;const avg=acc/n;acc=0;n=0;
+    if(avg>26){good=0;
+      if(scale>.6){scale=Math.max(.6,scale-.15);build();}
+      else{const i=LEVELS.indexOf(autoLevel);if(i>0){autoLevel=LEVELS[i-1];scale=1;build();}}
+    }else if(avg<18.5){if(++good>=3&&scale<1){good=0;scale=Math.min(1,scale+.1);build();}}
+    else good=0;
+  }
+  return {
+    render(){
+      if(settings.quality!==applied)build();
+      frames++;if(auto())adapt();
+      // 陰影圖：精緻每格更新，其他等級隔一格更新一次
+      if(renderer.shadowMap.enabled&&(level==='high'||frames%2===0))renderer.shadowMap.needsUpdate=true;
+      if(composer)composer.render();else renderer.render(scene,camera);
+    },
+    resize,get bloom(){return bloomPass;},get level(){return level;},get scale(){return scale;}
+  };
 }
 // 柔細的毛流/表皮微凹凸貼圖（程式生成）
 let micro=null;

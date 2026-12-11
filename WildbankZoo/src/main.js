@@ -10,16 +10,19 @@ import {createShell,params,nextFrame} from '../../shared/shell.js';
 import {createPipeline} from '../../shared/render.js';
 import {createHabits} from '../../shared/habits.js';
 import {runTour} from '../../shared/tour.js';
+import {createVoice} from '../../shared/voice.js';
+import {createFlight} from '../../shared/flight.js';
+import {setupPointer} from '../../shared/pointer.js';
 const exhibits=[...sites,...southSites,...eastSites];
 const $=id=>document.getElementById(id),canvas=$('world'),on={};
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
-const EMBLEM='<svg viewBox="0 0 100 100"><defs><linearGradient id="z" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3c8"/><stop offset="1" stop-color="#b8862f"/></linearGradient></defs><circle cx="50" cy="50" r="46" fill="#10180f" stroke="url(#z)" stroke-width="3"/><circle cx="50" cy="50" r="39" fill="none" stroke="#e9c87755"/><path d="M20 70Q34 50 50 64Q66 50 80 70" fill="none" stroke="url(#z)" stroke-width="4"/><path d="M58 24L62 46L70 44L64 64M56 30L48 34" stroke="url(#z)" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="34" cy="38" r="9" fill="none" stroke="url(#z)" stroke-width="3"/></svg>';
+const EMBLEM='<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#ffd23f" stroke="#fff" stroke-width="6"/><circle cx="50" cy="56" r="22" fill="#f2b84b"/><circle cx="34" cy="34" r="9" fill="#f2b84b"/><circle cx="66" cy="34" r="9" fill="#f2b84b"/><circle cx="34" cy="34" r="4" fill="#ffe7b0"/><circle cx="66" cy="34" r="4" fill="#ffe7b0"/><circle cx="42" cy="52" r="3.5" fill="#4a3320"/><circle cx="58" cy="52" r="3.5" fill="#4a3320"/><ellipse cx="50" cy="62" rx="5" ry="3.5" fill="#4a3320"/><circle cx="36" cy="62" r="4" fill="#ff8fbf" opacity=".7"/><circle cx="64" cy="62" r="4" fill="#ff8fbf" opacity=".7"/></svg>';
 const shell=createShell({
   id:'zoo',title:'野岸動物園',en:'WILDBANK ZOO',zoneLabel:'EXHIBIT',emblem:EMBLEM,
   tagline:'沿著木棧道走過草原、獅岩丘、熱帶林與極地冰原。觀察 36 種動物，學會用牠們喜歡的方式互動。',
-  tips:['面向動物時按 <b>E</b> 拿起望遠鏡觀察，再用 <b>1–7</b> 選保育員工具。','大象愛玩水、孔雀愛被注意、鱷魚要耐心等。','按 <b>M</b> 打開園區地圖，可以直接傳送到任何展區。','全新的「高山與極地」展區在東棧道的最深處。'],
-  keys:'<span><span class="gx-key">W</span><span class="gx-key">A</span><span class="gx-key">S</span><span class="gx-key">D</span> 移動</span><span><span class="gx-key">E</span> 觀察</span><span><span class="gx-key">J</span> 圖鑑</span><span><span class="gx-key">M</span> 地圖</span><span><span class="gx-key">Esc</span> 選單</span>',
-  help:[['W A S D','移動'],['滑鼠 / 方向鍵','環顧'],['Shift','快走'],['E','望遠鏡觀察 / 返回'],['1 – 7','使用保育員工具'],['J','動物圖鑑'],['M','園區地圖'],['Esc','暫停選單'],['手把','左搖桿移動・右搖桿環顧・A 觀察・LB/RB 選工具・X 使用・Start 暫停']],
+  tips:['面向動物時按 <b>E</b> 拿起望遠鏡觀察，再用 <b>1–7</b> 選保育員工具，按 <b>Esc</b> 結束觀察。','連按兩次<b>空白鍵</b>就能飛到空中，俯瞰整個展區。','大象愛玩水、孔雀愛被注意、鱷魚要耐心等。','按 <b>M</b> 打開園區地圖，可以直接傳送到任何展區。','全新的「高山與極地」展區在東棧道的最深處。'],
+  keys:'<span><span class="gx-key">W</span><span class="gx-key">A</span><span class="gx-key">S</span><span class="gx-key">D</span> 移動</span><span><span class="gx-key">空白</span> 跳躍・連按兩次飛行</span><span><span class="gx-key">E</span> 觀察</span><span><span class="gx-key">J</span> 圖鑑</span><span><span class="gx-key">M</span> 地圖</span><span><span class="gx-key">Esc</span> 選單</span>',
+  help:[['W A S D','移動'],['滑鼠 / 方向鍵','環顧（先點一下畫面）'],['空白鍵','跳躍'],['連按兩次空白鍵','開始 / 結束飛行'],['飛行中 空白鍵 / Shift','上升 / 下降'],['Shift','快走'],['E','望遠鏡觀察'],['Esc 或 E','結束觀察'],['1 – 7','使用保育員工具'],['J','動物圖鑑'],['M','園區地圖'],['Esc（步行中）','暫停選單'],['手把','左搖桿移動・右搖桿環顧・A 觀察・Y 跳躍・LB/RB 選工具・X 使用・B 結束觀察']],
   helpNote:'面向展區、畫面下方出現提示時按 E 觀察。每種動物都有自己喜歡的互動方式：選對工具，牠會做出特別的反應，圖鑑也會蓋上「習性」印章。',
   onHudAction:a=>on.hud?.(a),onPrompt:()=>on.prompt?.()
 });
@@ -27,7 +30,7 @@ function fail(e){$('error').hidden=false;$('error').textContent='無法顯示 3D
 start().catch(fail);
 async function start(){
   shell.progress(.05,'建立渲染器…');await nextFrame();
-  const renderer=new T.WebGLRenderer({canvas,antialias:false,powerPreference:'high-performance'});
+  const renderer=new T.WebGLRenderer({canvas,antialias:(devicePixelRatio||1)<2,powerPreference:'high-performance'});
   renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;
   renderer.outputColorSpace=T.SRGBColorSpace;renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.1;
   const scene=new T.Scene();scene.fog=new T.FogExp2('#d9c7a0',.0072);
@@ -57,7 +60,10 @@ async function start(){
   }
   const tv=new T.Vector3(),getTarget=id=>{const s=exhibits.find(e=>e.id===id),t=s&&targetOf(s);return t?tv.set(t.x,t.y,t.z):null;};
   const span={giraffe:6,elephant:5.5,zebra:3.4,rhino:4.2,hippo:4,lion:3.6,ostrich:3.4,cheetah:3,flamingo:2.6,meerkat:1.4,bison:4,moose:4.4,camel:4.4,okapi:3.6,panda:3,peafowl:3.6,croc:4,arcticfox:1.4,puffin:1,snowleopard:2.6,redpanda:2,lemur:2.2,otter:1.8,penguin:1.6,koala:2,kangaroo:2.6,polarbear:3.6,reindeer:3.6,alpaca:3};
-  const habits=createHabits({scene,camera,shell,tools,catalog:habitTable,sites:exhibits,storageKey:'zoo-habits-v1',getTarget,unit:.55,maxRoot:8});
+  const voice=createVoice(shell),speech={say:(k,t)=>{if(!auto)voice.say(k,t);},stop:()=>voice.stop()};
+  const habits=createHabits({scene,camera,shell,tools,catalog:habitTable,sites:exhibits,storageKey:'zoo-habits-v1',getTarget,unit:.55,maxRoot:8,voice:speech});
+  const flight=createFlight({jump:4.4,gravity:10,climb:6,maxAlt:()=>24,onToggle:f=>{if(!auto)shell.toast(f?'飛行模式':'降落',f?'按住空白鍵上升、Shift 下降，連按兩次空白鍵降落。':'回到棧道上了。',{icon:f?'🕊':'⬇',kind:'info'});shell.sfx(f?'hop':'close');}});
+  let observeCount=0;
   shell.onBack=()=>leave();
   const refresh=()=>shell.stats(seen.size,exhibits.length,[...habits.done].filter(id=>exhibits.some(s=>s.id===id)).length);
   shell.onHabit=()=>refresh();
@@ -95,44 +101,39 @@ async function start(){
   }
   function openMap(){
     const W=720,H=250,sx=x=>14+(x+52)*(W-28)/256,sz=z=>14+(z+34)*2.85;
-    const b=document.createElement('div');b.innerHTML=`<canvas width="${W}" height="${H}" style="width:100%;border:1px solid #e9c87755;border-radius:3px;background:#1d2a20"></canvas><p style="margin:10px 0 0;color:var(--muted);font-size:13px">◆ 點一下地圖上的展區，就能直接前往。金色箭頭是你的位置。</p>`;
+    const b=document.createElement('div');b.innerHTML=`<canvas width="${W}" height="${H}" style="width:100%;border:5px solid #fff;border-radius:22px;background:#bfe6ff;box-shadow:0 5px 0 #0000001a"></canvas><p style="margin:10px 0 0;color:var(--muted);font-size:13px">★ 點一下地圖上的展區，就能直接前往。黃色箭頭是你的位置。</p>`;
     const c=b.querySelector('canvas'),x=c.getContext('2d');
-    x.fillStyle='#24331f';x.fillRect(0,0,W,H);
+    x.fillStyle='#bfe6ff';x.fillRect(0,0,W,H);
     const zones=[];
-    for(const s of sites){x.fillStyle='#5b6b3e';x.fillRect(sx(s.center-14.5),sz(-28),sx(s.center+14.5)-sx(s.center-14.5),sz(4)-sz(-28));zones.push([s,sx(s.center),sz(-12)]);}
-    for(const s of southSites){x.fillStyle='#6d6a42';x.fillRect(sx(s.center-6.8),sz(14),sx(s.center+6.8)-sx(s.center-6.8),sz(33)-sz(14));zones.push([s,sx(s.center),sz(23)]);}
-    const rc=['#4f6a3c','#7a6a3f','#3f6a3a','#3f6a5e','#5f625a','#8a9aa0'];
+    for(const s of sites){x.fillStyle='#9ee07a';x.fillRect(sx(s.center-14.5),sz(-28),sx(s.center+14.5)-sx(s.center-14.5),sz(4)-sz(-28));zones.push([s,sx(s.center),sz(-12)]);}
+    for(const s of southSites){x.fillStyle='#f7d27a';x.fillRect(sx(s.center-6.8),sz(14),sx(s.center+6.8)-sx(s.center-6.8),sz(33)-sz(14));zones.push([s,sx(s.center),sz(23)]);}
+    const rc=['#8fd86a','#f5c66b','#6cc28a','#7fd0c8','#c9b8ff','#e6f4ff'];
     for(const s of eastSites){const r=regions.indexOf(s.region),z0=s.bank===1?12.65:-6.35;x.fillStyle=rc[r];x.fillRect(sx(s.center-5.6),sz(z0),sx(s.center+5.6)-sx(s.center-5.6),sz(z0+13)-sz(z0));zones.push([s,sx(s.center),sz(z0+6.5)]);}
-    x.strokeStyle='#c9a86a';x.lineWidth=5;x.strokeRect(sx(-48),sz(-30),sx(48)-sx(-48),sz(10)-sz(-30));x.beginPath();x.moveTo(sx(48),sz(9.7));x.lineTo(sx(201.5),sz(9.7));x.stroke();
-    x.font='bold 13px "Noto Sans TC","Microsoft JhengHei",sans-serif';x.textAlign='center';
-    for(const s of sites){x.fillStyle='#f3e7c4';x.fillText(s.habitat,sx(s.center),sz(-12));}
-    regions.forEach((r,i)=>{x.fillStyle='#f3e7c4';x.fillText(r,sx(50+i*23+11),sz(-8));});
-    x.fillStyle='#f3e7c4';x.fillText('南棧道',sx(0),sz(36));
-    for(const [s,px,pz] of zones){x.fillStyle=seen.has(s.id)?'#f5dc9b':'#ffffff55';x.beginPath();x.arc(px,pz,habits.done.has(s.id)?4.5:3,0,7);x.fill();}
-    x.save();x.translate(sx(player.x),sz(player.z));x.rotate(-yaw);x.beginPath();x.moveTo(0,-11);x.lineTo(7,7);x.lineTo(0,3);x.lineTo(-7,7);x.closePath();x.fillStyle='#ffcf5a';x.strokeStyle='#1d140a';x.lineWidth=2;x.fill();x.stroke();x.restore();
+    x.strokeStyle='#d9a24a';x.lineWidth=6;x.strokeRect(sx(-48),sz(-30),sx(48)-sx(-48),sz(10)-sz(-30));x.beginPath();x.moveTo(sx(48),sz(9.7));x.lineTo(sx(201.5),sz(9.7));x.stroke();
+    x.font='bold 14px Huninn,"Microsoft JhengHei",sans-serif';x.textAlign='center';
+    for(const s of sites){x.fillStyle='#4a3320';x.fillText(s.habitat,sx(s.center),sz(-12));}
+    regions.forEach((r,i)=>{x.fillStyle='#4a3320';x.fillText(r,sx(50+i*23+11),sz(-8));});
+    x.fillStyle='#4a3320';x.fillText('南棧道',sx(0),sz(36));
+    for(const [s,px,pz] of zones){x.fillStyle=seen.has(s.id)?(habits.done.has(s.id)?'#ff8fbf':'#ff9f43'):'#ffffffcc';x.strokeStyle='#fff';x.lineWidth=2;x.beginPath();x.arc(px,pz,habits.done.has(s.id)?6:4.5,0,7);x.fill();x.stroke();}
+    x.save();x.translate(sx(player.x),sz(player.z));x.rotate(-yaw);x.beginPath();x.moveTo(0,-11);x.lineTo(7,7);x.lineTo(0,3);x.lineTo(-7,7);x.closePath();x.fillStyle='#ffd23f';x.strokeStyle='#5a3b00';x.lineWidth=2;x.fill();x.stroke();x.restore();
     c.style.cursor='pointer';c.onclick=e=>{const r=c.getBoundingClientRect(),px=(e.clientX-r.left)*W/r.width,py=(e.clientY-r.top)*H/r.height;
       let best=null,bd=1e9;for(const [s,zx,zz] of zones){const d=Math.hypot(zx-px,zz-py);if(d<bd){bd=d;best=s;}}if(best&&bd<40){travel(best);shell.closePanel();resume();}};
     shell.openPanel({kicker:'VISITOR MAP',title:'園區地圖',body:b,wide:true});
   }
-  function lock(){canvas.focus({preventScroll:true});if(!coarse&&!auto&&!document.pointerLockElement&&canvas.requestPointerLock){try{canvas.requestPointerLock()?.catch(()=>{});}catch{}}}
-  function unlock(){if(document.pointerLockElement===canvas)document.exitPointerLock();}
+  const ptr=setupPointer({canvas,coarse,active:()=>mode==='walk'&&!auto,look:(dx,dy)=>look(dx,dy),onLost:()=>pauseMenu()});
+  const lock=()=>{if(!auto)ptr.lock();},unlock=()=>ptr.unlock();
   function resume(){if(!begun)shell.banner('WILDBANK ZOO','草原觀察步道');begun=true;mode='walk';keys.clear();shell.hideMenu();shell.closePanel();shell.showHud(true);$('touch').hidden=!coarse;lock();shell.audio.startMusic('zoo');shell.audio.ambience('zoo');}
   function endFocus(){if(saved){[yaw,pitch]=saved;saved=null;}focus=null;}
-  function observe(){if(mode!=='walk'||!near)return;focus=near;mode='observe';saved=[yaw,pitch];keys.clear();
+  function observe(){if(mode!=='walk'||!near)return;focus=near;mode='observe';saved=[yaw,pitch];keys.clear();if(!auto&&observeCount++<3)setTimeout(()=>shell.toast('結束觀察','按 Esc 或 E，或點左下角的「結束觀察」。',{icon:'✕',kind:'info'}),900);
     if(!seen.has(focus.id)){seen.add(focus.id);try{localStorage.setItem('zoo-seen-v1',JSON.stringify([...seen]));}catch{}shell.toast('新發現',focus.name,{icon:'🔭'});shell.sfx('discover');}else shell.sfx('open');
     habits.show({...focus,zone:focus.habitat,note:focus.description});shell.prompt(null);shell.cross(false);refresh();unlock();$('touch').hidden=true;}
-  function leave(){if(mode!=='observe')return;endFocus();habits.hide();shell.sfx('close');mode='walk';lock();$('touch').hidden=!coarse;}
+  function leave(byKey){if(mode!=='observe')return;endFocus();habits.hide();shell.sfx('close');mode='walk';ptr.grace();if(byKey==='Escape'){if(!auto&&!coarse)shell.toast('繼續參觀','點一下畫面就能再轉動視角。',{icon:'🖱',kind:'info'});}else lock();$('touch').hidden=!coarse;}
   on.hud=a=>{if(mode!=='walk'&&mode!=='observe')return;pauseMenu();if(a==='codex')openCodex();};
   on.prompt=observe;
-  document.addEventListener('pointerlockchange',()=>{if(mode==='walk'&&!document.pointerLockElement&&!coarse&&!auto)pauseMenu();});
   const sens=()=>shell.settings.sens,inv=()=>shell.settings.invertY?-1:1;
   function look(dx,dy){yaw-=dx*.0027*sens();pitch=clamp(pitch-dy*.0025*sens()*inv(),-1.21,1.24);}
-  document.addEventListener('mousemove',e=>{if(mode==='walk'&&document.pointerLockElement===canvas)look(e.movementX,e.movementY);});
-  canvas.addEventListener('pointerdown',e=>{if(mode==='walk'&&!document.pointerLockElement){if(!coarse)lock();drag={x:e.clientX,y:e.clientY};canvas.setPointerCapture(e.pointerId);}});
-  canvas.addEventListener('pointermove',e=>{if(drag&&mode==='walk'&&!document.pointerLockElement){look(e.clientX-drag.x,e.clientY-drag.y);drag={x:e.clientX,y:e.clientY};}});
-  for(const n of ['pointerup','pointercancel','lostpointercapture'])canvas.addEventListener(n,()=>drag=null);
   for(const btn of document.querySelectorAll('[data-move]')){
-    btn.addEventListener('pointerdown',e=>{e.preventDefault();btn.setPointerCapture(e.pointerId);keys.add(btn.dataset.move);});
+    btn.addEventListener('pointerdown',e=>{e.preventDefault();btn.setPointerCapture(e.pointerId);keys.add(btn.dataset.move);if(btn.dataset.move==='Space'&&mode==='walk')flight.tap();});
     for(const n of ['pointerup','pointercancel','lostpointercapture'])btn.addEventListener(n,()=>keys.delete(btn.dataset.move));
   }
   window.addEventListener('blur',()=>{keys.clear();if(mode==='walk'&&!auto)pauseMenu();});
@@ -141,9 +142,10 @@ async function start(){
     if(auto){if(e.code==='Escape')stopTour();return;}
     if(shell.menuKey(e))return;
     if(mode==='pause'&&e.code==='Escape'){resume();return;}
-    if(mode==='observe'){if(!e.repeat&&(e.code==='KeyE'||e.code==='Escape')){leave();e.preventDefault();return;}if(habits.key(e.code))return;if(e.code==='KeyJ'){pauseMenu();openCodex();}return;}
+    if(mode==='observe'){if(!e.repeat&&(e.code==='KeyE'||e.code==='Escape')){leave(e.code);e.preventDefault();return;}if(habits.key(e.code))return;if(e.code==='KeyJ'){pauseMenu();openCodex();}return;}
     if(mode!=='walk')return;
-    if(!e.repeat){if(e.code==='KeyJ'){pauseMenu();openCodex();return;}if(e.code==='KeyM'){pauseMenu();openMap();return;}if(e.code==='KeyE'){observe();return;}if(e.code==='Escape'){pauseMenu();return;}}
+    if(!e.repeat){if(e.code==='KeyJ'){pauseMenu();openCodex();return;}if(e.code==='KeyM'){pauseMenu();openMap();return;}if(e.code==='KeyE'){observe();return;}if(e.code==='Escape'){if(!ptr.inGrace())pauseMenu();return;}}
+    if(e.code==='Space'){if(!e.repeat)flight.tap();keys.add('Space');e.preventDefault();return;}
     if(walkingKeys.includes(e.code)){keys.add(e.code);e.preventDefault();}
   });
   document.addEventListener('keyup',e=>keys.delete(e.code));
@@ -153,7 +155,7 @@ async function start(){
     if(shell.menuOpen()||shell.panelOpen()){
       if(edge('down'))shell.menuKey(fake('ArrowDown'));if(edge('up'))shell.menuKey(fake('ArrowUp'));if(edge('a'))shell.menuKey(fake('Enter'));
       if(edge('b')||edge('start')){if(shell.panelOpen())shell.closePanel();else if(mode==='pause')resume();}
-    }else if(mode==='walk'){if(edge('start'))pauseMenu();if(edge('a'))observe();yaw-=g.rx*dt*2.4*sens();pitch=clamp(pitch-g.ry*dt*1.8*sens()*inv(),-1.21,1.24);}
+    }else if(mode==='walk'){if(edge('start'))pauseMenu();if(edge('a'))observe();if(edge('y'))flight.tap();yaw-=g.rx*dt*2.4*sens();pitch=clamp(pitch-g.ry*dt*1.8*sens()*inv(),-1.21,1.24);}
     else if(mode==='observe'){if(edge('b'))leave();if(edge('rb'))habits.cycle(1);if(edge('lb'))habits.cycle(-1);if((edge('x')||edge('a'))&&habits.selected())habits.use(habits.selected());if(edge('start'))pauseMenu();}
     padPrev={...g};return mode==='walk'?g:null;
   }
@@ -161,9 +163,9 @@ async function start(){
     const k=c=>Number(keys.has(c));
     yaw+=(k('ArrowLeft')-k('ArrowRight'))*dt*1.65;pitch=clamp(pitch+(k('ArrowUp')-k('ArrowDown'))*dt*1.22,-1.21,1.24);
     let f=k('KeyW')-k('KeyS'),r=k('KeyD')-k('KeyA');if(g){f-=g.ly;r+=g.lx;}
-    const run=keys.has('ShiftLeft')||keys.has('ShiftRight')||g?.run,step=dt*(run?5.5:3.25)/Math.max(1,Math.hypot(f,r));
+    const run=!flight.flying&&(keys.has('ShiftLeft')||keys.has('ShiftRight')||g?.run),step=dt*(flight.flying?9:run?5.5:3.25)/Math.max(1,Math.hypot(f,r));
     const x=player.x,z=player.z;moveVisitor(player,(-Math.sin(yaw)*f+Math.cos(yaw)*r)*step,(-Math.cos(yaw)*f-Math.sin(yaw)*r)*step);
-    walking+=Math.hypot(x-player.x,z-player.z);if(walking>stepAt){stepAt=walking+(run?.85:.7);shell.sfx('step');}
+    if(flight.grounded){walking+=Math.hypot(x-player.x,z-player.z);if(walking>stepAt){stepAt=walking+(run?.85:.7);shell.sfx('step');}}
   }
   function autoStep(dt){
     const w=auto?.walk;if(!w)return;w.t+=dt;const k=Math.min(1,w.t/w.dur),e=k*k*(3-2*k);
@@ -173,7 +175,8 @@ async function start(){
   }
   const api={
     begin(){resume();},
-    place(x,z,y=0){player.x=x;player.z=z;yaw=y;pitch=.03;},
+    place(x,z,y=0){player.x=x;player.z=z;yaw=y;pitch=.03;flight.reset();},
+    fly(on,alt,look){flight.set(on,alt);if(look!=null)pitch=look;},
     walkTo(x,z,dur=4){if(mode==='observe')leave();auto.walk={x0:player.x,z0:player.z,x1:x,z1:z,dur,t:0};},
     go(id){if(mode==='observe')leave();travel(exhibits.find(s=>s.id===id));},
     observe(id){if(mode==='observe')leave();mode='walk';near=exhibits.find(s=>s.id===id);observe();},
@@ -198,9 +201,10 @@ async function start(){
     const g=auto?null:pad(dt);
     for(let t=dt;t>0;t-=1/30)tickHerd(herd,Math.min(1/30,t));
     if(auto)autoStep(dt);else if(mode==='walk')walk(dt,g);
+    const fy=mode==='walk'||mode==='observe'||auto?flight.update(dt,{up:keys.has('Space')||!!g?.y,down:keys.has('ShiftLeft')||keys.has('ShiftRight')}):flight.y;
     if(mode==='menu'&&!begun){yaw=.3+.3*Math.sin(herd.time*.05);pitch=.04+.03*Math.sin(herd.time*.08);}
     animate.forEach(f=>f(herd.time));water(herd.time);range.update(herd.time,player,yaw);east.update(herd.time,player);
-    camera.position.set(player.x,1.88+(mode==='walk'?Math.sin(walking*6)*.017:0),player.z);
+    camera.position.set(player.x,1.88+fy+(mode==='walk'&&fy<=0?Math.sin(walking*6)*.017:0),player.z);
     const tgt=mode==='observe'&&focus?getTarget(focus.id):null;
     if(tgt){dir.copy(tgt).sub(camera.position);const wy=Math.atan2(-dir.x,-dir.z),wp=Math.atan2(dir.y,Math.hypot(dir.x,dir.z));
       yaw+=Math.atan2(Math.sin(wy-yaw),Math.cos(wy-yaw))*Math.min(1,dt*6);pitch+=(wp-pitch)*Math.min(1,dt*6);}

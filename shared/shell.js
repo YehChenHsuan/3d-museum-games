@@ -1,7 +1,8 @@
 // 3D 博物館：單機遊戲外殼（讀取畫面、主選單、暫停、設定、圖鑑、HUD、通知、音效、字幕、回大廳）
 const KEY='museum-settings-v1';
-const defaults={master:.8,music:.45,sfx:.8,ambience:.6,sens:1,quality:'high',narration:true,subtitles:true,invertY:false};
-export function loadSettings(){try{return {...defaults,...JSON.parse(localStorage.getItem(KEY)||'{}')};}catch{return {...defaults};}}
+const defaults={v:2,master:.8,music:.45,sfx:.8,ambience:.6,sens:1,quality:'auto',narration:true,subtitles:true,invertY:false};
+// v2：畫面品質改成預設「自動」，舊設定裡的品質一律改回自動
+export function loadSettings(){try{const s=JSON.parse(localStorage.getItem(KEY)||'{}');if(s.v!==2){s.v=2;s.quality='auto';}return {...defaults,...s};}catch{return {...defaults};}}
 const el=(tag,cls,html)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;return e;};
 export const inHub=()=>{try{return window.parent!==window&&window.parent.location.origin===location.origin;}catch{return false;}};
 export const params=new URLSearchParams(location.search);
@@ -141,21 +142,21 @@ export function createShell(opt){
       for(const [v,t] of opts){const btn=el('button',settings[k]===v?'on':'',t);btn.onclick=()=>{settings[k]=v;s.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===btn));audio.play('move');save();};s.append(btn);}b.append(r);};
     slider('master','主音量');slider('music','背景音樂');slider('sfx','音效');slider('ambience','環境音');
     slider('sens','視角靈敏度',.3,2.2,.05,v=>v.toFixed(2)+'×');
-    seg('quality','畫面品質',[['low','流暢'],['medium','標準'],['high','精緻']]);
+    seg('quality','畫面品質',[['auto','自動'],['low','流暢'],['medium','標準'],['high','精緻']]);
     seg('invertY','垂直視角',[[false,'一般'],[true,'反轉']]);
-    seg('narration','旁白語音',[[true,'開啟'],[false,'關閉']]);
+    seg('narration','語音介紹',[[true,'開啟'],[false,'關閉']]);
     seg('subtitles','字幕',[[true,'開啟'],[false,'關閉']]);
     openPanel({kicker:'OPTIONS',title:'設定',body:b,onClose});
   }
-  function helpPanel(onClose){openPanel({kicker:'CONTROLS',title:'操作說明',body:`<div class="gx-help">${(opt.help||[]).map(([k,v])=>`<div><span>${v}</span><span>${k}</span></div>`).join('')}</div><p style="color:#c3c9b4;font-size:13px;line-height:1.9;margin-top:18px">${opt.helpNote||''}</p>`,onClose});}
+  function helpPanel(onClose){openPanel({kicker:'CONTROLS',title:'操作說明',body:`<div class="gx-help">${(opt.help||[]).map(([k,v])=>`<div><span>${v}</span><span>${k}</span></div>`).join('')}</div><p style="font-size:15px;line-height:1.9;margin-top:18px">${opt.helpNote||''}</p>`,onClose});}
   function codex(entries,{onClose,onGo,title='生物圖鑑',kicker='FIELD CODEX'}={}){
     const seen=entries.filter(e=>e.seen).length,hab=entries.filter(e=>e.habit).length,n=entries.length;
     const b=el('div');b.innerHTML=`<div class="gx-codex-top"><span>觀察 ${seen}/${n}</span><div class="gx-meter"><i style="width:${seen/n*100}%"></i></div><span>習性 ${hab}/${n}</span><div class="gx-meter h"><i style="width:${hab/n*100}%"></i></div></div><div class="gx-grid"></div>`;
     const grid=b.querySelector('.gx-grid');let group='';
     for(const e of entries){
-      if(e.group&&e.group!==group){group=e.group;grid.append(el('div','',`<div style="grid-column:1/-1;font:800 13px var(--title-font);letter-spacing:.3em;color:var(--gold);margin:8px 0 0">◆ ${group}</div>`));}
+      if(e.group&&e.group!==group){group=e.group;grid.append(el('div','gx-group',group));}
       const c=el('article','gx-card'+(e.seen?'':' locked'));
-      c.innerHTML=`<div class="stamps"><span class="gx-stamp${e.seen?' on':''}" title="已觀察">👁</span><span class="gx-stamp${e.habit?' on':''}" title="習性發現">✦</span></div><b>${e.seen?e.name:'？？？'}</b><em>${e.seen?e.latin:'尚未觀察'}</em><div class="zone">${e.zone||''}</div>${e.habit?`<div class="zone" style="color:#f5dc9b;margin-top:4px">✦ ${e.habitName}</div>`:''}`;
+      c.innerHTML=`<div class="stamps"><span class="gx-stamp${e.seen?' on':''}" title="已觀察">👁</span><span class="gx-stamp${e.habit?' on':''}" title="習性發現">✦</span></div><b>${e.seen?e.name:'？？？'}</b><em>${e.seen?e.latin:'尚未觀察'}</em><div class="zone">${e.zone||''}</div>${e.habit?`<div class="habit">✦ ${e.habitName}</div>`:''}`;
       if(onGo){const go=el('button','','前往觀察');go.onclick=()=>onGo(e.id);c.append(go);}
       grid.append(c);
     }

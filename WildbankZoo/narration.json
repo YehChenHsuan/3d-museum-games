@@ -5,7 +5,8 @@
   "note": "每段依序播放 dur 秒。audio 欄位留空時用瀏覽器 TTS 朗讀 text；放入音檔路徑（相對於本檔）就改播自然語音。",
   "segments": [
     {"id":"z01","dur":6,"actions":[["place",0.7,9.7,0.3],["begin"]],"text":"歡迎來到野岸動物園。沿著木棧道，有三十六種動物等你認識。","audio":null},
-    {"id":"z02","dur":4.5,"actions":[["observe","giraffe"]],"text":"面向動物按下 E，就能拿起望遠鏡近距離觀察。","audio":null},
+    {"id":"z01b","dur":5.5,"actions":[["fly",true,16,-0.55]],"text":"按空白鍵可以跳，連按兩下就能飛上天，俯瞰整座動物園。","audio":null},
+    {"id":"z02","dur":4.5,"actions":[["fly",false,0],["observe","giraffe"]],"text":"面向動物按下 E，就能拿起望遠鏡近距離觀察。","audio":null},
     {"id":"z03","dur":5.5,"actions":[["tool","leaf"]],"text":"長頸鹿用將近半公尺長的舌頭捲葉子。遞上嫩枝葉，牠馬上吃了起來。","audio":null},
     {"id":"z04","dur":4.5,"actions":[["go","elephant"],["observe","elephant"]],"text":"河岸濕地的非洲草原象，正用長鼻子探索四周。","audio":null},
     {"id":"z05","dur":5,"actions":[["tool","water"]],"text":"天氣熱的時候灑點水，牠會開心地噴水降溫。","audio":null},

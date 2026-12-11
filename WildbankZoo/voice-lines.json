@@ -1,0 +1,438 @@
+{
+ "lang": "zh-TW",
+ "note": "audio 為 null 時用瀏覽器 TTS 朗讀 text；填入音檔相對路徑（例如 voice/ant.mp3）就改播音檔。",
+ "lines": {
+  "intro:zebra": {
+   "text": "平原斑馬。沿著金黃草地尋找黑白相間的身影。斑馬常低頭取食，移動時也會留意身旁的同伴。",
+   "audio": null
+  },
+  "habit:zebra": {
+   "text": "成功了！平原斑馬的習性是「低頭吃草」。斑馬一天大半時間都在吃草，連粗硬的乾草也嚼得津津有味。",
+   "audio": null
+  },
+  "hint:zebra": {
+   "text": "平原斑馬好像沒有反應。小提示：牠是草原上的草食動物，最愛乾燥的草。",
+   "audio": null
+  },
+  "intro:giraffe": {
+   "text": "長頸鹿。在傘狀樹冠旁抬頭觀察。長頸鹿會伸頸取食枝葉，走向水邊時則會放慢腳步、張開前腿。",
+   "audio": null
+  },
+  "habit:giraffe": {
+   "text": "成功了！長頸鹿的習性是「長舌捲葉」。長頸鹿用將近半公尺長的舌頭，把高處的嫩葉捲下來吃。",
+   "audio": null
+  },
+  "hint:giraffe": {
+   "text": "長頸鹿好像沒有反應。小提示：長長的脖子，是為了吃到高處的東西。",
+   "audio": null
+  },
+  "intro:elephant": {
+   "text": "非洲草原象。沿著水岸觀察象群。留意牠們慢慢交替承重的四肢，以及探索草地、伸向水面的長鼻。",
+   "audio": null
+  },
+  "habit:elephant": {
+   "text": "成功了！非洲草原象的習性是「噴水降溫」。大象用鼻子吸水往身上噴，既能降溫，也能洗掉蚊蟲。",
+   "audio": null
+  },
+  "hint:elephant": {
+   "text": "非洲草原象好像沒有反應。小提示：天氣好熱，牠需要什麼來消暑？",
+   "audio": null
+  },
+  "intro:lion": {
+   "text": "非洲獅。看雄獅頸部的鬃毛。牠在岩丘前巡行，停步時轉頭察看四周。",
+   "audio": null
+  },
+  "habit:lion": {
+   "text": "成功了！非洲獅的習性是「吼聲回應」。獅子用吼聲宣示地盤，聽到呼喚就會吼回去，吼聲可以傳到 8 公里外。",
+   "audio": null
+  },
+  "hint:lion": {
+   "text": "非洲獅好像沒有反應。小提示：牠用聲音告訴大家「這裡是我的地盤」。",
+   "audio": null
+  },
+  "intro:rhino": {
+   "text": "白犀牛。寬闊的嘴唇貼著低草。鼻樑上前長後短的兩支角隨頭部一同俯下。",
+   "audio": null
+  },
+  "habit:rhino": {
+   "text": "成功了！白犀牛的習性是「泥浴防曬」。白犀牛愛在泥水裡打滾，乾掉的泥巴能防曬，也能趕走蚊蟲。",
+   "audio": null
+  },
+  "hint:rhino": {
+   "text": "白犀牛好像沒有反應。小提示：皮再厚也怕曬，牠需要一層「防曬乳」。",
+   "audio": null
+  },
+  "intro:hippo": {
+   "text": "河馬。留意水面上方的眼睛和小耳朵。河馬在淺水中起伏，偶爾張開大嘴。",
+   "audio": null
+  },
+  "habit:hippo": {
+   "text": "成功了！河馬的習性是「張口示威」。河馬張大嘴不是在打哈欠，是展示長牙警告對手。安靜看就好。",
+   "audio": null
+  },
+  "hint:hippo": {
+   "text": "河馬好像沒有反應。小提示：靠太近會被當成挑戰，退後一點、安靜看看。",
+   "audio": null
+  },
+  "intro:ostrich": {
+   "text": "鴕鳥。長腿跨過沙地，脖子從高處彎向地面啄食。尾羽與短翅在步行時輕晃。",
+   "audio": null
+  },
+  "habit:ostrich": {
+   "text": "成功了！鴕鳥的習性是「啄食植物」。鴕鳥用短喙啄食草葉和種子，還會吞下小石子幫忙磨碎食物。",
+   "audio": null
+  },
+  "hint:ostrich": {
+   "text": "鴕鳥好像沒有反應。小提示：牠吃植物，會低頭用喙一口一口啄。",
+   "audio": null
+  },
+  "intro:meerkat": {
+   "text": "狐獴。順著沙穴旁的小土丘找。狐獴會伸直後腿、抬起身體，以深色眼圈環顧四周。",
+   "audio": null
+  },
+  "habit:meerkat": {
+   "text": "成功了！狐獴的習性是「輪流站崗」。狐獴會輪流站崗。四周安靜時，哨兵會挺直身體四處張望。",
+   "audio": null
+  },
+  "hint:meerkat": {
+   "text": "狐獴好像沒有反應。小提示：牠們很警覺，太吵就會躲回洞裡。",
+   "audio": null
+  },
+  "intro:cheetah": {
+   "text": "獵豹。細腰、黑色淚痕與尾尖的黑環是辨識線索。牠在草地上踏步，長尾隨轉身擺動。",
+   "audio": null
+  },
+  "habit:cheetah": {
+   "text": "成功了！獵豹的習性是「瞬間加速」。獵豹是陸地上跑得最快的動物，三秒內就能加速到時速一百公里。",
+   "audio": null
+  },
+  "hint:cheetah": {
+   "text": "獵豹好像沒有反應。小提示：牠靠的不是力氣，而是速度。",
+   "audio": null
+  },
+  "intro:flamingo": {
+   "text": "大紅鶴。看細長雙腿與彎折的喙。紅鶴彎下長頸，將喙伸向淺水，再抬頭。",
+   "audio": null
+  },
+  "habit:flamingo": {
+   "text": "成功了！大紅鶴的習性是「倒頭濾食」。紅鶴把頭倒過來伸進淺水，用喙濾出藻類和小蝦，羽毛的粉紅色就是從食物來的。",
+   "audio": null
+  },
+  "hint:flamingo": {
+   "text": "大紅鶴好像沒有反應。小提示：牠的食物藏在淺淺的水裡。",
+   "audio": null
+  },
+  "intro:bison": {
+   "text": "美洲野牛。肩峰高聳，低頭時前半身的深色長毛跟著晃動。",
+   "audio": null
+  },
+  "habit:bison": {
+   "text": "成功了！美洲野牛的習性是「啃食牧草」。美洲野牛用巨大的肩峰肌肉甩頭撥開積雪，吃底下的草。",
+   "audio": null
+  },
+  "hint:bison": {
+   "text": "美洲野牛好像沒有反應。小提示：北美草原上最大的草食動物。",
+   "audio": null
+  },
+  "intro:moose": {
+   "text": "駝鹿。掌狀角隨頭轉動，長腿跨過林地的淺草。",
+   "audio": null
+  },
+  "habit:moose": {
+   "text": "成功了！駝鹿的習性是「嚼食嫩枝」。駝鹿最愛柳樹和白樺的嫩枝，夏天還會潛進水裡吃水草。",
+   "audio": null
+  },
+  "hint:moose": {
+   "text": "駝鹿好像沒有反應。小提示：牠喜歡樹上嫩嫩的部分。",
+   "audio": null
+  },
+  "intro:redpanda": {
+   "text": "小貓熊。看蓬鬆環紋尾巴如何在移動時保持平衡。",
+   "audio": null
+  },
+  "habit:redpanda": {
+   "text": "成功了！小貓熊的習性是「偷愛甜食」。小貓熊主要吃竹子，但對蘋果這類甜水果毫無抵抗力。",
+   "audio": null
+  },
+  "hint:redpanda": {
+   "text": "小貓熊好像沒有反應。小提示：竹子之外，牠還偷偷愛著甜甜的東西。",
+   "audio": null
+  },
+  "intro:panda": {
+   "text": "大貓熊。在竹叢旁坐起，以黑色前掌把竹枝送到嘴邊。",
+   "audio": null
+  },
+  "habit:panda": {
+   "text": "成功了！大貓熊的習性是「抱竹大嚼」。大貓熊一天要吃十幾公斤竹子，前掌的「偽拇指」能牢牢握住竹竿。",
+   "audio": null
+  },
+  "hint:panda": {
+   "text": "大貓熊好像沒有反應。小提示：牠的主食是綠色、一節一節的植物。",
+   "audio": null
+  },
+  "intro:oryx": {
+   "text": "阿拉伯大羚羊。修長雙角從頭頂伸出，牠在乾草間停步覓食。",
+   "audio": null
+  },
+  "habit:oryx": {
+   "text": "成功了！阿拉伯大羚羊的習性是「害羞靠近」。阿拉伯大羚羊很害羞。你安靜等待，牠才會慢慢走近。",
+   "audio": null
+  },
+  "hint:oryx": {
+   "text": "阿拉伯大羚羊好像沒有反應。小提示：在沙漠裡保持安靜，牠才會放下戒心。",
+   "audio": null
+  },
+  "intro:camel": {
+   "text": "雙峰駱駝。兩座駝峰與彎曲長頸在緩步時一起搖動。",
+   "audio": null
+  },
+  "habit:camel": {
+   "text": "成功了！雙峰駱駝的習性是「粗食耐旱」。駱駝連帶刺的乾草也吃得下，駝峰裡存的是脂肪，不是水。",
+   "audio": null
+  },
+  "hint:camel": {
+   "text": "雙峰駱駝好像沒有反應。小提示：牠是沙漠硬漢，粗糙的乾糧也沒問題。",
+   "audio": null
+  },
+  "intro:kangaroo": {
+   "text": "赤大袋鼠。後腿一起蹬地，粗長的尾巴在落地時向後伸。",
+   "audio": null
+  },
+  "habit:kangaroo": {
+   "text": "成功了！赤大袋鼠的習性是「蹬地跳躍」。赤大袋鼠一跳可達 8 公尺，粗尾巴像第五條腿一樣幫忙平衡。",
+   "audio": null
+  },
+  "hint:kangaroo": {
+   "text": "赤大袋鼠好像沒有反應。小提示：一聽到動靜，牠就用最拿手的方式移動。",
+   "audio": null
+  },
+  "intro:koala": {
+   "text": "無尾熊。抱住桉樹枝幹，抬起圓耳朵和黑鼻子嗅聞葉片。",
+   "audio": null
+  },
+  "habit:koala": {
+   "text": "成功了！無尾熊的習性是「嗅選桉葉」。無尾熊幾乎只吃桉樹葉，還會先聞一聞才挑著吃。",
+   "audio": null
+  },
+  "hint:koala": {
+   "text": "無尾熊好像沒有反應。小提示：牠一輩子幾乎只吃一種樹的葉子。",
+   "audio": null
+  },
+  "intro:tapir": {
+   "text": "馬來貘。黑白鞍形斑紋十分醒目，短鼻會伸向地面。",
+   "audio": null
+  },
+  "habit:tapir": {
+   "text": "成功了！馬來貘的習性是「愛泡水」。馬來貘很愛泡在水裡，還能把短鼻子當成呼吸管。",
+   "audio": null
+  },
+  "hint:tapir": {
+   "text": "馬來貘好像沒有反應。小提示：熱帶好熱，牠最喜歡的去處是水裡。",
+   "audio": null
+  },
+  "intro:okapi": {
+   "text": "㺢㹢狓。注意後腿白色橫紋，牠用較長的脖子探向樹葉。",
+   "audio": null
+  },
+  "habit:okapi": {
+   "text": "成功了！㺢㹢狓的習性是「藍舌捲葉」。㺢㹢狓是長頸鹿的親戚，藍黑色的長舌頭甚至能舔到自己的耳朵。",
+   "audio": null
+  },
+  "hint:okapi": {
+   "text": "㺢㹢狓好像沒有反應。小提示：牠是長頸鹿的近親，吃法也很像。",
+   "audio": null
+  },
+  "intro:anteater": {
+   "text": "大食蟻獸。尖細的長吻貼近土丘，後方是幾乎拖地的巨大毛尾。",
+   "audio": null
+  },
+  "habit:anteater": {
+   "text": "成功了！大食蟻獸的習性是「嗅覺探索」。大食蟻獸的視力很差，全靠靈敏的嗅覺。你保持安靜，牠會循著氣味靠過來。",
+   "audio": null
+  },
+  "hint:anteater": {
+   "text": "大食蟻獸好像沒有反應。小提示：牠看不清楚，靠鼻子認識世界。",
+   "audio": null
+  },
+  "intro:lemur": {
+   "text": "環尾狐猴。直立的黑白長尾在枝石之間擺動。",
+   "audio": null
+  },
+  "habit:lemur": {
+   "text": "成功了！環尾狐猴的習性是「愛吃甜果」。環尾狐猴的手很靈巧，最愛水果，還會豎起黑白尾巴互相聯絡。",
+   "audio": null
+  },
+  "hint:lemur": {
+   "text": "環尾狐猴好像沒有反應。小提示：牠的手很靈巧，喜歡甜甜的果實。",
+   "audio": null
+  },
+  "intro:capybara": {
+   "text": "水豚。短腿撐起桶形身體，在水邊以鈍圓口鼻啃草。",
+   "audio": null
+  },
+  "habit:capybara": {
+   "text": "成功了！水豚的習性是「悠閒啃草」。水豚一天能吃好幾公斤的草，個性溫和，常和其他動物相處融洽。",
+   "audio": null
+  },
+  "hint:capybara": {
+   "text": "水豚好像沒有反應。小提示：牠名字的意思是「草地的主人」。",
+   "audio": null
+  },
+  "intro:otter": {
+   "text": "亞洲小爪水獺。流線形軀幹與長尾貼著淺水轉向。",
+   "audio": null
+  },
+  "habit:otter": {
+   "text": "成功了！亞洲小爪水獺的習性是「靈巧抓魚」。亞洲小爪水獺用靈活的前爪摸魚，抓到後還會在水裡翻滾玩耍。",
+   "audio": null
+  },
+  "hint:otter": {
+   "text": "亞洲小爪水獺好像沒有反應。小提示：牠住在水邊，最愛的食物會游泳。",
+   "audio": null
+  },
+  "intro:peafowl": {
+   "text": "藍孔雀。藍色長頸後方展開帶眼狀斑的扇形羽屏。",
+   "audio": null
+  },
+  "habit:peafowl": {
+   "text": "成功了！藍孔雀的習性是「開屏展示」。雄孔雀張開一百多根帶眼斑的尾羽，同時抖動發出沙沙聲來吸引注意。",
+   "audio": null
+  },
+  "hint:peafowl": {
+   "text": "藍孔雀好像沒有反應。小提示：牠想讓大家看見牠最漂亮的樣子。",
+   "audio": null
+  },
+  "intro:pelican": {
+   "text": "卷羽鵜鶘。大喙下的囊袋隨著俯身探水一起上下移動。",
+   "audio": null
+  },
+  "habit:pelican": {
+   "text": "成功了！卷羽鵜鶘的習性是「囊袋撈魚」。鵜鶘的喉囊能裝下十幾公升的水，撈到魚後再把水擠出來。",
+   "audio": null
+  },
+  "hint:pelican": {
+   "text": "卷羽鵜鶘好像沒有反應。小提示：牠的大嘴巴下面有個袋子。",
+   "audio": null
+  },
+  "intro:penguin": {
+   "text": "非洲企鵝。黑背白腹的企鵝直立搖步，兩旁的鰭狀翼向外張開。",
+   "audio": null
+  },
+  "habit:penguin": {
+   "text": "成功了！非洲企鵝的習性是「驢叫呼應」。非洲企鵝的叫聲很像驢子，所以又叫「驢企鵝」，會用叫聲和同伴互相回應。",
+   "audio": null
+  },
+  "hint:penguin": {
+   "text": "非洲企鵝好像沒有反應。小提示：牠們靠叫聲認出彼此。",
+   "audio": null
+  },
+  "intro:seal": {
+   "text": "港海豹。橢圓軀幹貼著水面，成對後鰭隨身體擺動。",
+   "audio": null
+  },
+  "habit:seal": {
+   "text": "成功了！港海豹的習性是「潛水捕魚」。港海豹能潛水半小時，用敏感的鬍鬚感覺水流找魚。",
+   "audio": null
+  },
+  "hint:seal": {
+   "text": "港海豹好像沒有反應。小提示：牠在水裡追的是什麼呢？",
+   "audio": null
+  },
+  "intro:tortoise": {
+   "text": "加拉巴哥象龜。沉重的圓拱甲殼下，粗壯的腳緩緩換步。",
+   "audio": null
+  },
+  "habit:tortoise": {
+   "text": "成功了！加拉巴哥象龜的習性是「慢慢享用」。加拉巴哥象龜能活一百多歲，最愛仙人掌果和甜瓜。",
+   "audio": null
+  },
+  "hint:tortoise": {
+   "text": "加拉巴哥象龜好像沒有反應。小提示：牠走得慢，但對甜甜的蔬果很有興趣。",
+   "audio": null
+  },
+  "intro:croc": {
+   "text": "尼羅鱷。長吻與背部骨板露出水面，粗尾在身後左右彎動。",
+   "audio": null
+  },
+  "habit:croc": {
+   "text": "成功了！尼羅鱷的習性是「靜止伏擊」。尼羅鱷能一動也不動地潛伏好幾個小時，只露出眼睛和鼻孔。",
+   "audio": null
+  },
+  "hint:croc": {
+   "text": "尼羅鱷好像沒有反應。小提示：牠是伏擊高手，你也得有耐心。",
+   "audio": null
+  },
+  "intro:reindeer": {
+   "text": "馴鹿。公母都長角，頸部垂著奶白色長毛，寬大的蹄能踩雪。",
+   "audio": null
+  },
+  "habit:reindeer": {
+   "text": "成功了！馴鹿的習性是「雪下覓食」。馴鹿冬天用寬大的蹄子挖開積雪，吃底下的地衣和苔蘚。公鹿母鹿都會長角。",
+   "audio": null
+  },
+  "hint:reindeer": {
+   "text": "馴鹿好像沒有反應。小提示：牠會在雪底下找植物吃。",
+   "audio": null
+  },
+  "intro:alpaca": {
+   "text": "羊駝。蓬鬆的毛一路長到脖子，香蕉形的耳朵常常豎起。",
+   "audio": null
+  },
+  "habit:alpaca": {
+   "text": "成功了！羊駝的習性是「噴氣警告」。羊駝被吵到會先豎起耳朵、噴氣警告，再不行就吐口水。",
+   "audio": null
+  },
+  "hint:alpaca": {
+   "text": "羊駝好像沒有反應。小提示：牠很溫和，但不喜歡被打擾。",
+   "audio": null
+  },
+  "intro:polarbear": {
+   "text": "北極熊。厚實白毛下其實是黑色皮膚，巨大的前掌像船槳。",
+   "audio": null
+  },
+  "habit:polarbear": {
+   "text": "成功了！北極熊的習性是「冰海獵手」。北極熊是游泳高手，一口氣能游上百公里，在浮冰邊等獵物。",
+   "audio": null
+  },
+  "hint:polarbear": {
+   "text": "北極熊好像沒有反應。小提示：牠的食物來自冰冷的海裡。",
+   "audio": null
+  },
+  "intro:snowleopard": {
+   "text": "雪豹。灰白毛上的玫瑰斑是偽裝，粗長的尾巴幾乎和身體一樣長。",
+   "audio": null
+  },
+  "habit:snowleopard": {
+   "text": "成功了！雪豹的習性是「山中幽靈」。雪豹在岩壁間幾乎隱形，粗長的尾巴能當圍巾保暖，也幫忙平衡。",
+   "audio": null
+  },
+  "hint:snowleopard": {
+   "text": "雪豹好像沒有反應。小提示：牠是「山中幽靈」，要很安靜才看得到。",
+   "audio": null
+  },
+  "intro:arcticfox": {
+   "text": "北極狐。短耳短吻減少散熱，冬毛雪白蓬鬆。",
+   "audio": null
+  },
+  "habit:arcticfox": {
+   "text": "成功了！北極狐的習性是「聽聲撲雪」。北極狐能聽見雪下旅鼠的聲音，高高跳起後頭朝下撲進雪裡。",
+   "audio": null
+  },
+  "hint:arcticfox": {
+   "text": "北極狐好像沒有反應。小提示：牠的耳朵很靈，一點聲音都聽得到。",
+   "audio": null
+  },
+  "intro:puffin": {
+   "text": "北極海鸚。黑白相間的身體配上三色大喙，站立時像穿著燕尾服。",
+   "audio": null
+  },
+  "habit:puffin": {
+   "text": "成功了！北極海鸚的習性是「叼魚成串」。北極海鸚的喙一次能橫叼十幾條小魚，喙裡的倒刺能把魚夾牢。",
+   "audio": null
+  },
+  "hint:puffin": {
+   "text": "北極海鸚好像沒有反應。小提示：牠是會潛水的海鳥。",
+   "audio": null
+  }
+ }
+}

@@ -3,71 +3,74 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#0b1410">
+<meta name="theme-color" content="#7cc6f2">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Huninn&display=swap">
 <title>自然博物館｜MUSEUM OF LIVING NATURE</title>
 <link rel="icon" href="data:,">
 <style>
-:root{--gold:#e9c877;--gold2:#fff1c4;--text:#f6f0da;--muted:#c3c9b4;--title:"Noto Serif TC","Source Han Serif TC","PMingLiU","Microsoft JhengHei",serif;--ui:"Noto Sans TC","Microsoft JhengHei","PingFang TC",system-ui,sans-serif}
-*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:#07100c;color:var(--text);font-family:var(--ui);user-select:none;-webkit-user-select:none}
+:root{--sky:#7cc6f2;--sun:#ffd23f;--sun-d:#e3a400;--leaf:#7ed957;--leaf-d:#46a82b;--pink:#ff8fbf;--pink-d:#e2578f;--orange:#ff9f43;--ink:#4a3320;--muted:#8a6f55;--paper:#fffdf6;--font:"Huninn","jf-openhuninn","Microsoft JhengHei","PingFang TC",system-ui,sans-serif}
+*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:#bfe6ff;color:var(--ink);font-family:var(--font);user-select:none;-webkit-user-select:none}
 #bg{position:fixed;inset:0;width:100%;height:100%}
-.vignette{position:fixed;inset:0;background:radial-gradient(ellipse at 50% 40%,transparent 30%,#000a 100%);pointer-events:none}
-#hub{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(18px,4vh,40px);padding:20px;transition:opacity .5s}
+#hub{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(16px,3.6vh,36px);padding:20px;transition:opacity .5s}
 #hub.off{opacity:0;pointer-events:none}
 .logo{text-align:center}
-.logo .k{font:700 12px/1 Georgia,serif;letter-spacing:.6em;color:var(--gold);display:block;margin-bottom:14px}
-.logo h1{margin:0;font:900 clamp(34px,6vw,72px)/1.1 var(--title);letter-spacing:.18em;background:linear-gradient(#fff7da,#e9c877 55%,#9d7330);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 4px 0 #0008)}
-.logo .rule{width:min(520px,70vw);height:12px;margin:14px auto 0;background:linear-gradient(90deg,transparent,var(--gold),transparent) center/100% 1px no-repeat;position:relative}
-.logo .rule:after{content:"◆";position:absolute;left:50%;top:50%;transform:translate(-50%,-55%);color:var(--gold);font-size:12px}
-.cards{display:flex;gap:clamp(14px,3vw,36px);flex-wrap:wrap;justify-content:center}
-.card{position:relative;width:min(380px,86vw);height:clamp(250px,40vh,340px);border:1px solid #e9c87755;border-radius:6px;overflow:hidden;cursor:pointer;background:#0d1a13;transition:transform .25s,border-color .25s,box-shadow .25s;outline:none}
-.card .art{position:absolute;inset:0;background-size:cover;transition:transform 6s ease-out}
-.card.grass .art{background:radial-gradient(circle at 70% 20%,#f8e9b0aa,transparent 35%),linear-gradient(170deg,#9cb979 0%,#4f6b3a 45%,#1f2e1d 100%)}
-.card.zoo .art{background:radial-gradient(circle at 25% 18%,#ffe7b5bb,transparent 38%),linear-gradient(175deg,#e9c891 0%,#a98b4f 42%,#3b3622 100%)}
-.card svg.scene{position:absolute;inset:auto 0 0 0;width:100%;height:70%}
-.card .shade{position:absolute;inset:0;background:linear-gradient(180deg,transparent 35%,#050b08f0 92%)}
-.card .info{position:absolute;left:22px;right:22px;bottom:18px}
-.card .info .en{font:700 11px Georgia,serif;letter-spacing:.42em;color:var(--gold)}
-.card .info h2{margin:6px 0 4px;font:900 30px var(--title);letter-spacing:.14em}
-.card .info p{margin:0 0 12px;color:var(--muted);font-size:13px;line-height:1.6}
-.meter{display:flex;align-items:center;gap:10px;font-size:12px;color:var(--muted);margin-top:5px}
-.meter b{flex:1;height:5px;background:#ffffff1f;border-radius:3px;overflow:hidden;position:relative}
-.meter b i{position:absolute;inset:0 auto 0 0;background:linear-gradient(90deg,#b8862f,#f5dc9b)}
-.meter.h b i{background:linear-gradient(90deg,#6f9e5c,#c8f0a4)}
-.card .play{position:absolute;top:16px;right:16px;padding:7px 14px;border:1px solid var(--gold);background:#0b1610cc;color:var(--gold2);font:800 13px var(--ui);letter-spacing:.2em;opacity:0;transform:translateY(-6px);transition:.25s}
-.card.sel,.card:hover{transform:translateY(-6px) scale(1.02);border-color:var(--gold);box-shadow:0 0 0 1px var(--gold),0 18px 50px #000a,0 0 40px #e9c87733}
-.card.sel .art,.card:hover .art{transform:scale(1.08)}
-.card.sel .play,.card:hover .play{opacity:1;transform:none}
-.bar{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
-.btn{min-width:170px;padding:12px 22px;border:1px solid #e9c87788;background:linear-gradient(#18291fe6,#0c1711e6);color:var(--text);font:800 15px var(--ui);letter-spacing:.18em;cursor:pointer;clip-path:polygon(10px 0,calc(100% - 10px) 0,100% 50%,calc(100% - 10px) 100%,10px 100%,0 50%)}
-.btn:hover,.btn:focus-visible{background:linear-gradient(#e9c877,#b8862f);color:#160f05;outline:none}
-.foot{position:fixed;bottom:14px;left:0;right:0;text-align:center;font-size:12px;color:#c3c9b499;letter-spacing:.12em}
-.foot .key{display:inline-grid;place-items:center;min-width:24px;height:22px;padding:0 6px;border:1px solid #e9c87788;border-radius:3px;margin:0 3px;color:var(--gold2);font-weight:800}
-#stage{position:fixed;inset:0;border:0;width:100%;height:100%;background:#000;display:none}
+.logo .k{display:inline-block;padding:5px 16px;border-radius:14px;background:#fff;color:var(--sky);font:900 12px/1.4 var(--font);letter-spacing:.4em;box-shadow:0 4px 0 #0000001a;margin-bottom:10px}
+.logo h1{margin:0;font:900 clamp(40px,6.4vw,78px)/1.15 var(--font);letter-spacing:.12em;color:#fff;text-shadow:0 5px 0 var(--orange),0 -3px 0 var(--orange),4px 0 0 var(--orange),-4px 0 0 var(--orange),0 11px 0 #c96f18,0 16px 30px #0003;animation:bob 3s ease-in-out infinite}
+.logo .sub{margin-top:10px;font:900 16px var(--font);color:#2f7fb3}
+@keyframes bob{50%{transform:translateY(-6px)}}
+.cards{display:flex;gap:clamp(16px,3vw,40px);flex-wrap:wrap;justify-content:center}
+.card{position:relative;width:min(380px,86vw);height:clamp(260px,42vh,350px);border:7px solid #fff;border-radius:34px;overflow:hidden;cursor:pointer;background:#fff;transition:transform .2s,box-shadow .2s;outline:none;box-shadow:0 10px 0 #0000001f,0 20px 40px #1c5a8a33}
+.card .art{position:absolute;inset:0;transition:transform 6s ease-out}
+.card.grass .art{background:radial-gradient(circle at 78% 18%,#fff6b0 0 34px,#fff6b000 80px),linear-gradient(#9fe0ff 0%,#d6f4ff 40%,#a8e77f 40.5%,#6cc24a 100%)}
+.card.zoo .art{background:radial-gradient(circle at 22% 18%,#fff2b0 0 34px,#fff2b000 80px),linear-gradient(#ffd8a8 0%,#fff0c9 40%,#f7d27a 40.5%,#e6b25a 100%)}
+.card svg.scene{position:absolute;inset:auto 0 30% 0;width:100%;height:62%}
+.card .info{position:absolute;left:0;right:0;bottom:0;padding:12px 20px 16px;background:var(--paper);border-top:5px solid #fff}
+.card .info .en{display:inline-block;padding:3px 10px;border-radius:10px;font:900 10px var(--font);letter-spacing:.3em;color:#fff;background:var(--leaf)}
+.card.zoo .info .en{background:var(--orange)}
+.card .info h2{margin:4px 0 2px;font:900 28px var(--font);letter-spacing:.1em;color:var(--leaf-d)}
+.card.zoo .info h2{color:#d9771a}
+.card .info p{margin:0 0 8px;color:var(--muted);font-size:13px;line-height:1.55;font-weight:700}
+.meter{display:flex;align-items:center;gap:10px;font-size:12px;font-weight:900;color:var(--muted);margin-top:4px}
+.meter b{flex:1;height:12px;background:#f0e6cf;border-radius:8px;overflow:hidden;position:relative;border:2px solid #fff}
+.meter b i{position:absolute;inset:0 auto 0 0;border-radius:8px;background:var(--leaf)}
+.meter.h b i{background:var(--sun)}
+.card .play{position:absolute;top:14px;right:14px;padding:8px 16px;border:4px solid #fff;border-radius:18px;background:var(--pink);color:#fff;font:900 15px var(--font);letter-spacing:.1em;box-shadow:0 4px 0 var(--pink-d);transform:scale(.9);transition:.2s}
+.card.sel,.card:hover{transform:translateY(-8px) rotate(-1deg) scale(1.02);box-shadow:0 14px 0 #0000001f,0 26px 50px #1c5a8a44,0 0 0 6px var(--sun)}
+.card.sel .art,.card:hover .art{transform:scale(1.06)}
+.card.sel .play,.card:hover .play{transform:scale(1.08);animation:bob 1.2s ease-in-out infinite}
+.bar{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
+.btn{min-width:160px;padding:13px 24px;border:5px solid #fff;border-radius:24px;background:var(--sky);color:#fff;font:900 18px var(--font);letter-spacing:.1em;cursor:pointer;box-shadow:0 6px 0 #3d95c9;text-shadow:0 2px 0 #0002;transition:transform .12s}
+.btn#tour{background:var(--leaf);box-shadow:0 6px 0 var(--leaf-d)}
+.btn:hover,.btn:focus-visible{transform:translateY(-3px);outline:none}
+.btn:active{transform:translateY(4px);box-shadow:0 2px 0 #3d95c9}
+.foot{position:fixed;bottom:12px;left:50%;transform:translateX(-50%);padding:6px 16px;border-radius:18px;background:#fffdf6cc;text-align:center;font-size:13px;font-weight:700;color:var(--muted);white-space:nowrap}
+.foot .key{display:inline-grid;place-items:center;min-width:24px;height:24px;padding:0 6px;border:2px solid #fff;border-radius:8px;margin:0 3px;background:var(--sun);color:#5a3b00;font-weight:900;box-shadow:0 2px 0 var(--sun-d)}
+#stage{position:fixed;inset:0;border:0;width:100%;height:100%;background:#bfe6ff;display:none}
 #stage.on{display:block}
-#veil{position:fixed;inset:0;background:#07100c;display:grid;place-items:center;opacity:0;pointer-events:none;transition:opacity .45s;z-index:5}
+#veil{position:fixed;inset:0;background:linear-gradient(#8fd3ff,#d9f1ff);display:grid;place-items:center;opacity:0;pointer-events:none;transition:opacity .45s;z-index:5}
 #veil.on{opacity:1;pointer-events:auto}
-#veil .ring{width:64px;height:64px;border-radius:50%;border:3px solid #e9c87733;border-top-color:var(--gold);animation:spin 1s linear infinite}
-#veil small{display:block;margin-top:16px;text-align:center;color:var(--gold);letter-spacing:.4em;font-weight:800}
+#veil .ring{width:70px;height:70px;margin:auto;border-radius:50%;border:8px solid #fff;border-top-color:var(--sun);border-right-color:var(--pink);animation:spin .9s linear infinite}
+#veil small{display:block;margin-top:16px;text-align:center;color:#fff;font:900 18px var(--font);letter-spacing:.3em;text-shadow:0 3px 0 #3d95c9}
 @keyframes spin{to{transform:rotate(360deg)}}
-@media (max-height:620px){.card{height:220px}.logo h1{font-size:34px}}
+@media (max-height:620px){.card{height:230px}.logo h1{font-size:36px}.card .info p{display:none}}
 </style>
 </head>
 <body>
-<canvas id="bg"></canvas><div class="vignette"></div>
+<canvas id="bg"></canvas>
 <section id="hub">
-  <div class="logo"><span class="k">MUSEUM OF LIVING NATURE</span><h1>自然博物館</h1><div class="rule"></div></div>
+  <div class="logo"><span class="k">MUSEUM OF LIVING NATURE</span><h1>自然博物館</h1><div class="sub">選一個世界，出發去探險吧！</div></div>
   <div class="cards">
     <div class="card grass sel" tabindex="0" data-game="beneath-the-grass" data-i="0">
       <div class="art"></div>
-      <svg class="scene" viewBox="0 0 400 220" preserveAspectRatio="xMidYMax slice"><g fill="#1c2a18" opacity=".9"><path d="M0 220V120q20-60 30 0 8-90 22-10 10-70 20 5 14-80 24 0 6-60 22 10 12-75 24-5 10-60 26 15 14-85 22-5 18-60 28 20 8-90 24-10 12-70 26 10 14-60 22 20 16-80 24-5 10-55 26 25V220z"/></g><g fill="#c4202c"><ellipse cx="250" cy="150" rx="22" ry="17"/></g><g fill="#111"><circle cx="242" cy="146" r="4"/><circle cx="258" cy="156" r="4"/><circle cx="252" cy="141" r="3"/><circle cx="268" cy="148" r="3"/><ellipse cx="231" cy="150" rx="7" ry="8"/></g><path d="M250 133V167" stroke="#111" stroke-width="2"/><circle cx="120" cy="80" r="3" fill="#fff8" /><circle cx="300" cy="60" r="2" fill="#fff8"/></svg>
-      <div class="shade"></div><span class="play">開始 ▶</span>
+      <svg class="scene" viewBox="0 0 400 220" preserveAspectRatio="xMidYMax slice"><g fill="#3fa53a"><path d="M0 220V120q20-60 30 0 8-90 22-10 10-70 20 5 14-80 24 0 6-60 22 10 12-75 24-5 10-60 26 15 14-85 22-5 18-60 28 20 8-90 24-10 12-70 26 10 14-60 22 20 16-80 24-5 10-55 26 25V220z"/></g><g fill="#c4202c"><ellipse cx="250" cy="150" rx="22" ry="17"/></g><g fill="#111"><circle cx="242" cy="146" r="4"/><circle cx="258" cy="156" r="4"/><circle cx="252" cy="141" r="3"/><circle cx="268" cy="148" r="3"/><ellipse cx="231" cy="150" rx="7" ry="8"/></g><path d="M250 133V167" stroke="#111" stroke-width="2"/><g fill="#fff"><circle cx="120" cy="60" r="5"/><circle cx="300" cy="40" r="4"/></g></svg>
+      <span class="play">出發 ▶</span>
       <div class="info"><span class="en">BENEATH THE GRASS</span><h2>草葉之下</h2><p>縮小成種子大小，鑽進土壤與蕨坡，用對的方法和 36 種小生物互動。</p>
         <div class="meter"><span>觀察</span><b><i id="g-seen"></i></b><span id="g-seen-t">0/36</span></div><div class="meter h"><span>習性</span><b><i id="g-hab"></i></b><span id="g-hab-t">0/36</span></div></div>
     </div>
     <div class="card zoo" tabindex="0" data-game="wildbank-zoo" data-i="1">
       <div class="art"></div>
-      <svg class="scene" viewBox="0 0 400 220" preserveAspectRatio="xMidYMax slice"><path d="M0 170q120-30 220 0t180-10V220H0z" fill="#3a3320"/><g fill="#2a2515"><path d="M70 170c0-40 6-70 30-110l4 2c-14 30-20 60-20 108z"/><ellipse cx="102" cy="58" rx="54" ry="14"/></g><g fill="#5a4426"><path d="M270 168l6-58 10 0 2 58h-6l-2-44-4 44z"/><path d="M296 168l2-58h10l2 58h-6l-2-44-1 44z"/><ellipse cx="292" cy="108" rx="30" ry="16"/><path d="M308 100l22-78 10 2-18 80z"/><ellipse cx="340" cy="24" rx="12" ry="7"/></g><g fill="#3b2a17"><circle cx="280" cy="104" r="4"/><circle cx="296" cy="112" r="4"/><circle cx="306" cy="100" r="3"/><circle cx="318" cy="70" r="3"/><circle cx="326" cy="48" r="3"/></g></svg>
-      <div class="shade"></div><span class="play">開始 ▶</span>
+      <svg class="scene" viewBox="0 0 400 220" preserveAspectRatio="xMidYMax slice"><path d="M0 170q120-30 220 0t180-10V220H0z" fill="#d9a24a"/><g fill="#5bb04a"><path d="M70 170c0-40 6-70 30-110l4 2c-14 30-20 60-20 108z"/><ellipse cx="102" cy="58" rx="54" ry="14"/></g><g fill="#f2b84b"><path d="M270 168l6-58 10 0 2 58h-6l-2-44-4 44z"/><path d="M296 168l2-58h10l2 58h-6l-2-44-1 44z"/><ellipse cx="292" cy="108" rx="30" ry="16"/><path d="M308 100l22-78 10 2-18 80z"/><ellipse cx="340" cy="24" rx="12" ry="7"/></g><g fill="#a5641c"><circle cx="280" cy="104" r="4"/><circle cx="296" cy="112" r="4"/><circle cx="306" cy="100" r="3"/><circle cx="318" cy="70" r="3"/><circle cx="326" cy="48" r="3"/></g></svg>
+      <span class="play">出發 ▶</span>
       <div class="info"><span class="en">WILDBANK ZOO</span><h2>野岸動物園</h2><p>沿木棧道走過草原、獅岩丘、熱帶林與全新極地展區，認識 36 種動物的習性。</p>
         <div class="meter"><span>觀察</span><b><i id="z-seen"></i></b><span id="z-seen-t">0/36</span></div><div class="meter h"><span>習性</span><b><i id="z-hab"></i></b><span id="z-hab-t">0/36</span></div></div>
     </div>
@@ -110,9 +113,10 @@ const bg=$('bg'),cx=bg.getContext('2d');let W,H,motes=[];
 function size(){W=bg.width=innerWidth*devicePixelRatio;H=bg.height=innerHeight*devicePixelRatio;motes=Array.from({length:70},()=>({x:Math.random()*W,y:Math.random()*H,r:(1+Math.random()*2.6)*devicePixelRatio,v:.15+Math.random()*.5,p:Math.random()*7}));}
 size();addEventListener('resize',size);
 function draw(t){
-  if(!playing){const g=cx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#13231a');g.addColorStop(.6,'#0b1610');g.addColorStop(1,'#050a07');cx.fillStyle=g;cx.fillRect(0,0,W,H);
-    cx.fillStyle='#0f1c14';cx.beginPath();cx.moveTo(0,H);for(let x=0;x<=W;x+=18*devicePixelRatio){cx.lineTo(x,H-(40+30*Math.sin(x*.01+t/2400)+25*Math.sin(x*.037))*devicePixelRatio);}cx.lineTo(W,H);cx.fill();
-    for(const m of motes){m.y-=m.v;m.x+=Math.sin(t/1600+m.p)*.3;if(m.y<-10){m.y=H+10;m.x=Math.random()*W;}const a=.35+.35*Math.sin(t/700+m.p);cx.fillStyle=`rgba(245,220,155,${a})`;cx.beginPath();cx.arc(m.x,m.y,m.r,0,7);cx.fill();}}
+  if(!playing){const d=devicePixelRatio,g=cx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#8fd3ff');g.addColorStop(.7,'#d9f1ff');g.addColorStop(1,'#eafaff');cx.fillStyle=g;cx.fillRect(0,0,W,H);
+    cx.fillStyle='#fff';for(let i=0;i<5;i++){const x=((t/40*(.4+i*.13)+i*W/4)%(W+300*d))-150*d,y=(60+i*70)*d%(H*.5);for(const [ox,oy,r] of [[0,0,34],[38,-10,42],[80,0,32],[40,12,30]]){cx.beginPath();cx.arc(x+ox*d,y+oy*d,r*d,0,7);cx.fill();}}
+    for(const [c,o,a] of [['#9ee07a',70,40],['#7ed957',40,28]]){cx.fillStyle=c;cx.beginPath();cx.moveTo(0,H);for(let x=0;x<=W;x+=18*d){cx.lineTo(x,H-(o+a*Math.sin(x*.004+t/3000+o)+12*Math.sin(x*.02))*d);}cx.lineTo(W,H);cx.fill();}
+    for(const m of motes){m.y-=m.v;m.x+=Math.sin(t/1600+m.p)*.3;if(m.y<-10){m.y=H+10;m.x=Math.random()*W;}const a=.4+.3*Math.sin(t/700+m.p);cx.fillStyle=`rgba(255,${180+(m.p*10|0)%60},${90+(m.p*30|0)%120},${a})`;cx.beginPath();cx.arc(m.x,m.y,m.r,0,7);cx.fill();}}
   requestAnimationFrame(draw);
 }
 requestAnimationFrame(draw);progress();cards[0].focus();

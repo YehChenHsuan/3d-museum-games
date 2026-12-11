@@ -25,7 +25,8 @@ function sprite(kind){
     const ch={note:'♪',q:'?',bang:'!',dots:'…'}[kind]||'✦';x.fillStyle=kind==='q'?'#ffd7a8':'#fff2b8';x.strokeText(ch,0,2);x.fillText(ch,0,2);}
   const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;return t;
 }
-export function createHabits({scene,camera,shell,tools,catalog,sites,storageKey,getTarget,unit=.2,maxRoot=4,game}){
+export function createHabits({scene,camera,shell,tools,catalog,sites,storageKey,getTarget,unit=.2,maxRoot=4,game,voice}){
+  const say=(k,t)=>voice?.say(k,t);
   const textures={},mats={};
   const mat=k=>mats[k]??=new T.SpriteMaterial({map:textures[k]??=sprite(k),transparent:true,depthWrite:false,blending:k==='glow'||k==='light'?T.AdditiveBlending:T.NormalBlending});
   const parts=[],active=[],roots=new Map();
@@ -35,7 +36,7 @@ export function createHabits({scene,camera,shell,tools,catalog,sites,storageKey,
   // 介面：生物卡＋工具列
   const card=document.createElement('aside');card.className='gx-specimen gx-hidden';shell.layer.append(card);
   const bar=document.createElement('div');bar.className='gx-tools gx-hidden';bar.innerHTML='<span class="lbl">觀察工具</span>';shell.layer.append(bar);
-  const back=document.createElement('button');back.className='gx-close gx-back gx-hidden';back.innerHTML='<span class="gx-key">E</span> 返回步行';shell.layer.append(back);
+  const back=document.createElement('button');back.className='gx-close gx-back gx-hidden';back.innerHTML='✕ 結束觀察 <span class="gx-key">Esc</span>';shell.layer.append(back);
   tools.forEach((t,i)=>{const b=document.createElement('button');b.className='gx-tool';b.dataset.tool=t.id;b.title=t.name+'：'+t.desc;b.innerHTML=`<span class="n">${i+1}</span><span class="ic">${t.icon}</span><span class="t">${t.name}</span>`;b.onclick=()=>use(t.id);bar.append(b);});
   let current=null,busy=0,wrong=null;
   function render(){
@@ -43,8 +44,8 @@ export function createHabits({scene,camera,shell,tools,catalog,sites,storageKey,
     card.innerHTML=`<span class="k">${s.zone||'SPECIMEN'}</span><h2>${s.name}</h2><em>${s.latin}</em><p>${s.note}</p>`+
      (h?`<div class="gx-habit${ok?' done':''}">${ok?`<b>✦ 習性：${h.name}</b><br>${h.text}`:`<b>✦ 習性未解鎖</b><br>從下方工具列挑一樣東西，看看牠會不會有反應。${wrong===s.id?`<br><span class="hint">線索：${h.hint}</span>`:''}`}</div>`:'');
   }
-  function show(site){current=site;wrong=null;render();card.classList.remove('gx-hidden');bar.classList.remove('gx-hidden');back.classList.remove('gx-hidden');}
-  function hide(){current=null;card.classList.add('gx-hidden');bar.classList.add('gx-hidden');back.classList.add('gx-hidden');}
+  function show(site){current=site;wrong=null;render();say('intro:'+site.id,site.name+'。'+(site.note||''));card.classList.remove('gx-hidden');bar.classList.remove('gx-hidden');back.classList.remove('gx-hidden');}
+  function hide(){if(current)voice?.stop();current=null;card.classList.add('gx-hidden');bar.classList.add('gx-hidden');back.classList.add('gx-hidden');}
   back.onclick=()=>shell.onBack?.();
   function findRoot(id){
     if(roots.has(id))return roots.get(id);
@@ -83,12 +84,12 @@ export function createHabits({scene,camera,shell,tools,catalog,sites,storageKey,
       if(ok){
         const first=!done.has(id);done.add(id);try{localStorage.setItem(storageKey,JSON.stringify([...done]));}catch{}
         react(id,h.react);shell.sfx('success');burst('bang',target.clone().add(new T.Vector3(0,unit*2.2,0)),1,{speed:.15,life:1.6,size:1.6});
-        shell.toast(first?'習性發現':'再次互動',current.name+'・'+h.name,{icon:'✦'});
+        shell.toast(first?'習性發現':'再次互動',current.name+'・'+h.name,{icon:'✦'});say('habit:'+id,'成功了！'+current.name+'的習性是「'+h.name+'」。'+h.text);
         if(first&&done.size===sites.length)setTimeout(()=>shell.toast('全部達成','所有生物的習性都發現了！',{icon:'🏆'}),1200);
         shell.onHabit?.(id,first);
       }else{
         wrong=id;shell.sfx('fail');burst('q',target.clone().add(new T.Vector3(0,unit*2,0)),1,{speed:.12,life:1.4,size:1.4});
-        react(id,'freeze',1.1,false);shell.toast('沒有反應',(current.name)+'好像不太在意'+tool.name+'。',{icon:'?',kind:'bad'});
+        react(id,'freeze',1.1,false);shell.toast('沒有反應',(current.name)+'好像不太在意'+tool.name+'。',{icon:'?',kind:'bad'});if(h)say('hint:'+id,current.name+'好像沒有反應。小提示：'+h.hint);
       }
       render();
     },delay);

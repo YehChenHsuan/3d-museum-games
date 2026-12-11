@@ -1,5 +1,5 @@
 # dependencies / caches
-node_modules/
+node_modules
 .npm-cache/
 # build output (CI rebuilds it)
 dist/
@@ -27,4 +27,5 @@ Thumbs.db
 *.mp4
 *.mov
 *.psd
-*.blend__pycache__/
+*.blend
+__pycache__/
