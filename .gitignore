@@ -29,3 +29,4 @@ Thumbs.db
 *.psd
 *.blend
 __pycache__/
+!site/media/tour.mp4

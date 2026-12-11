@@ -26,7 +26,9 @@ await Promise.all(views.map(async v=>{
   // 介紹影片視窗
   await page.click('#watch').catch(e=>console.error(name,'watch',e.message));await page.clock.runFor(200);
   const vs=await page.evaluate(()=>{const v=document.getElementById('vidv');v.muted=true;try{v.pause();v.currentTime=60;}catch{}return {open:document.getElementById('vid').classList.contains('on'),err:v.error?.code||0,can:v.canPlayType('video/mp4; codecs="avc1.640028"')};});
-  console.log(name,'video',JSON.stringify(vs));await page.waitForTimeout(2500);await shot(`${out}/${name}-0-video.jpg`);
+  console.log(name,'video',JSON.stringify(vs));
+  const meta=await page.evaluate(()=>new Promise(r=>{const v=document.getElementById('vidv');if(v.readyState>=1)return r({dur:v.duration});v.preload='auto';v.addEventListener('loadedmetadata',()=>r({dur:v.duration}),{once:true});v.addEventListener('error',()=>r({err:v.error?.code}),{once:true});v.load();setTimeout(()=>r({timeout:true,net:v.networkState}),15000);}));
+  console.log(name,'video-meta',JSON.stringify(meta));if(!meta.dur)process.exitCode=1;await page.waitForTimeout(2500);await shot(`${out}/${name}-0-video.jpg`);
   await page.keyboard.press('Escape');await page.clock.runFor(100);
   for(const [game,steps] of Object.entries(plan)){
     await page.goto(base+game+'/?tour&capture');
