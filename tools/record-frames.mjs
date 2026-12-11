@@ -26,12 +26,12 @@ async function shoot({page,cdp}){
   await page.clock.runFor(Math.max(1,STEP-17));
   await page.evaluate(()=>{globalThis.__skipRender=false;});
   await page.clock.runFor(17);
-  await page.screenshot({path:`${out}/frames/${String(n).padStart(6,'0')}.jpg`,type:'jpeg',quality:90});
+  await page.screenshot({path:`${out}/frames/${String(n).padStart(6,'0')}.jpg`,type:'jpeg',quality:90,timeout:300e3});
   n++;
   // CSS 動畫不吃假時鐘，依實際錄一格花的時間把它放慢，讓動畫速度和遊戲一致
   const r=Math.min(1,Math.max(.005,STEP/(Date.now()-t)));rate=rate*.8+r*.2;
   if(Math.abs(rate-lastRate)/rate>.15){lastRate=rate;await cdp.send('Animation.setPlaybackRate',{playbackRate:rate}).catch(()=>{});}
-  if(n%(FPS*5)===0)log('frame',(Date.now()-t)+'ms');
+  if(n%(FPS*2)===0)log('frame',(Date.now()-t)+'ms');
 }
 async function idle({page},until,limitMs=6*60e3){
   const end=Date.now()+limitMs;
@@ -50,6 +50,8 @@ async function hub(seconds,key){
 async function game(path,key){
   const p=await open(base+path+'/?tour&capture');
   await idle(p,()=>!!window.__tourSeg);log(key,'ready');
+  // 第一次重畫要編譯所有著色器，在軟體繪圖下可能要好幾分鐘：先暖機，這幾格不收進影片
+  for(let i=0;i<3;i++){const t=Date.now();await p.page.clock.runFor(17);await p.page.screenshot({type:'jpeg',timeout:600e3});log('warm-up',Date.now()-t,'ms');}
   const s=now();let cur=null;
   for(let guard=0;guard<FPS*600;guard++){
     const st=await p.page.evaluate(()=>({seg:window.__tourSeg||null,done:!!window.__tourDone}));
