@@ -23,6 +23,7 @@ jobs:
           cp -r BeneathTheGrass/dist/. _site/beneath-the-grass/
           cp -r WildbankZoo/dist/. _site/wildbank-zoo/
       - name: Install recorder
+        timeout-minutes: 12
         run: |
           npm i --no-save playwright@1
           npx playwright install --with-deps chromium
