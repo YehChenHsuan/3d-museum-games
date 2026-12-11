@@ -52,6 +52,20 @@
 #veil .ring{width:70px;height:70px;margin:auto;border-radius:50%;border:8px solid #fff;border-top-color:var(--sun);border-right-color:var(--pink);animation:spin .9s linear infinite}
 #veil small{display:block;margin-top:16px;text-align:center;color:#fff;font:900 18px var(--font);letter-spacing:.3em;text-shadow:0 3px 0 #3d95c9}
 @keyframes spin{to{transform:rotate(360deg)}}
+.btn#watch{background:var(--pink);box-shadow:0 6px 0 var(--pink-d)}
+#vid{position:fixed;inset:0;z-index:20;display:grid;place-items:center;padding:calc(10px + env(safe-area-inset-top)) calc(10px + env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) calc(10px + env(safe-area-inset-left));background:#1c5a8acc;opacity:0;pointer-events:none;transition:opacity .25s}
+#vid.on{opacity:1;pointer-events:auto}
+#vid .box{position:relative;width:min(960px,100%,calc((100dvh - 120px) * 16 / 9));padding:12px 12px 14px;border:7px solid #fff;border-radius:30px;background:var(--paper);box-shadow:0 10px 0 #0000002a,0 24px 60px #0005;transform:scale(.92);transition:transform .3s cubic-bezier(.2,1.4,.4,1)}
+#vid.on .box{transform:none}
+#vid .hd{display:flex;align-items:center;gap:10px;margin:0 4px 10px}
+#vid .hd .en{padding:3px 10px;border-radius:10px;background:var(--pink);color:#fff;font:900 10px var(--font);letter-spacing:.3em}
+#vid .hd h3{flex:1;margin:0;font:900 22px var(--font);letter-spacing:.08em;color:var(--ink)}
+#vid .x{width:48px;height:48px;flex:none;border:5px solid #fff;border-radius:50%;background:var(--pink);color:#fff;font:900 20px var(--font);cursor:pointer;box-shadow:0 4px 0 var(--pink-d)}
+#vid .x:active{transform:translateY(3px);box-shadow:0 1px 0 var(--pink-d)}
+#vid video{display:block;width:100%;aspect-ratio:16/9;border-radius:18px;background:#000}
+#vid video::cue{font-family:var(--font);font-size:clamp(14px,2.2vw,22px);background:#fffdf6ee;color:#4a3320}
+@media (max-height:500px){#vid .box{width:min(960px,100%,calc((100dvh - 70px) * 16 / 9));padding:8px 8px 10px;border-width:5px;border-radius:22px}#vid .hd{margin:0 2px 6px}#vid .hd h3{font-size:17px}#vid .hd .en{display:none}#vid .x{width:40px;height:40px;font-size:16px;border-width:4px}}
+@media (max-width:600px){#vid .hd h3{font-size:18px}#vid .hd .en{display:none}}
 @media (max-height:620px){.card{height:230px}.logo h1{font-size:36px}.card .info p{display:none}}
 @media (pointer:coarse),(max-height:500px),(max-width:600px){.foot{display:none}}
 </style>
@@ -76,9 +90,13 @@
         <div class="meter"><span>觀察</span><b><i id="z-seen"></i></b><span id="z-seen-t">0/36</span></div><div class="meter h"><span>習性</span><b><i id="z-hab"></i></b><span id="z-hab-t">0/36</span></div></div>
     </div>
   </div>
-  <div class="bar"><button class="btn" id="tour">旁白導覽</button><button class="btn" id="full">全螢幕</button></div>
+  <div class="bar"><button class="btn" id="watch">▶ 觀看介紹影片</button><button class="btn" id="tour">旁白導覽</button><button class="btn" id="full">全螢幕</button></div>
 </section>
 <div class="foot"><span class="key">←</span><span class="key">→</span> 選擇　<span class="key">Enter</span> 開始　<span class="key">F</span> 全螢幕　・　建議使用桌面版 Chrome 或 Edge</div>
+<div id="vid" role="dialog" aria-modal="true" aria-label="介紹影片"><div class="box">
+  <div class="hd"><span class="en">TOUR VIDEO</span><h3>自然博物館介紹影片</h3><button class="x" id="vidx" aria-label="關閉">✕</button></div>
+  <video id="vidv" controls playsinline preload="none" poster="./media/poster.jpg"><source src="./media/tour.mp4" type="video/mp4"><track kind="subtitles" srclang="zh-Hant" label="中文字幕" src="./media/tour.vtt" default></video>
+</div></div>
 <iframe id="stage" title="遊戲畫面" allow="fullscreen; gamepad; autoplay"></iframe>
 <div id="veil"><div><div class="ring"></div><small>LOADING</small></div></div>
 <script>
@@ -99,10 +117,14 @@ function launch(game,extra=''){
 function home(){playing=false;tourQueue=[];veil.classList.add('on');setTimeout(()=>{stage.classList.remove('on');stage.src='about:blank';hub.classList.remove('off');veil.classList.remove('on');progress();cards[sel].focus();},400);}
 cards.forEach((c,i)=>{c.onmouseenter=()=>mark(i);c.onclick=()=>launch(c.dataset.game);c.onkeydown=e=>{if(e.key==='Enter')launch(c.dataset.game);};});
 function tour(){tourQueue=['wildbank-zoo'];launch('beneath-the-grass','tour'+(capture?'&capture':''));}
+const vid=$('vid'),vidv=$('vidv');let vidOn=false;
+function openVid(){vidOn=true;tick(880);vid.classList.add('on');vidv.play?.().catch(()=>{});setTimeout(()=>$('vidx').focus(),50);}
+function closeVid(){if(!vidOn)return;vidOn=false;vidv.pause();vid.classList.remove('on');$('watch').focus();}
+$('watch').onclick=openVid;$('vidx').onclick=closeVid;vid.onclick=e=>{if(e.target===vid)closeVid();};
 $('tour').onclick=tour;
 $('full').onclick=()=>toggleFull();
 function toggleFull(){if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen?.().catch(()=>{});}
-addEventListener('keydown',e=>{if(playing)return;if(e.key==='ArrowRight'||e.key==='d')mark(1);else if(e.key==='ArrowLeft'||e.key==='a')mark(0);else if(e.key==='Enter')launch(cards[sel].dataset.game);else if(e.key==='f'||e.key==='F')toggleFull();});
+addEventListener('keydown',e=>{if(vidOn){if(e.key==='Escape')closeVid();return;}if(playing)return;if(e.key==='ArrowRight'||e.key==='d')mark(1);else if(e.key==='ArrowLeft'||e.key==='a')mark(0);else if(e.key==='Enter'&&e.target.tagName!=='BUTTON')launch(cards[sel].dataset.game);else if(e.key==='f'||e.key==='F')toggleFull();});
 addEventListener('message',e=>{
   if(e.origin!==location.origin)return;const t=e.data?.type;
   if(t==='museum:ready')veil.classList.remove('on');

@@ -20,7 +20,7 @@ jobs:
         run: |
           for g in BeneathTheGrass WildbankZoo; do (cd $g && npm ci && npm run build); done
           mkdir -p _site/beneath-the-grass _site/wildbank-zoo
-          cp site/index.html _site/index.html
+          cp -r site/. _site/
           cp -r BeneathTheGrass/dist/. _site/beneath-the-grass/
           cp -r WildbankZoo/dist/. _site/wildbank-zoo/
       - name: Install browser

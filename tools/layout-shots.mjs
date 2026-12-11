@@ -23,6 +23,11 @@ await Promise.all(views.map(async v=>{
   const skip=async(test,arg,step=250,limit=5*60e3)=>{const end=Date.now()+limit;await page.evaluate(()=>{globalThis.__skipRender=true;}).catch(()=>{});
     while(Date.now()<end){if(await page.evaluate(test,arg).catch(()=>false))return true;await page.clock.runFor(step);await page.waitForTimeout(5);}return false;};
   await page.goto(base);await page.clock.runFor(1500);await page.waitForTimeout(1500);await shot(`${out}/${name}-0-hub.jpg`);
+  // 介紹影片視窗
+  await page.click('#watch').catch(e=>console.error(name,'watch',e.message));await page.clock.runFor(200);
+  const vs=await page.evaluate(()=>{const v=document.getElementById('vidv');v.muted=true;try{v.pause();v.currentTime=60;}catch{}return {open:document.getElementById('vid').classList.contains('on'),err:v.error?.code||0,can:v.canPlayType('video/mp4; codecs="avc1.640028"')};});
+  console.log(name,'video',JSON.stringify(vs));await page.waitForTimeout(2500);await shot(`${out}/${name}-0-video.jpg`);
+  await page.keyboard.press('Escape');await page.clock.runFor(100);
   for(const [game,steps] of Object.entries(plan)){
     await page.goto(base+game+'/?tour&capture');
     for(const [seg,after] of steps){
