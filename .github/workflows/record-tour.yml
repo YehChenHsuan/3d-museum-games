@@ -9,6 +9,12 @@ on:
       fps:
         description: "逐格錄影的每秒格數"
         default: "24"
+      quality:
+        description: "畫質 low / medium / high（雲端沒有顯示卡，high 非常慢）"
+        default: medium
+      bench:
+        description: "大於 0 時只量測這麼多格的錄製速度，不產生影片"
+        default: "0"
 
 permissions:
   contents: write
@@ -41,6 +47,8 @@ jobs:
         run: |
           (cd _site && python3 -m http.server 8080 >/dev/null 2>&1 &)
           sleep 2
+          export QUALITY="${{ inputs.quality || 'medium' }}" BENCH="${{ inputs.bench || '0' }}"
+          if [ "$BENCH" != "0" ]; then node tools/record-frames.mjs http://127.0.0.1:8080/ out ${{ inputs.fps || '24' }}; exit 0; fi
           if [ "${{ inputs.mode }}" = "realtime" ]; then
             node tools/record-tour.mjs http://127.0.0.1:8080/ out
           else
@@ -49,6 +57,7 @@ jobs:
           fi
           python3 tools/narrate.py out
       - name: Publish video to the tour-video branch
+        if: ${{ inputs.bench == '0' || inputs.bench == '' }}
         run: |
           mkdir -p /tmp/v && cp out/museum-tour.mp4 out/narration.srt out/tour-timings.json /tmp/v/
           git config user.name "github-actions[bot]"
@@ -60,6 +69,7 @@ jobs:
           git commit -m "Narrated tour video"
           git push -f origin tour-video
       - uses: actions/upload-artifact@v4
+        if: ${{ inputs.bench == '0' || inputs.bench == '' }}
         with:
           name: museum-tour
           path: out/museum-tour.mp4

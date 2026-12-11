@@ -5,11 +5,11 @@
 import {chromium} from 'playwright';
 import {mkdir,writeFile} from 'node:fs/promises';
 const [base='http://127.0.0.1:8080/',out='out',fpsArg='24']=process.argv.slice(2);
-const FPS=+fpsArg,STEP=1000/FPS;
+const FPS=+fpsArg,STEP=1000/FPS,QUALITY=process.env.QUALITY||'medium',BENCH=+(process.env.BENCH||0);
 await mkdir(out+'/frames',{recursive:true});
 const browser=await chromium.launch({args:['--enable-unsafe-swiftshader','--use-angle=swiftshader','--ignore-gpu-blocklist']});
 const ctx=await browser.newContext({viewport:{width:1280,height:720},deviceScaleFactor:1});
-await ctx.addInitScript(()=>{window.__frameCapture=true;try{if(!localStorage.getItem('museum-settings-v1'))localStorage.setItem('museum-settings-v1',JSON.stringify({v:2,quality:'high',narration:false,subtitles:true}));}catch{}});
+await ctx.addInitScript(QUALITY=>{window.__frameCapture=true;try{if(!localStorage.getItem('museum-settings-v1'))localStorage.setItem('museum-settings-v1',JSON.stringify({v:2,quality:QUALITY,narration:false,subtitles:true}));}catch{}},QUALITY);
 let n=0,rate=1,lastRate=0;const t0=Date.now();
 const marks={fps:FPS,segments:[],parts:{}};
 const now=()=>n/FPS,log=(...a)=>console.log(`[${((Date.now()-t0)/1000).toFixed(0)}s f${n}]`,...a);
@@ -52,6 +52,16 @@ async function game(path,key){
   await idle(p,()=>!!window.__tourSeg);log(key,'ready');
   // 第一次重畫要編譯所有著色器，在軟體繪圖下可能要好幾分鐘：先暖機，這幾格不收進影片
   for(let i=0;i<3;i++){const t=Date.now();await p.page.clock.runFor(17);await p.page.screenshot({type:'jpeg',timeout:600e3});log('warm-up',Date.now()-t,'ms');}
+  if(BENCH){
+    // 量測模式：分開計時「遊戲前進＋重畫」與「拍照」，用來決定畫質與每秒格數
+    for(let i=0;i<BENCH;i++){
+      let t=Date.now();await p.page.evaluate(()=>{globalThis.__skipRender=true;});await p.page.clock.runFor(Math.max(1,STEP-17));const tSim=Date.now()-t;
+      t=Date.now();await p.page.evaluate(()=>{globalThis.__skipRender=false;});await p.page.clock.runFor(17);await p.page.evaluate(()=>new Promise(r=>setTimeout(r,0)));const tDraw=Date.now()-t;
+      t=Date.now();await p.page.screenshot({type:'jpeg',quality:90,timeout:600e3});const tShot=Date.now()-t;
+      log('bench',QUALITY,'sim',tSim,'draw',tDraw,'shot',tShot,await p.page.evaluate(()=>window.__tourSeg));
+    }
+    process.exit(0);
+  }
   const s=now();let cur=null;
   for(let guard=0;guard<FPS*600;guard++){
     const st=await p.page.evaluate(()=>({seg:window.__tourSeg||null,done:!!window.__tourDone}));
