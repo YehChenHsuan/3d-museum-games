@@ -24,7 +24,8 @@ export function runTour({script,api,shell,game=script.game}){
     shell.audio.startMusic?.(game==='zoo'?'zoo':'grass');
     for(const [k,seg] of segs.entries()){
       if(sig.stopped)break;
-      for(const [fn,...args] of seg.actions||[])try{api[fn]?.(...args);}catch(e){console.warn(e);}
+      // 動作依序執行；示範游標的點擊要等游標移過去才發生，所以前一個動作完成才做下一個（不影響段落計時）
+      let chain=Promise.resolve();for(const [fn,...args] of seg.actions||[])chain=chain.then(()=>api[fn]?.(...args)).catch(e=>console.warn(e));
       if(mark){await raf();mark((k+1)|(game==='zoo'?32:0));}
       if(shell.settings.subtitles!==false||capture)shell.subtitle(seg.text,seg.dur*1000);
       speak(seg);window.__tourSeg=seg.id;

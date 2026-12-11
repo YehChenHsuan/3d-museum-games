@@ -12,7 +12,7 @@ import {createHabits} from '../../shared/habits.js';
 import {runTour} from '../../shared/tour.js';
 import {createVoice} from '../../shared/voice.js';
 import {createFlight} from '../../shared/flight.js';
-import {setupPointer} from '../../shared/pointer.js';
+import {setupMousePlay} from '../../shared/mouse-play.js';
 const exhibits=[...sites,...southSites,...eastSites];
 const $=id=>document.getElementById(id),canvas=$('world'),on={};
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
@@ -20,9 +20,9 @@ const EMBLEM='<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#f
 const shell=createShell({
   id:'zoo',title:'野岸動物園',en:'WILDBANK ZOO',zoneLabel:'EXHIBIT',emblem:EMBLEM,
   tagline:'沿著木棧道走過草原、獅岩丘、熱帶林與極地冰原。觀察 36 種動物，學會用牠們喜歡的方式互動。',
-  tips:['面向動物時按 <b>E</b> 拿起望遠鏡觀察，再用 <b>1–7</b> 選保育員工具，按 <b>Esc</b> 結束觀察。','連按兩次<b>空白鍵</b>就能飛到空中，俯瞰整個展區。','大象愛玩水、孔雀愛被注意、鱷魚要耐心等。','按 <b>M</b> 打開園區地圖，可以直接傳送到任何展區。','全新的「高山與極地」展區在東棧道的最深處。'],
-  keys:'<span><span class="gx-key">W</span><span class="gx-key">A</span><span class="gx-key">S</span><span class="gx-key">D</span> 移動</span><span><span class="gx-key">空白</span> 跳躍・連按兩次飛行</span><span><span class="gx-key">E</span> 觀察</span><span><span class="gx-key">J</span> 圖鑑</span><span><span class="gx-key">M</span> 地圖</span><span><span class="gx-key">Esc</span> 選單</span>',
-  help:[['W A S D','移動'],['滑鼠 / 方向鍵','環顧（先點一下畫面）'],['空白鍵','跳躍'],['連按兩次空白鍵','開始 / 結束飛行'],['飛行中 空白鍵 / Shift','上升 / 下降'],['Shift','快走'],['E','望遠鏡觀察'],['Esc 或 E','結束觀察'],['1 – 7','使用保育員工具'],['J','動物圖鑑'],['M','園區地圖'],['Esc（步行中）','暫停選單'],['手把','左搖桿移動・右搖桿環顧・A 觀察・Y 跳躍・LB/RB 選工具・X 使用・B 結束觀察']],
+  tips:['只用滑鼠也能玩：<b>點地面</b>就走過去，<b>點動物</b>就拿起望遠鏡觀察，按住<b>右鍵拖曳</b>轉頭看看。','面向動物時按 <b>E</b> 拿起望遠鏡觀察，再用 <b>1–7</b> 選保育員工具，按 <b>Esc</b> 結束觀察。','連按兩次<b>空白鍵</b>就能飛到空中，俯瞰整個展區。','大象愛玩水、孔雀愛被注意、鱷魚要耐心等。','按 <b>M</b> 打開園區地圖，可以直接傳送到任何展區。','全新的「高山與極地」展區在東棧道的最深處。'],
+  keys:'<span>🖱 點地面走路・點動物觀察・右鍵拖曳轉頭</span><span><span class="gx-key">W</span><span class="gx-key">A</span><span class="gx-key">S</span><span class="gx-key">D</span> 移動</span><span><span class="gx-key">空白</span> 跳躍・連按兩次飛行</span><span><span class="gx-key">E</span> 觀察</span><span><span class="gx-key">J</span> 圖鑑</span><span><span class="gx-key">M</span> 地圖</span><span><span class="gx-key">Esc</span> 選單</span>',
+  help:[['W A S D','移動'],['滑鼠左鍵點地面','走過去'],['滑鼠左鍵點動物','望遠鏡觀察'],['按住滑鼠右鍵（或左鍵）拖曳','轉動視角'],['右下角大按鈕','跳一下・飛起來・上下飛'],['方向鍵','環顧'],['空白鍵','跳躍'],['連按兩次空白鍵','開始 / 結束飛行'],['飛行中 空白鍵 / Shift','上升 / 下降'],['Shift','快走'],['E','望遠鏡觀察'],['Esc 或 E','結束觀察'],['1 – 7','使用保育員工具'],['J','動物圖鑑'],['M','園區地圖'],['Esc（步行中）','暫停選單'],['手把','左搖桿移動・右搖桿環顧・A 觀察・Y 跳躍・LB/RB 選工具・X 使用・B 結束觀察']],
   helpNote:'面向展區、畫面下方出現提示時按 E 觀察。每種動物都有自己喜歡的互動方式：選對工具，牠會做出特別的反應，圖鑑也會蓋上「習性」印章。',
   onHudAction:a=>on.hud?.(a),onPrompt:()=>on.prompt?.()
 });
@@ -62,8 +62,8 @@ async function start(){
   const span={giraffe:6,elephant:5.5,zebra:3.4,rhino:4.2,hippo:4,lion:3.6,ostrich:3.4,cheetah:3,flamingo:2.6,meerkat:1.4,bison:4,moose:4.4,camel:4.4,okapi:3.6,panda:3,peafowl:3.6,croc:4,arcticfox:1.4,puffin:1,snowleopard:2.6,redpanda:2,lemur:2.2,otter:1.8,penguin:1.6,koala:2,kangaroo:2.6,polarbear:3.6,reindeer:3.6,alpaca:3};
   const voice=createVoice(shell),speech={say:(k,t)=>{if(!auto)voice.say(k,t);},stop:()=>voice.stop()};
   const habits=createHabits({scene,camera,shell,tools,catalog:habitTable,sites:exhibits,storageKey:'zoo-habits-v1',getTarget,unit:.55,maxRoot:8,voice:speech});
-  const flight=createFlight({jump:4.4,gravity:10,climb:6,maxAlt:()=>24,onToggle:f=>{if(!auto)shell.toast(f?'飛行模式':'降落',f?'按住空白鍵上升、Shift 下降，連按兩次空白鍵降落。':'回到棧道上了。',{icon:f?'🕊':'⬇',kind:'info'});shell.sfx(f?'hop':'close');}});
-  let observeCount=0;
+  const flight=createFlight({jump:4.4,gravity:10,climb:6,maxAlt:()=>24,onToggle:f=>{if(!auto)shell.toast(f?'飛行模式':'降落',f?'用右下角的 ⬆ ⬇ 大按鈕上下飛，按「降落」回到地面。鍵盤：按住空白鍵上升、Shift 下降。':'回到棧道上了。',{icon:f?'🕊':'⬇',kind:'info'});shell.sfx(f?'hop':'close');}});
+  let observeCount=0,lookGoal=null;
   shell.onBack=()=>leave();
   const refresh=()=>shell.stats(seen.size,exhibits.length,[...habits.done].filter(id=>exhibits.some(s=>s.id===id)).length);
   shell.onHabit=()=>refresh();
@@ -120,14 +120,38 @@ async function start(){
       let best=null,bd=1e9;for(const [s,zx,zz] of zones){const d=Math.hypot(zx-px,zz-py);if(d<bd){bd=d;best=s;}}if(best&&bd<40){travel(best);shell.closePanel();resume();}};
     shell.openPanel({kicker:'VISITOR MAP',title:'園區地圖',body:b,wide:true});
   }
-  const ptr=setupPointer({canvas,coarse,active:()=>mode==='walk'&&!auto,look:(dx,dy)=>look(dx,dy),onLost:()=>pauseMenu()});
+  // 只用滑鼠也能玩：點地面走過去、點動物用望遠鏡觀察
+  let nav=null;const pv=new T.Vector3();
+  const groundAt=r=>{if(r.direction.y>-.01)return null;const t=-(r.origin.y)/r.direction.y;if(t>90)return null;return {x:r.origin.x+r.direction.x*t,y:0,z:r.origin.z+r.direction.z*t};};
+  function pickSite(n,sx,sy){
+    let best=null,bd=1e9;
+    for(const s of exhibits){const tg=targetOf(s);if(!tg)continue;pv.set(tg.x,tg.y,tg.z);const d=pv.distanceTo(camera.position);if(d>70)continue;
+      const sc=ptr.screenOf(pv);if(!sc)continue;const px=Math.hypot(sc.x-sx,sc.y-sy),rad=clamp((span[s.id]||2.6)*260/d,40,190);if(px<rad&&px/rad<bd){bd=px/rad;best=s;}}
+    return best;
+  }
+  function goTo(pt){nav={x:pt.x,z:pt.z,still:0};}
+  function goSite(s){if(mode!=='walk')return;nav=null;near=s;observe();}
+  function navStep(dt){
+    if(!nav)return false;const dx=nav.x-player.x,dz=nav.z-player.z,dist=Math.hypot(dx,dz);
+    if(dist<.35){nav=null;ptr.arrived();return true;}
+    const want=Math.atan2(-dx,-dz);yaw+=Math.atan2(Math.sin(want-yaw),Math.cos(want-yaw))*Math.min(1,dt*4);
+    if(!flight.flying)pitch+=(.03-pitch)*Math.min(1,dt*1.5);
+    const sp=(flight.flying?9:dist>12?5.5:3.4)*dt,k=Math.min(1,sp/Math.max(dist,1e-6)),x0=player.x,z0=player.z;
+    moveVisitor(player,dx*k,dz*k);const moved=Math.hypot(player.x-x0,player.z-z0);
+    if(flight.grounded){walking+=moved;if(walking>stepAt){stepAt=walking+.7;shell.sfx('step');}}
+    nav.still=moved<sp*.2?nav.still+dt:0;
+    if(nav.still>.6){nav=null;ptr.arrived();if(!auto)shell.toast('到這裡為止','只能走在木棧道上，點棧道上的地方試試。',{icon:'🚧',kind:'info'});}
+    return true;
+  }
+  const ptr=setupMousePlay({canvas,camera,scene,shell,flight,keys,active:()=>mode==='walk'&&!auto,look:(dx,dy)=>look(dx,dy),
+    pick:(n,sx,sy)=>pickSite(n,sx,sy),ground:groundAt,onGo:goTo,onPick:goSite});
   const lock=()=>{if(!auto)ptr.lock();},unlock=()=>ptr.unlock();
   function resume(){if(!begun)shell.banner('WILDBANK ZOO','草原觀察步道');begun=true;mode='walk';keys.clear();shell.hideMenu();shell.closePanel();shell.showHud(true);$('touch').hidden=!coarse;lock();shell.audio.startMusic('zoo');shell.audio.ambience('zoo');}
   function endFocus(){if(saved){[yaw,pitch]=saved;saved=null;}focus=null;}
-  function observe(){if(mode!=='walk'||!near)return;focus=near;mode='observe';saved=[yaw,pitch];keys.clear();if(!auto&&observeCount++<3)setTimeout(()=>shell.toast('結束觀察','按 Esc 或 E，或點左下角的「結束觀察」。',{icon:'✕',kind:'info'}),900);
+  function observe(){if(mode!=='walk'||!near)return;nav=null;focus=near;mode='observe';saved=[yaw,pitch];keys.clear();if(!auto&&observeCount++<3)setTimeout(()=>shell.toast('結束觀察','點左下角的「結束觀察」，或按 Esc。',{icon:'✕',kind:'info'}),900);
     if(!seen.has(focus.id)){seen.add(focus.id);try{localStorage.setItem('zoo-seen-v1',JSON.stringify([...seen]));}catch{}shell.toast('新發現',focus.name,{icon:'🔭'});shell.sfx('discover');}else shell.sfx('open');
     habits.show({...focus,zone:focus.habitat,note:focus.description});shell.prompt(null);shell.cross(false);refresh();unlock();$('touch').hidden=true;}
-  function leave(byKey){if(mode!=='observe')return;endFocus();habits.hide();shell.sfx('close');mode='walk';ptr.grace();if(byKey==='Escape'){if(!auto&&!coarse)shell.toast('繼續參觀','點一下畫面就能再轉動視角。',{icon:'🖱',kind:'info'});}else lock();$('touch').hidden=!coarse;}
+  function leave(byKey){if(mode!=='observe')return;endFocus();habits.hide();shell.sfx('close');mode='walk';nav=null;ptr.grace();$('touch').hidden=!coarse;}
   on.hud=a=>{if(mode!=='walk'&&mode!=='observe')return;pauseMenu();if(a==='codex')openCodex();};
   on.prompt=observe;
   const sens=()=>shell.settings.sens,inv=()=>shell.settings.invertY?-1:1;
@@ -146,7 +170,7 @@ async function start(){
     if(mode!=='walk')return;
     if(!e.repeat){if(e.code==='KeyJ'){pauseMenu();openCodex();return;}if(e.code==='KeyM'){pauseMenu();openMap();return;}if(e.code==='KeyE'){observe();return;}if(e.code==='Escape'){if(!ptr.inGrace())pauseMenu();return;}}
     if(e.code==='Space'){if(!e.repeat)flight.tap();keys.add('Space');e.preventDefault();return;}
-    if(walkingKeys.includes(e.code)){keys.add(e.code);e.preventDefault();}
+    if(walkingKeys.includes(e.code)){keys.add(e.code);if(e.code.startsWith('Key'))nav=null;e.preventDefault();}
   });
   document.addEventListener('keyup',e=>keys.delete(e.code));
   let padPrev={};const fake=code=>({code,preventDefault(){}});
@@ -163,11 +187,13 @@ async function start(){
     const k=c=>Number(keys.has(c));
     yaw+=(k('ArrowLeft')-k('ArrowRight'))*dt*1.65;pitch=clamp(pitch+(k('ArrowUp')-k('ArrowDown'))*dt*1.22,-1.21,1.24);
     let f=k('KeyW')-k('KeyS'),r=k('KeyD')-k('KeyA');if(g){f-=g.ly;r+=g.lx;}
+    if(f||r)nav=null;else if(navStep(dt))return;
     const run=!flight.flying&&(keys.has('ShiftLeft')||keys.has('ShiftRight')||g?.run),step=dt*(flight.flying?9:run?5.5:3.25)/Math.max(1,Math.hypot(f,r));
     const x=player.x,z=player.z;moveVisitor(player,(-Math.sin(yaw)*f+Math.cos(yaw)*r)*step,(-Math.cos(yaw)*f-Math.sin(yaw)*r)*step);
     if(flight.grounded){walking+=Math.hypot(x-player.x,z-player.z);if(walking>stepAt){stepAt=walking+(run?.85:.7);shell.sfx('step');}}
   }
   function autoStep(dt){
+    if(mode==='walk')navStep(dt);
     const w=auto?.walk;if(!w)return;w.t+=dt;const k=Math.min(1,w.t/w.dur),e=k*k*(3-2*k);
     const nx=w.x0+(w.x1-w.x0)*e,nz=w.z0+(w.z1-w.z0)*e;walking+=Math.hypot(nx-player.x,nz-player.z);player.x=nx;player.z=nz;
     if(mode==='walk'){const want=Math.atan2(-(w.x1-w.x0),-(w.z1-w.z0));yaw+=Math.atan2(Math.sin(want-yaw),Math.cos(want-yaw))*Math.min(1,dt*2.5);pitch+=(.03-pitch)*Math.min(1,dt*2);}
@@ -180,7 +206,12 @@ async function start(){
     walkTo(x,z,dur=4){if(mode==='observe')leave();auto.walk={x0:player.x,z0:player.z,x1:x,z1:z,dur,t:0};},
     go(id){if(mode==='observe')leave();travel(exhibits.find(s=>s.id===id));},
     observe(id){if(mode==='observe')leave();mode='walk';near=exhibits.find(s=>s.id===id);observe();},
-    tool(id){habits.use(id);},leave(){leave();},
+    tool(id){const el=document.querySelector(`.gx-tool[data-tool="${id}"]`);return ptr.demo.button(el,()=>habits.use(id));},
+    leave(){return ptr.demo.button(document.querySelector('.gx-back'),()=>leave());},
+    clickGround(x,z){return ptr.demo.ground({x,y:0,z},goTo);},
+    pick(id){const s=exhibits.find(e=>e.id===id);if(mode==='observe')leave();mode='walk';const t=targetOf(s);return ptr.demo.site(t&&new T.Vector3(t.x,t.y,t.z),s.name,()=>goSite(s));},
+    flyButton(on,alt,look){return ptr.demo.button(ptr.demo.bar('.fly'),()=>{if(on){flight.toggle(true);if(alt!=null)flight.climbTo(alt);lookGoal=look??null;}else{flight.toggle(false);lookGoal=null;}});},
+    cursorHide(){ptr.demo.hide();},
     codex(open){if(open){pauseMenu();openCodex();}else{shell.closePanel();resume();}},
     map(open){if(open){pauseMenu();openMap();}else{shell.closePanel();resume();}},
     menu(){mainMenu();},fade(v){shell.fade(v);}
@@ -203,6 +234,8 @@ async function start(){
     if(auto)autoStep(dt);else if(mode==='walk')walk(dt,g);
     const fy=mode==='walk'||mode==='observe'||auto?flight.update(dt,{up:keys.has('Space')||!!g?.y,down:keys.has('ShiftLeft')||keys.has('ShiftRight')}):flight.y;
     if(mode==='menu'&&!begun){yaw=.3+.3*Math.sin(herd.time*.05);pitch=.04+.03*Math.sin(herd.time*.08);}
+    if(lookGoal!=null&&auto&&mode==='walk')pitch+=(lookGoal-pitch)*Math.min(1,dt*1.6);
+    ptr.update(dt,mode==='walk');
     animate.forEach(f=>f(herd.time));water(herd.time);range.update(herd.time,player,yaw);east.update(herd.time,player);
     camera.position.set(player.x,1.88+fy+(mode==='walk'&&fy<=0?Math.sin(walking*6)*.017:0),player.z);
     const tgt=mode==='observe'&&focus?getTarget(focus.id):null;

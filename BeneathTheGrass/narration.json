@@ -5,19 +5,19 @@
   "note": "每段依序播放 dur 秒。audio 欄位留空時用瀏覽器 TTS 朗讀 text；放入音檔路徑（相對於本檔）就改播自然語音。",
   "segments": [
     {"id":"g01","dur":5.5,"actions":[["place",0,13.6,0],["begin"]],"text":"歡迎來到草葉之下。在這裡，你只有一粒種子那麼大。","audio":null},
-    {"id":"g02","dur":5,"actions":[["walkTo",-1.1,11.2,4.6]],"text":"沿著淡色的草籽前進，草根間的螞蟻正忙著搬運食物。","audio":null},
-    {"id":"g02b","dur":5.5,"actions":[["fly",true,5,-0.6]],"text":"按兩下空白鍵就能飛起來，從高處看看整片草地。再按一下 Shift 就會慢慢降落。","audio":null},
-    {"id":"g03","dur":4.5,"actions":[["fly",false,0],["observe","ant"]],"text":"靠近生物按下 E，就能近距離觀察牠。","audio":null},
+    {"id":"g02","dur":5.5,"actions":[["clickGround",-1.1,11.2]],"text":"用滑鼠點一下地面，就會走過去。草根間的螞蟻正忙著搬運食物。","audio":null},
+    {"id":"g02b","dur":6,"actions":[["flyButton",true,5,-0.6]],"text":"點右下角的「飛起來」大按鈕，就能飛上天，從高處看看整片草地。","audio":null},
+    {"id":"g03","dur":6,"actions":[["flyButton",false],["pick","ant"]],"text":"按「降落」回到地面，再用滑鼠點一下生物，就能近距離觀察牠。","audio":null},
     {"id":"g04","dur":5,"actions":[["tool","nectar"]],"text":"每種生物都有自己的習性。螞蟻愛甜，送上一滴花蜜，牠就靠過來了。","audio":null},
-    {"id":"g05","dur":5,"actions":[["place",-1.5,14.1,0.6],["observe","cicada"]],"text":"草莖上停著台灣熊蟬。牠很怕吵，一有動靜就不唱了。","audio":null},
+    {"id":"g05","dur":5,"actions":[["place",-1.5,14.1,0.6],["pick","cicada"]],"text":"草莖上停著台灣熊蟬。牠很怕吵，一有動靜就不唱了。","audio":null},
     {"id":"g06","dur":5,"actions":[["tool","still"]],"text":"選擇靜候，安靜等一下，牠就放聲鳴唱。","audio":null},
-    {"id":"g07","dur":4.5,"actions":[["place",3.3,9.2,-0.5],["observe","waterstrider"]],"text":"水塘上的水黽，靠著水的表面張力站在水面上。","audio":null},
+    {"id":"g07","dur":5,"actions":[["place",3.3,9.2,-0.5],["pick","waterstrider"]],"text":"水塘上的水黽，靠著水的表面張力站在水面上。","audio":null},
     {"id":"g08","dur":5,"actions":[["tool","touch"]],"text":"輕碰水面做出漣漪，牠以為有小蟲落水，馬上滑了過去。","audio":null},
-    {"id":"g09","dur":4.5,"actions":[["place",1.3,-3.9,-0.5],["observe","caterpillar"]],"text":"柑橘鳳蝶的幼蟲，身上長著一對假眼睛。","audio":null},
+    {"id":"g09","dur":5,"actions":[["place",1.3,-3.9,-0.5],["pick","caterpillar"]],"text":"柑橘鳳蝶的幼蟲，身上長著一對假眼睛。","audio":null},
     {"id":"g10","dur":5,"actions":[["tool","touch"]],"text":"一碰牠，就會伸出橘色的臭角，把敵人嚇跑。","audio":null},
-    {"id":"g11","dur":5,"actions":[["place",-1.2,-62.3,0.4],["observe","firefly"]],"text":"穿過地底根洞與蕨坡，朽木廊裡住著端黑螢。","audio":null},
+    {"id":"g11","dur":5,"actions":[["place",-1.2,-62.3,0.4],["pick","firefly"]],"text":"穿過地底根洞與蕨坡，朽木廊裡住著端黑螢。","audio":null},
     {"id":"g12","dur":5,"actions":[["tool","light"]],"text":"用柔和的燈光打招呼，牠會用閃光回應你。","audio":null},
-    {"id":"g13","dur":5.5,"actions":[["leave"],["codex",true]],"text":"所有發現都記在生物圖鑑裡。看過的會打勾，解開的習性會蓋上印章。","audio":null},
+    {"id":"g13","dur":6.5,"actions":[["leave"],["codex",true]],"text":"點「結束觀察」回到草地。所有發現都記在生物圖鑑裡，看過的會打勾，解開的習性會蓋上印章。","audio":null},
     {"id":"g14","dur":4.5,"actions":[["codex",false]],"text":"草葉之下共有三十六種小生物，等你來發現。","audio":null}
   ]
 }

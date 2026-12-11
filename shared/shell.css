@@ -154,3 +154,26 @@ body.locked .gx-cross{opacity:1}
 .gx-touchbtn{display:none}
 @media(pointer:coarse){.gx-keys{display:none}.gx-touchbtn{display:block}}
 @media(max-width:760px){.gx-specimen{left:12px;right:12px;top:auto;bottom:128px;transform:none;width:auto;max-height:40vh;overflow:auto}.gx-tool{width:50px;height:58px;border-radius:16px}.gx-tool .ic{font-size:22px}.gx-tool .t{display:none}.gx-compass{top:70px}.gx-zone strong{font-size:19px}}
+/* 只用滑鼠也能玩：提示標籤、點擊波紋、示範游標、大按鈕 */
+.gx-cross{display:none}
+.gx-hover{position:fixed;transform:translate(16px,-130%);padding:7px 14px;border:4px solid #fff;border-radius:18px;background:var(--pink);color:#fff;font:900 15px var(--ui-font);white-space:nowrap;box-shadow:0 4px 0 var(--pink-d),0 8px 18px #0003;pointer-events:none!important;z-index:30}
+.gx-ripple{position:fixed;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;border:5px solid var(--sun);pointer-events:none!important;animation:gx-ripple .6s ease-out forwards;z-index:31}
+.gx-ripple.site{border-color:var(--pink)}.gx-ripple.demo{border-color:#fff;box-shadow:0 0 0 3px var(--sun)}
+@keyframes gx-ripple{to{width:90px;height:90px;margin:-45px 0 0 -45px;opacity:0;border-width:2px}}
+.gx-demo-cursor{position:fixed;left:0;top:0;pointer-events:none!important;z-index:80;filter:drop-shadow(0 4px 4px #0005);transition:none}
+.gx-demo-cursor svg{transition:transform .12s;transform-origin:6px 4px}
+.gx-demo-cursor.press svg{transform:scale(.82)}
+.gx-kidbar{position:absolute;right:clamp(14px,2.6vw,34px);bottom:clamp(18px,3vh,30px);display:grid;grid-template-columns:auto auto;grid-template-areas:"up jump" "dn fly";gap:12px;align-items:end;z-index:24}
+.gx-kidbar .kb{width:88px;height:88px;border:5px solid #fff;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;cursor:pointer;color:#fff;font:900 14px/1.1 var(--ui-font);touch-action:none;transition:transform .1s;text-shadow:0 2px 0 #0002}
+.gx-kidbar .kb b{font-size:32px;line-height:1}
+.gx-kidbar .jump{grid-area:jump;background:var(--leaf);box-shadow:0 6px 0 var(--leaf-d),0 10px 20px #0003}
+.gx-kidbar .fly{grid-area:fly;background:var(--sky);box-shadow:0 6px 0 #3d95c9,0 10px 20px #0003}
+.gx-kidbar.flying .fly{background:var(--orange);box-shadow:0 6px 0 #c96f18,0 10px 20px #0003}
+.gx-kidbar .up,.gx-kidbar .dn{display:none;width:72px;height:72px;background:var(--grape);box-shadow:0 5px 0 var(--grape-d),0 8px 16px #0003}
+.gx-kidbar .up{grid-area:up}.gx-kidbar .dn{grid-area:dn}
+.gx-kidbar.flying .up,.gx-kidbar.flying .dn{display:flex}
+.gx-kidbar .kb b{font-size:28px}.gx-kidbar .jump b,.gx-kidbar .fly b{font-size:34px}
+.gx-kidbar .kb:hover{transform:translateY(-3px) scale(1.05)}
+.gx-kidbar .kb:active,.gx-kidbar .kb.kb-press{transform:translateY(5px) scale(.95)}
+.gx-back{font-size:22px!important;padding:16px 26px!important;border-radius:26px!important}
+@media(max-width:760px){.gx-kidbar .kb{width:70px;height:70px}.gx-kidbar .up,.gx-kidbar .dn{width:58px;height:58px}}
