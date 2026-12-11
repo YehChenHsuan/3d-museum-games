@@ -16,6 +16,13 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: Check the live video file
+        continue-on-error: true
+        run: |
+          u=https://yehchenhsuan.github.io/3d-museum-games/media/tour.mp4
+          curl -sI "$u" | grep -iE "^HTTP|content-type|content-length|accept-ranges"
+          curl -s -r 0-63 -o /tmp/head.bin -w "range: %{http_code} %{size_download}\n" "$u"; xxd /tmp/head.bin | head -3
+          curl -sI https://yehchenhsuan.github.io/3d-museum-games/media/tour.vtt | grep -iE "^HTTP|content-type"
       - name: Build games
         run: |
           for g in BeneathTheGrass WildbankZoo; do (cd $g && npm ci && npm run build); done

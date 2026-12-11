@@ -243,3 +243,15 @@ body.locked .gx-cross{opacity:1}
   .gx-specimen h2{padding:5px 14px 6px!important;font-size:17px!important;text-shadow:0 2px 0 var(--leaf-d)}
   body:has(.gx-specimen:not(.gx-hidden)) .gx-zone{visibility:hidden}
 }
+/* 小螢幕：按鈕只留圖示，少遮一點畫面 */
+@media(max-width:600px),(max-height:500px){
+  .gx-back{width:64px;height:64px;padding:0!important;border-radius:50%!important;font-size:0!important;display:grid;place-items:center}
+  .gx-back::before{content:'✕';font-size:28px;line-height:1;font-weight:900}
+  .gx-back .gx-key{display:none}
+  .gx-chip[data-act="pause"]{font-size:0!important;gap:0!important;padding:3px!important}
+  .gx-chip i{width:30px!important;height:30px!important;font-size:14px!important}
+  .gx-kidbar .kb span{display:none}
+  .gx-kidbar .kb b{font-size:30px!important}.gx-kidbar .jump b,.gx-kidbar .fly b{font-size:34px!important}
+}
+/* 觸控裝置：不顯示鍵盤按鍵提示 */
+@media(pointer:coarse){.gx-prompt .gx-key,.gx-back .gx-key,.gx-close .gx-key,.gx-menu .foot,.gx-keys{display:none!important}.gx-prompt{padding-left:16px}}
