@@ -222,3 +222,14 @@ body.locked .gx-cross{opacity:1}
 
 /* 羅盤在中小螢幕會壓到計數框與地點卡，收起來 */
 @media(max-width:1100px){.gx-compass{display:none}}
+
+/* 平板直式等中型螢幕：結束觀察鈕放在工具列上方，不互相壓住 */
+@media(min-width:601px) and (max-width:1150px){.gx-back{bottom:calc(150px + var(--sb))}}
+/* 橫式手機（矮螢幕）觀察時：工具列靠右、圖示縮小，生物卡在右側上方，不壓住計數框 */
+@media(max-height:500px) and (min-width:601px){
+  .gx-tools{left:auto;right:calc(10px + var(--sr));bottom:calc(8px + var(--sb));transform:none;padding:8px;gap:6px;border-width:4px;border-radius:20px}
+  .gx-tools .lbl{display:none}
+  .gx-tool,.gx-tool{width:52px;height:54px;min-width:0;min-height:0;border-radius:14px}.gx-tool .t{display:none}.gx-tool .ic{font-size:22px}
+  .gx-back{bottom:calc(14px + var(--sb))!important;left:calc(10px + var(--sl));font-size:16px!important;padding:10px 16px!important}
+  .gx-specimen{top:calc(58px + var(--st));bottom:calc(96px + var(--sb));transform:none;max-height:none;overflow:auto;width:min(300px,38vw)}
+}
