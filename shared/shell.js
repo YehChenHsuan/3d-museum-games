@@ -174,6 +174,11 @@ export function createShell(opt){
   function gamepad(){const pads=navigator.getGamepads?.()||[];for(const p of pads){if(!p)continue;const dz=v=>Math.abs(v)<.16?0:v;return {lx:dz(p.axes[0]),ly:dz(p.axes[1]),rx:dz(p.axes[2]),ry:dz(p.axes[3]),a:p.buttons[0]?.pressed,b:p.buttons[1]?.pressed,x:p.buttons[2]?.pressed,y:p.buttons[3]?.pressed,start:p.buttons[9]?.pressed,run:p.buttons[10]?.pressed||p.buttons[6]?.pressed,lb:p.buttons[4]?.pressed,rb:p.buttons[5]?.pressed,up:p.buttons[12]?.pressed,down:p.buttons[13]?.pressed};}return null;}
   document.addEventListener('contextmenu',e=>e.preventDefault());
   addEventListener('pointerdown',()=>audio.resume(),{capture:true});addEventListener('keydown',()=>audio.resume(),{capture:true});
+  // 平板：擋掉雙指縮放、雙擊放大和長按選單，避免孩子誤觸讓畫面跑掉
+  for(const n of ['gesturestart','gesturechange'])document.addEventListener(n,e=>e.preventDefault(),{passive:false});
+  document.addEventListener('touchmove',e=>{if(e.touches.length>1)e.preventDefault();},{passive:false});
+  let lastTap=0;document.addEventListener('touchend',e=>{const t=e.timeStamp;if(t-lastTap<320&&e.target?.closest?.('button,.gx-kidbar,#touch,canvas'))e.preventDefault();lastTap=t;},{passive:false});
+  document.addEventListener('contextmenu',e=>{if(e.target?.closest?.('canvas,button'))e.preventDefault();});
   return {
     settings,audio,sfx:n=>audio.play(n),onSettings:f=>listeners.push(f),
     progress(p,label){loading.querySelector('.gx-bar i').style.width=Math.round(p*100)+'%';if(label)loading.querySelector('small').textContent=label;},

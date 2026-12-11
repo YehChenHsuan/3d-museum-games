@@ -2,7 +2,7 @@
 :root{--sky:#7cc6f2;--sky2:#d9f1ff;--sun:#ffd23f;--sun-d:#e3a400;--leaf:#7ed957;--leaf-d:#46a82b;--pink:#ff8fbf;--pink-d:#e2578f;--grape:#a48bff;--grape-d:#7a5ce0;--orange:#ff9f43;
  --ink:#4a3320;--muted:#8a6f55;--paper:#fffdf6;--line:#ffe3a1;--gold:#ff9f43;--gold2:#fff3c4;--text:#4a3320;--danger:#ff6b6b;
  --title-font:"Huninn","jf-openhuninn","Microsoft JhengHei","PingFang TC",system-ui,sans-serif;--ui-font:"Huninn","jf-openhuninn","Microsoft JhengHei","PingFang TC",system-ui,sans-serif}
-html,body{user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;overscroll-behavior:none}
+html,body{user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;overscroll-behavior:none;touch-action:manipulation}
 .gx-layer{position:absolute;inset:0;pointer-events:none;font-family:var(--ui-font);color:var(--ink);z-index:20}
 .gx-layer>*{pointer-events:auto}
 .gx-hidden{display:none!important}
@@ -177,3 +177,7 @@ body.locked .gx-cross{opacity:1}
 .gx-kidbar .kb:active,.gx-kidbar .kb.kb-press{transform:translateY(5px) scale(.95)}
 .gx-back{font-size:22px!important;padding:16px 26px!important;border-radius:26px!important}
 @media(max-width:760px){.gx-kidbar .kb{width:70px;height:70px}.gx-kidbar .up,.gx-kidbar .dn{width:58px;height:58px}}
+
+/* 平板：工具和按鈕維持孩子手指好按的大小 */
+@media(pointer:coarse){.gx-tool{min-width:64px;min-height:70px}.gx-back{padding:16px 26px}.gx-chip.btn{padding:10px 16px 10px 10px}}
+@media(pointer:coarse) and (max-width:760px){.gx-tool{width:60px;height:66px}}

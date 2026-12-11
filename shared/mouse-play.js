@@ -27,8 +27,8 @@ export function setupMousePlay({canvas,camera,scene,shell,flight,keys,active,loo
     if(site){tip.textContent='點我觀察 '+labelOf(site);tip.style.left=x+'px';tip.style.top=y+'px';tip.classList.remove('gx-hidden');}
     else tip.classList.add('gx-hidden');
   }
-  function clickAt(x,y){
-    const site=pick(toNdc(x,y),x,y);
+  function clickAt(x,y,fat=1){
+    const site=pick(toNdc(x,y),x,y,fat);
     if(site){ripple(x,y,'site');hover(null);onPick(site);shell.sfx?.('open');return true;}
     const p=ground(rayAt(x,y));
     if(p){ripple(x,y);showMarker(p);onGo(p);return true;}
@@ -39,15 +39,18 @@ export function setupMousePlay({canvas,camera,scene,shell,flight,keys,active,loo
   canvas.style.cursor='grab';canvas.style.touchAction='none';
   canvas.addEventListener('contextmenu',e=>e.preventDefault());
   canvas.addEventListener('pointerdown',e=>{
-    if(!active())return;canvas.focus({preventScroll:true});
-    down={x:e.clientX,y:e.clientY,lx:e.clientX,ly:e.clientY,button:e.button,moved:false,id:e.pointerId};
+    if(!active())return;
+    // 第二根手指（雙指）不處理，避免視角亂跳
+    if(down&&down.id!==e.pointerId)return;
+    canvas.focus({preventScroll:true});
+    down={touch:e.pointerType!=='mouse',x:e.clientX,y:e.clientY,lx:e.clientX,ly:e.clientY,button:e.button,moved:false,id:e.pointerId};
     try{canvas.setPointerCapture(e.pointerId);}catch{}
     if(e.button===2)canvas.style.cursor='grabbing';
   });
   canvas.addEventListener('pointermove',e=>{
     if(down&&down.id===e.pointerId){
-      if(!down.moved&&Math.hypot(e.clientX-down.x,e.clientY-down.y)>7){down.moved=true;canvas.style.cursor='grabbing';hover(null);}
-      if(down.moved&&active()){const dx=e.clientX-down.lx,dy=e.clientY-down.ly;if(Math.abs(dx)<220&&Math.abs(dy)<220)look(dx*1.15,dy*1.15);}
+      if(!down.moved&&Math.hypot(e.clientX-down.x,e.clientY-down.y)>(down.touch?14:7)){down.moved=true;canvas.style.cursor='grabbing';hover(null);}
+      if(down.moved&&active()){const dx=e.clientX-down.lx,dy=e.clientY-down.ly;if(Math.abs(dx)<220&&Math.abs(dy)<220)look(dx*(down.touch?1.35:1.15),dy*(down.touch?1.35:1.15));}
       down.lx=e.clientX;down.ly=e.clientY;return;
     }
     if(e.pointerType!=='mouse'||!active()){hover(null);return;}
@@ -56,7 +59,7 @@ export function setupMousePlay({canvas,camera,scene,shell,flight,keys,active,loo
   });
   const end=e=>{
     if(!down||down.id!==e.pointerId)return;const d=down;down=null;canvas.style.cursor=hoverSite?'pointer':'grab';
-    if(e.type==='pointerup'&&!d.moved&&d.button===0&&active())clickAt(e.clientX,e.clientY);
+    if(e.type==='pointerup'&&!d.moved&&d.button===0&&active())clickAt(e.clientX,e.clientY,d.touch?1.45:1);
   };
   for(const n of ['pointerup','pointercancel'])canvas.addEventListener(n,end);
   canvas.addEventListener('pointerleave',()=>{if(!down)hover(null);});

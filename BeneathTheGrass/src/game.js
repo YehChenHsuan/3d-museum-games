@@ -18,7 +18,7 @@ const EMBLEM='<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#7
 const shell=createShell({
   id:'grass',title:'草葉之下',en:'BENEATH THE GRASS',zoneLabel:'HABITAT',emblem:EMBLEM,
   tagline:'縮小到一粒種子的高度，穿過露水與落葉、鑽進土壤深處，再從天光出口走向蕨坡、朽木與水塘。找出 36 種小生物，用對的方法和牠們互動。',
-  tips:['只用滑鼠也能玩：<b>點地面</b>就走過去，<b>點生物</b>就能觀察，按住<b>右鍵拖曳</b>轉頭看看。','靠近生物時按 <b>E</b> 近距離觀察，再用 <b>1–7</b> 選工具和牠互動，按 <b>Esc</b> 結束觀察。','按<b>空白鍵</b>跳躍，連按兩次就能飛起來，從高處找生物。','每種生物都有自己的習性：有的愛甜、有的怕碰、有的喜歡安靜。','選錯工具也沒關係，生物卡會給你一條線索。','按 <b>J</b> 打開圖鑑，看看還有哪些生物沒找到。'],
+  tips:['平板也能玩：手指<b>點地面</b>就走過去，<b>點生物</b>就開始觀察，單指拖曳轉頭，左下角的按鈕可以前進和轉彎。','只用滑鼠也能玩：<b>點地面</b>就走過去，<b>點生物</b>就能觀察，按住<b>右鍵拖曳</b>轉頭看看。','靠近生物時按 <b>E</b> 近距離觀察，再用 <b>1–7</b> 選工具和牠互動，按 <b>Esc</b> 結束觀察。','按<b>空白鍵</b>跳躍，連按兩次就能飛起來，從高處找生物。','每種生物都有自己的習性：有的愛甜、有的怕碰、有的喜歡安靜。','選錯工具也沒關係，生物卡會給你一條線索。','按 <b>J</b> 打開圖鑑，看看還有哪些生物沒找到。'],
   keys:'<span>🖱 點地面走路・點生物觀察・右鍵拖曳轉頭</span><span><span class="gx-key">W</span><span class="gx-key">A</span><span class="gx-key">S</span><span class="gx-key">D</span> 移動</span><span><span class="gx-key">空白</span> 跳躍・連按兩次飛行</span><span><span class="gx-key">Shift</span> 快跑</span><span><span class="gx-key">E</span> 觀察</span><span><span class="gx-key">J</span> 圖鑑</span><span><span class="gx-key">Esc</span> 選單</span>',
   help:[['W A S D','移動'],['滑鼠左鍵點地面','走過去'],['滑鼠左鍵點生物','走近觀察'],['按住滑鼠右鍵（或左鍵）拖曳','轉動視角'],['右下角大按鈕','跳一下・飛起來・上下飛'],['方向鍵','環顧'],['空白鍵','跳躍'],['連按兩次空白鍵','開始 / 結束飛行'],['飛行中 空白鍵 / Shift','上升 / 下降'],['Shift','快跑'],['E','近距離觀察'],['Esc 或 E','結束觀察'],['1 – 7','使用觀察工具'],['J','生物圖鑑'],['Esc（步行中）','暫停選單'],['手把','左搖桿移動・右搖桿環顧・A 觀察・Y 跳躍・LB/RB 選工具・X 使用・B 結束觀察']],
   helpNote:'沿著淡色的草籽前進。靠近生物時畫面下方會出現觀察提示。觀察後挑一樣工具：選對符合牠習性的東西，牠就會做出反應，圖鑑也會蓋上「習性」印章。進度會存在這台裝置上。',
@@ -93,10 +93,10 @@ async function launch(){
   // 只用滑鼠也能玩：點地面走過去、點生物走近觀察
   let nav=null;
   const groundAt=r=>{for(let t=.25;t<34;t+=.08){const x=r.origin.x+r.direction.x*t,y=r.origin.y+r.direction.y*t,z=r.origin.z+r.direction.z*t,h=height(x,z);if(y<=h)return {x,y:h,z};}return null;};
-  function pickSite(n,sx,sy){
+  function pickSite(n,sx,sy,fat=1){
     let best=null,bd=1e9;
     for(const s of sites){const tg=targets[s.id];if(!tg)continue;const d=tg.distanceTo(camera.position);if(d>16||d<.05)continue;
-      const sc=ptr.screenOf(tg);if(!sc)continue;const px=Math.hypot(sc.x-sx,sc.y-sy),rad=clamp(150/d,46,150);if(px<rad&&px/rad<bd){bd=px/rad;best=s;}}
+      const sc=ptr.screenOf(tg);if(!sc)continue;const px=Math.hypot(sc.x-sx,sc.y-sy),rad=clamp(150/d,46,150)*fat;if(px<rad&&px/rad<bd){bd=px/rad;best=s;}}
     return best;
   }
   function goTo(pt){nav={x:pt.x,z:pt.z,site:null,still:0};}
@@ -119,7 +119,7 @@ async function launch(){
     return true;
   }
   const ptr=setupMousePlay({canvas,camera,scene,shell,flight,keys,active:()=>mode==='walk'&&!auto,look:(dx,dy)=>look(dx,dy),
-    pick:(n,sx,sy)=>pickSite(n,sx,sy),ground:groundAt,onGo:goTo,onPick:goSite,labelOf:s=>s.short||s.name});
+    pick:(n,sx,sy,fat)=>pickSite(n,sx,sy,fat),ground:groundAt,onGo:goTo,onPick:goSite,labelOf:s=>s.short||s.name});
   ptr.setMarkerScale(.32);
   const lock=()=>{if(!auto)ptr.lock();},unlock=()=>ptr.unlock();
   function resume(){if(!begun)shell.banner('BENEATH THE GRASS',habitat(p.z));begun=true;mode='walk';keys.clear();shell.hideMenu();shell.closePanel?.();shell.showHud(true);$('touch').hidden=!coarse;lock();shell.audio.startMusic('grass');shell.audio.ambience('grass');}

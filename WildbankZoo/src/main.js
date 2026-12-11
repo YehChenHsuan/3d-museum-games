@@ -20,7 +20,7 @@ const EMBLEM='<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#f
 const shell=createShell({
   id:'zoo',title:'野岸動物園',en:'WILDBANK ZOO',zoneLabel:'EXHIBIT',emblem:EMBLEM,
   tagline:'沿著木棧道走過草原、獅岩丘、熱帶林與極地冰原。觀察 36 種動物，學會用牠們喜歡的方式互動。',
-  tips:['只用滑鼠也能玩：<b>點地面</b>就走過去，<b>點動物</b>就拿起望遠鏡觀察，按住<b>右鍵拖曳</b>轉頭看看。','面向動物時按 <b>E</b> 拿起望遠鏡觀察，再用 <b>1–7</b> 選保育員工具，按 <b>Esc</b> 結束觀察。','連按兩次<b>空白鍵</b>就能飛到空中，俯瞰整個展區。','大象愛玩水、孔雀愛被注意、鱷魚要耐心等。','按 <b>M</b> 打開園區地圖，可以直接傳送到任何展區。','全新的「高山與極地」展區在東棧道的最深處。'],
+  tips:['平板也能玩：手指<b>點地面</b>就走過去，<b>點動物</b>就開始觀察，單指拖曳轉頭，左下角的按鈕可以前進和轉彎。','只用滑鼠也能玩：<b>點地面</b>就走過去，<b>點動物</b>就拿起望遠鏡觀察，按住<b>右鍵拖曳</b>轉頭看看。','面向動物時按 <b>E</b> 拿起望遠鏡觀察，再用 <b>1–7</b> 選保育員工具，按 <b>Esc</b> 結束觀察。','連按兩次<b>空白鍵</b>就能飛到空中，俯瞰整個展區。','大象愛玩水、孔雀愛被注意、鱷魚要耐心等。','按 <b>M</b> 打開園區地圖，可以直接傳送到任何展區。','全新的「高山與極地」展區在東棧道的最深處。'],
   keys:'<span>🖱 點地面走路・點動物觀察・右鍵拖曳轉頭</span><span><span class="gx-key">W</span><span class="gx-key">A</span><span class="gx-key">S</span><span class="gx-key">D</span> 移動</span><span><span class="gx-key">空白</span> 跳躍・連按兩次飛行</span><span><span class="gx-key">E</span> 觀察</span><span><span class="gx-key">J</span> 圖鑑</span><span><span class="gx-key">M</span> 地圖</span><span><span class="gx-key">Esc</span> 選單</span>',
   help:[['W A S D','移動'],['滑鼠左鍵點地面','走過去'],['滑鼠左鍵點動物','望遠鏡觀察'],['按住滑鼠右鍵（或左鍵）拖曳','轉動視角'],['右下角大按鈕','跳一下・飛起來・上下飛'],['方向鍵','環顧'],['空白鍵','跳躍'],['連按兩次空白鍵','開始 / 結束飛行'],['飛行中 空白鍵 / Shift','上升 / 下降'],['Shift','快走'],['E','望遠鏡觀察'],['Esc 或 E','結束觀察'],['1 – 7','使用保育員工具'],['J','動物圖鑑'],['M','園區地圖'],['Esc（步行中）','暫停選單'],['手把','左搖桿移動・右搖桿環顧・A 觀察・Y 跳躍・LB/RB 選工具・X 使用・B 結束觀察']],
   helpNote:'面向展區、畫面下方出現提示時按 E 觀察。每種動物都有自己喜歡的互動方式：選對工具，牠會做出特別的反應，圖鑑也會蓋上「習性」印章。',
@@ -123,10 +123,10 @@ async function start(){
   // 只用滑鼠也能玩：點地面走過去、點動物用望遠鏡觀察
   let nav=null;const pv=new T.Vector3();
   const groundAt=r=>{if(r.direction.y>-.01)return null;const t=-(r.origin.y)/r.direction.y;if(t>90)return null;return {x:r.origin.x+r.direction.x*t,y:0,z:r.origin.z+r.direction.z*t};};
-  function pickSite(n,sx,sy){
+  function pickSite(n,sx,sy,fat=1){
     let best=null,bd=1e9;
     for(const s of exhibits){const tg=targetOf(s);if(!tg)continue;pv.set(tg.x,tg.y,tg.z);const d=pv.distanceTo(camera.position);if(d>70)continue;
-      const sc=ptr.screenOf(pv);if(!sc)continue;const px=Math.hypot(sc.x-sx,sc.y-sy),rad=clamp((span[s.id]||2.6)*260/d,40,190);if(px<rad&&px/rad<bd){bd=px/rad;best=s;}}
+      const sc=ptr.screenOf(pv);if(!sc)continue;const px=Math.hypot(sc.x-sx,sc.y-sy),rad=clamp((span[s.id]||2.6)*260/d,40,190)*fat;if(px<rad&&px/rad<bd){bd=px/rad;best=s;}}
     return best;
   }
   function goTo(pt){nav={x:pt.x,z:pt.z,still:0};}
@@ -144,7 +144,7 @@ async function start(){
     return true;
   }
   const ptr=setupMousePlay({canvas,camera,scene,shell,flight,keys,active:()=>mode==='walk'&&!auto,look:(dx,dy)=>look(dx,dy),
-    pick:(n,sx,sy)=>pickSite(n,sx,sy),ground:groundAt,onGo:goTo,onPick:goSite});
+    pick:(n,sx,sy,fat)=>pickSite(n,sx,sy,fat),ground:groundAt,onGo:goTo,onPick:goSite});
   const lock=()=>{if(!auto)ptr.lock();},unlock=()=>ptr.unlock();
   function resume(){if(!begun)shell.banner('WILDBANK ZOO','草原觀察步道');begun=true;mode='walk';keys.clear();shell.hideMenu();shell.closePanel();shell.showHud(true);$('touch').hidden=!coarse;lock();shell.audio.startMusic('zoo');shell.audio.ambience('zoo');}
   function endFocus(){if(saved){[yaw,pitch]=saved;saved=null;}focus=null;}
