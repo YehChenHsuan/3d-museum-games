@@ -1,7 +1,7 @@
 // 用不同螢幕尺寸（直式手機、橫式手機、平板直式／橫式）打開兩款遊戲的導覽，在幾個關鍵時刻截圖，檢查按鈕版面。
 // 用法：node tools/layout-shots.mjs http://127.0.0.1:8080/ shots
 import {chromium} from 'playwright';
-import {mkdir} from 'node:fs/promises';
+import {mkdir,writeFile} from 'node:fs/promises';
 const [base='http://127.0.0.1:8080/',out='shots']=process.argv.slice(2);
 await mkdir(out,{recursive:true});
 const views=[
@@ -16,13 +16,19 @@ await Promise.all(views.map(async v=>{
   const {name,...opt}=v;const ctx=await browser.newContext(opt);
   await ctx.addInitScript(()=>{window.__frameCapture=true;try{localStorage.setItem('museum-settings-v1',JSON.stringify({v:2,quality:'low',narration:false,subtitles:true}));}catch{}});
   const page=await ctx.newPage();page.on('pageerror',e=>console.error(name,'pageerror',e.message));
-  await page.goto(base);await page.waitForTimeout(2500);await page.screenshot({path:`${out}/${name}-0-hub.jpg`,type:'jpeg',quality:80});
+  // 用假時鐘快轉到要看的那一段（中間不重畫），軟體繪圖再慢也能拍到每個時刻
+  await page.clock.install({time:new Date('2026-05-01T09:00:00')});await page.clock.pauseAt(new Date('2026-05-01T09:00:01'));
+  const cdp=await ctx.newCDPSession(page);
+  const shot=async file=>{await page.evaluate(()=>{globalThis.__skipRender=false;});await page.clock.runFor(34);const {data}=await cdp.send('Page.captureScreenshot',{format:'jpeg',quality:80});await writeFile(file,Buffer.from(data,'base64'));};
+  const skip=async(test,arg,step=250,limit=5*60e3)=>{const end=Date.now()+limit;await page.evaluate(()=>{globalThis.__skipRender=true;}).catch(()=>{});
+    while(Date.now()<end){if(await page.evaluate(test,arg).catch(()=>false))return true;await page.clock.runFor(step);await page.waitForTimeout(5);}return false;};
+  await page.goto(base);await page.clock.runFor(1500);await page.waitForTimeout(1500);await shot(`${out}/${name}-0-hub.jpg`);
   for(const [game,steps] of Object.entries(plan)){
     await page.goto(base+game+'/?tour&capture');
     for(const [seg,after] of steps){
-      try{await page.waitForFunction(s=>window.__tourSeg===s,seg,{timeout:240e3,polling:200});}catch{console.error(name,game,'never reached',seg);continue;}
-      await page.waitForTimeout(after);
-      await page.screenshot({path:`${out}/${name}-${game.split('-').pop()}-${seg}.jpg`,type:'jpeg',quality:80,timeout:120e3});
+      if(!await skip(s=>window.__tourSeg===s,seg)){console.error(name,game,'never reached',seg);continue;}
+      await page.clock.runFor(after);
+      await shot(`${out}/${name}-${game.split('-').pop()}-${seg}.jpg`);
       console.log(name,game,seg,'ok');
     }
   }

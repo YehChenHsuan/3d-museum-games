@@ -148,7 +148,7 @@ body.locked .gx-cross{opacity:1}
 .gx-toast span{font:900 16px/1.4 var(--title-font);color:var(--ink)}
 @keyframes gx-toast{0%{opacity:0;transform:translateX(40px) scale(.9)}8%,85%{opacity:1;transform:none}100%{opacity:0;transform:translateX(20px)}}
 /* 字幕 / 轉場 */
-.gx-sub{position:absolute;left:50%;bottom:clamp(110px,17vh,170px);transform:translateX(-50%);max-width:min(900px,90vw);padding:12px 26px;background:#fffdf6ee;border:5px solid #fff;border-radius:26px;font:900 clamp(18px,2vw,26px)/1.55 var(--ui-font);text-align:center;color:var(--ink);box-shadow:0 6px 0 #0000001a;pointer-events:none;z-index:70}
+.gx-sub{position:absolute;left:50%;bottom:clamp(176px,25vh,230px);transform:translateX(-50%);max-width:min(900px,90vw);padding:12px 26px;background:#fffdf6ee;border:5px solid #fff;border-radius:26px;font:900 clamp(18px,2vw,26px)/1.55 var(--ui-font);text-align:center;color:var(--ink);box-shadow:0 6px 0 #0000001a;pointer-events:none;z-index:70}
 .gx-fade{position:absolute;inset:0;background:#bfe6ff;opacity:0;pointer-events:none;transition:opacity .6s;z-index:65}
 .gx-fade.on{opacity:1}
 .gx-touchbtn{display:none}
@@ -203,11 +203,11 @@ body.locked .gx-cross{opacity:1}
   .gx-prompt .gx-key{width:28px;height:28px}
   .gx-sub{bottom:calc(224px + var(--sb));max-width:calc(100vw - 20px);padding:8px 14px;font-size:16px;border-width:4px}
   /* 觀察時：工具排成兩行，結束鈕在工具上方，生物卡再往上 */
-  .gx-tools{bottom:calc(10px + var(--sb));max-width:calc(100vw - 16px);flex-wrap:wrap;justify-content:center;gap:6px;padding:8px;border-width:4px;border-radius:22px}
+  .gx-tools{bottom:calc(10px + var(--sb));left:calc(8px + var(--sl));right:calc(8px + var(--sr));transform:none;width:auto;max-width:none;flex-wrap:wrap;justify-content:center;gap:6px;padding:8px;border-width:4px;border-radius:22px}
   .gx-tools .lbl{display:none}
   .gx-tool,.gx-tool{width:62px;height:60px;min-width:0;min-height:0}
-  .gx-back{left:calc(10px + var(--sl));bottom:calc(158px + var(--sb));font-size:17px!important;padding:10px 18px!important;border-radius:20px!important}
-  .gx-specimen{bottom:calc(214px + var(--sb));max-height:32vh}
+  .gx-back{left:calc(10px + var(--sl));bottom:calc(184px + var(--sb));font-size:17px!important;padding:10px 18px!important;border-radius:20px!important}
+  .gx-specimen{bottom:calc(244px + var(--sb));max-height:30vh}
   .gx-hover{display:none}
 }
 @media(max-width:360px){.gx-chip span{font-size:12px}.gx-zone small{display:none}}
@@ -219,3 +219,6 @@ body.locked .gx-cross{opacity:1}
   .gx-sub{bottom:calc(96px + var(--sb));font-size:16px}
   .gx-zone small{display:none}
 }
+
+/* 羅盤在中小螢幕會壓到計數框與地點卡，收起來 */
+@media(max-width:1100px){.gx-compass{display:none}}

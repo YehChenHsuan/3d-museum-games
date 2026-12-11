@@ -43,4 +43,4 @@ jobs:
           git checkout --orphan layout-shots
           git rm -rf . >/dev/null
           cp /tmp/s/* . || true
-          git add -A && git commit -m "Layout screenshots" && git push -f origin layout-shots
+          git add *.jpg && git commit -m "Layout screenshots" && git push -f origin layout-shots
