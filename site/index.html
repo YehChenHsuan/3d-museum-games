@@ -67,6 +67,7 @@
 @media (max-height:500px){#vid .box{width:min(960px,100%,calc((100dvh - 70px) * 16 / 9));padding:8px 8px 10px;border-width:5px;border-radius:22px}#vid .hd{margin:0 2px 6px}#vid .hd h3{font-size:17px}#vid .hd .en{display:none}#vid .x{width:40px;height:40px;font-size:16px;border-width:4px}}
 @media (max-width:600px){#vid .hd h3{font-size:18px}#vid .hd .en{display:none}}
 @media (max-height:620px){.card{height:230px}.logo h1{font-size:36px}.card .info p{display:none}}
+@media (max-width:600px) and (min-height:501px){#hub{justify-content:flex-start;overflow-y:auto;gap:16px;padding:calc(16px + env(safe-area-inset-top)) 14px calc(20px + env(safe-area-inset-bottom))}.logo h1{font-size:40px}.logo .k{margin-bottom:6px}.logo .sub{margin-top:6px;font-size:15px}.cards{gap:16px}.card{height:208px;flex:none}.card .info{padding:8px 16px 12px}.card .info p{display:none}.card .info h2{font-size:24px}.bar{gap:10px}.btn{min-width:0;padding:11px 16px;font-size:16px}}
 @media (pointer:coarse),(max-height:500px),(max-width:600px){.foot{display:none}}
 </style>
 </head>
@@ -95,7 +96,7 @@
 <div class="foot"><span class="key">←</span><span class="key">→</span> 選擇　<span class="key">Enter</span> 開始　<span class="key">F</span> 全螢幕　・　建議使用桌面版 Chrome 或 Edge</div>
 <div id="vid" role="dialog" aria-modal="true" aria-label="介紹影片"><div class="box">
   <div class="hd"><span class="en">TOUR VIDEO</span><h3>自然博物館介紹影片</h3><button class="x" id="vidx" aria-label="關閉">✕</button></div>
-  <video id="vidv" controls playsinline preload="none" poster="./media/poster.jpg"><source src="./media/tour.mp4" type="video/mp4"><track kind="subtitles" srclang="zh-Hant" label="中文字幕" src="./media/tour.vtt" default></video>
+  <video id="vidv" controls playsinline preload="none" poster="./media/poster.jpg"><source src="./media/tour.mp4" type="video/mp4"><track kind="subtitles" srclang="zh-Hant" label="中文字幕" src="./media/tour.vtt"></video>
 </div></div>
 <iframe id="stage" title="遊戲畫面" allow="fullscreen; gamepad; autoplay"></iframe>
 <div id="veil"><div><div class="ring"></div><small>LOADING</small></div></div>
