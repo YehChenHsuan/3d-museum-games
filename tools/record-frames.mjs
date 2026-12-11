@@ -52,14 +52,17 @@ async function game(path,key){
   const p=await open(base+path+'/?tour&capture');
   await idle(p,()=>!!window.__tourSeg);log(key,'ready');
   // 第一次重畫要編譯所有著色器，在軟體繪圖下可能要好幾分鐘：先暖機，這幾格不收進影片
-  for(let i=0;i<3;i++){const t=Date.now();await p.page.clock.runFor(17);await p.page.screenshot({type:'jpeg',timeout:600e3});log('warm-up',Date.now()-t,'ms');}
+  for(let i=0;i<3;i++){const t=Date.now();await p.page.clock.runFor(17);await p.cdp.send('Page.captureScreenshot',{format:'jpeg',quality:60});log('warm-up',Date.now()-t,'ms');}
   if(BENCH){
     // 量測模式：分開計時「遊戲前進＋重畫」與「拍照」，用來決定畫質與每秒格數
     for(let i=0;i<BENCH;i++){
       let t=Date.now();await p.page.evaluate(()=>{globalThis.__skipRender=true;});await p.page.clock.runFor(Math.max(1,STEP-17));const tSim=Date.now()-t;
-      t=Date.now();await p.page.evaluate(()=>{globalThis.__skipRender=false;});await p.page.clock.runFor(17);await p.page.evaluate(()=>new Promise(r=>setTimeout(r,0)));const tDraw=Date.now()-t;
-      t=Date.now();await p.page.screenshot({type:'jpeg',quality:90,timeout:600e3});const tShot=Date.now()-t;
-      log('bench',QUALITY,'sim',tSim,'draw',tDraw,'shot',tShot,await p.page.evaluate(()=>window.__tourSeg));
+      t=Date.now();await p.page.evaluate(()=>{globalThis.__skipRender=false;});await p.page.clock.runFor(17);const tDraw=Date.now()-t;
+      // 讀一個像素逼顯示卡（軟體）把這格畫完，量出真正的繪圖時間
+      t=Date.now();await p.page.evaluate(()=>{const gl=document.getElementById('world').getContext('webgl2');const b=new Uint8Array(4);gl.readPixels(0,0,1,1,gl.RGBA,gl.UNSIGNED_BYTE,b);});const tFinish=Date.now()-t;
+      t=Date.now();await p.cdp.send('Page.captureScreenshot',{format:'jpeg',quality:90,optimizeForSpeed:true});const tCdp=Date.now()-t;
+      t=Date.now();if(i<3)await p.page.screenshot({type:'jpeg',quality:90,timeout:600e3});const tShot=Date.now()-t;
+      log('bench',QUALITY,'sim',tSim,'draw',tDraw,'finish',tFinish,'cdpShot',tCdp,'pwShot',tShot,await p.page.evaluate(()=>window.__tourSeg));
     }
     process.exit(0);
   }
