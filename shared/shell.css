@@ -233,3 +233,6 @@ body.locked .gx-cross{opacity:1}
   .gx-back{bottom:calc(14px + var(--sb))!important;left:calc(10px + var(--sl));font-size:16px!important;padding:10px 16px!important}
   .gx-specimen{top:calc(58px + var(--st));bottom:calc(96px + var(--sb));transform:none;max-height:none;overflow:auto;width:min(300px,38vw)}
 }
+/* 觀察時字幕不要壓住生物卡 */
+@media(max-width:600px){body:has(.gx-specimen) .gx-sub{top:calc(62px + var(--st));bottom:auto}}
+@media(max-height:500px) and (min-width:601px){body:has(.gx-specimen) .gx-sub{left:calc(12px + var(--sl));right:calc(min(300px,38vw) + 34px);transform:none;max-width:none}}
