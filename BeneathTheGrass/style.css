@@ -10,3 +10,6 @@ body{user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:trans
 [hidden]{display:none!important}
 
 @media(max-width:760px){#touch button{width:62px;height:62px}}
+@media(max-width:600px){#touch{left:calc(10px + env(safe-area-inset-left,0px));bottom:calc(12px + env(safe-area-inset-bottom,0px));gap:6px}#touch div{gap:6px}#touch button{width:56px;height:56px;border-radius:18px;border-width:3px;font-size:22px!important}}
+@media(max-width:360px){#touch button{width:50px;height:50px}}
+@media(max-height:500px) and (min-width:601px){#touch{left:calc(12px + env(safe-area-inset-left,0px));bottom:calc(10px + env(safe-area-inset-bottom,0px))}#touch button{width:56px;height:56px}}

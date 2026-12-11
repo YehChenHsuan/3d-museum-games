@@ -181,3 +181,41 @@ body.locked .gx-cross{opacity:1}
 /* 平板：工具和按鈕維持孩子手指好按的大小 */
 @media(pointer:coarse){.gx-tool{min-width:64px;min-height:70px}.gx-back{padding:16px 26px}.gx-chip.btn{padding:10px 16px 10px 10px}}
 @media(pointer:coarse) and (max-width:760px){.gx-tool{width:60px;height:66px}}
+
+/* ===== 直式手機（窄螢幕）：方向鍵左下、動作鍵右下，提示列在按鈕上方，避開瀏海與底部安全區 ===== */
+:root{--st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px);--sl:env(safe-area-inset-left,0px);--sr:env(safe-area-inset-right,0px)}
+@media(max-width:600px){
+  .gx-stats{top:calc(8px + var(--st));right:calc(8px + var(--sr));gap:6px}
+  .gx-chip,.gx-chip.btn{padding:3px 10px 3px 3px;gap:5px;border-width:3px;border-radius:16px;font-size:13px;white-space:nowrap;box-shadow:0 3px 0 #0000001a}
+  .gx-chip i{width:24px;height:24px;font-size:11px}
+  .gx-zone{top:calc(52px + var(--st));left:calc(8px + var(--sl));right:calc(8px + var(--sr));max-width:none;padding:6px 12px 8px;border-width:3px;border-radius:18px}
+  .gx-zone strong{font-size:17px!important}.gx-zone small{font-size:12px;line-height:1.45}
+  .gx-compass{display:none}
+  .gx-toasts{top:calc(140px + var(--st));right:calc(8px + var(--sr));left:calc(8px + var(--sl));align-items:stretch}
+  .gx-banner strong{font-size:30px}
+  /* 移動與動作按鈕 */
+  .gx-kidbar{right:calc(10px + var(--sr));bottom:calc(12px + var(--sb));gap:8px}
+  .gx-kidbar .kb{width:64px;height:64px;border-width:4px;font-size:12px}
+  .gx-kidbar .up,.gx-kidbar .dn{width:54px;height:54px}
+  .gx-kidbar .kb b{font-size:22px}.gx-kidbar .jump b,.gx-kidbar .fly b{font-size:26px}
+  /* 提示列與字幕放在按鈕上方 */
+  .gx-prompt{bottom:calc(156px + var(--sb));max-width:calc(100vw - 20px);white-space:normal;font-size:15px;padding:8px 14px 8px 8px;border-width:4px;border-radius:20px}
+  .gx-prompt .gx-key{width:28px;height:28px}
+  .gx-sub{bottom:calc(224px + var(--sb));max-width:calc(100vw - 20px);padding:8px 14px;font-size:16px;border-width:4px}
+  /* 觀察時：工具排成兩行，結束鈕在工具上方，生物卡再往上 */
+  .gx-tools{bottom:calc(10px + var(--sb));max-width:calc(100vw - 16px);flex-wrap:wrap;justify-content:center;gap:6px;padding:8px;border-width:4px;border-radius:22px}
+  .gx-tools .lbl{display:none}
+  .gx-tool,.gx-tool{width:62px;height:60px;min-width:0;min-height:0}
+  .gx-back{left:calc(10px + var(--sl));bottom:calc(158px + var(--sb));font-size:17px!important;padding:10px 18px!important;border-radius:20px!important}
+  .gx-specimen{bottom:calc(214px + var(--sb));max-height:32vh}
+  .gx-hover{display:none}
+}
+@media(max-width:360px){.gx-chip span{font-size:12px}.gx-zone small{display:none}}
+/* 橫式手機（矮螢幕）：按鈕縮小一點，不擋住畫面中央 */
+@media(max-height:500px) and (min-width:601px){
+  .gx-kidbar .kb{width:66px;height:66px}.gx-kidbar .up,.gx-kidbar .dn{width:56px;height:56px}
+  .gx-kidbar{bottom:calc(10px + var(--sb));right:calc(12px + var(--sr))}
+  .gx-prompt{bottom:calc(20px + var(--sb))}
+  .gx-sub{bottom:calc(96px + var(--sb));font-size:16px}
+  .gx-zone small{display:none}
+}

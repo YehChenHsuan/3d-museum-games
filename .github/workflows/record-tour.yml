@@ -1,28 +1,30 @@
 name: Record narrated tour video
 
+# 逐格錄影：雲端主機沒有顯示卡，一格要畫好幾秒，所以分給 16 台機器同時錄，最後接起來配旁白。
 on:
   workflow_dispatch:
     inputs:
-      mode:
-        description: "frames = 逐格錄影（順暢，較久）；realtime = 即時錄影（快，但雲端會卡頓）"
-        default: frames
       fps:
-        description: "逐格錄影的每秒格數"
+        description: "每秒格數"
         default: "24"
       quality:
-        description: "畫質 low / medium / high（雲端沒有顯示卡，high 非常慢）"
+        description: "畫質 low / medium / high"
         default: medium
-      bench:
-        description: "大於 0 時只量測這麼多格的錄製速度，不產生影片"
-        default: "0"
 
 permissions:
   contents: write
 
+env:
+  JOBS: 16
+
 jobs:
   record:
     runs-on: ubuntu-latest
-    timeout-minutes: 200
+    timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      matrix:
+        job: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -40,24 +42,45 @@ jobs:
         run: |
           npm i --no-save playwright@1
           npx playwright install --with-deps chromium
-          sudo apt-get update && sudo apt-get install -y ffmpeg
-          pip install edge-tts
-      - name: Record
-        timeout-minutes: 180
+      - name: Record frames
+        timeout-minutes: 130
+        env:
+          JOB: ${{ matrix.job }}
+          QUALITY: ${{ inputs.quality || 'medium' }}
         run: |
           (cd _site && python3 -m http.server 8080 >/dev/null 2>&1 &)
           sleep 2
-          export QUALITY="${{ inputs.quality || 'medium' }}" BENCH="${{ inputs.bench || '0' }}"
-          if [ "$BENCH" != "0" ]; then node tools/record-frames.mjs http://127.0.0.1:8080/ out ${{ inputs.fps || '24' }}; exit 0; fi
-          if [ "${{ inputs.mode }}" = "realtime" ]; then
-            node tools/record-tour.mjs http://127.0.0.1:8080/ out
-          else
-            node tools/record-frames.mjs http://127.0.0.1:8080/ out ${{ inputs.fps || '24' }}
-            ffmpeg -v error -y -framerate ${{ inputs.fps || '24' }} -i out/frames/%06d.jpg -c:v libx264 -preset medium -crf 16 -pix_fmt yuv420p out/raw.mp4
-          fi
+          node tools/record-frames.mjs http://127.0.0.1:8080/ out ${{ inputs.fps || '24' }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: frames-${{ matrix.job }}
+          path: out/
+          retention-days: 3
+
+  assemble:
+    needs: record
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: frames-*
+          path: parts
+      - name: Install tools
+        timeout-minutes: 10
+        run: |
+          sudo apt-get update && sudo apt-get install -y ffmpeg
+          pip install edge-tts
+      - name: Join frames and add narration
+        run: |
+          node tools/merge-frames.mjs parts out ${{ inputs.fps || '24' }}
+          ffmpeg -v error -y -framerate ${{ inputs.fps || '24' }} -i out/frames/%06d.jpg -c:v libx264 -preset medium -crf 16 -pix_fmt yuv420p out/raw.mp4
           python3 tools/narrate.py out
       - name: Publish video to the tour-video branch
-        if: ${{ inputs.bench == '0' || inputs.bench == '' }}
         run: |
           mkdir -p /tmp/v && cp out/museum-tour.mp4 out/narration.srt out/tour-timings.json /tmp/v/
           git config user.name "github-actions[bot]"
@@ -69,7 +92,6 @@ jobs:
           git commit -m "Narrated tour video"
           git push -f origin tour-video
       - uses: actions/upload-artifact@v4
-        if: ${{ inputs.bench == '0' || inputs.bench == '' }}
         with:
           name: museum-tour
           path: out/museum-tour.mp4

@@ -1,0 +1,46 @@
+name: Layout screenshots
+
+# 用手機與平板尺寸截圖兩款遊戲，結果放到 layout-shots 分支。
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  shots:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Build games
+        run: |
+          for g in BeneathTheGrass WildbankZoo; do (cd $g && npm ci && npm run build); done
+          mkdir -p _site/beneath-the-grass _site/wildbank-zoo
+          cp site/index.html _site/index.html
+          cp -r BeneathTheGrass/dist/. _site/beneath-the-grass/
+          cp -r WildbankZoo/dist/. _site/wildbank-zoo/
+      - name: Install browser
+        timeout-minutes: 12
+        run: |
+          npm i --no-save playwright@1
+          npx playwright install --with-deps chromium
+      - name: Screenshots
+        timeout-minutes: 25
+        run: |
+          (cd _site && python3 -m http.server 8080 >/dev/null 2>&1 &)
+          sleep 2
+          node tools/layout-shots.mjs http://127.0.0.1:8080/ shots
+      - name: Publish to the layout-shots branch
+        if: always()
+        run: |
+          mkdir -p /tmp/s && cp shots/*.jpg /tmp/s/ || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout --orphan layout-shots
+          git rm -rf . >/dev/null
+          cp /tmp/s/* . || true
+          git add -A && git commit -m "Layout screenshots" && git push -f origin layout-shots
