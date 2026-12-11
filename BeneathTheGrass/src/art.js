@@ -5,11 +5,15 @@ export const V=(x,y,z)=>new T.Vector3(x,y,z);
 const paints=new Map();
 export function paint(color,shine=.78){
   const key=color+':'+shine;
-  if(!paints.has(key))paints.set(key,new T.MeshStandardMaterial({color,roughness:shine}));return paints.get(key);
+  if(!paints.has(key)){
+    // 物理材質：亮面甲殼加清漆光澤，霧面表皮加柔和絨光，讓生物更有質感
+    const gloss=shine<.45;
+    paints.set(key,new T.MeshPhysicalMaterial({color,roughness:shine,clearcoat:gloss?.65:0,clearcoatRoughness:.18,sheen:gloss?0:.22,sheenRoughness:.75,sheenColor:new T.Color(color).lerp(new T.Color('#fff4d8'),.45)}));
+  }return paints.get(key);
 }
 export function joint(p,x=0,y=0,z=0){const g=new T.Group();g.position.set(x,y,z);p.add(g);return g;}
 export function put(p,g,m,x=0,y=0,z=0){const mesh=new T.Mesh(g,typeof m==='string'?paint(m):m);mesh.position.set(x,y,z);mesh.castShadow=true;mesh.receiveShadow=true;p.add(mesh);return mesh;}
-const sphere=new T.SphereGeometry(1,22,15);
+const sphere=new T.SphereGeometry(1,32,22);
 export function oval(p,m,x,y,z,a,b,c){const s=put(p,sphere,m,x,y,z);s.scale.set(a,b,c);return s;}
 export function taper(p,m,pts,radii,sides=9){
   const centers=pts.map(pt=>Array.isArray(pt)?V(...pt):pt);const pos=[],uv=[],ix=[];

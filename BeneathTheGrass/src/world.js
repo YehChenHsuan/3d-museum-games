@@ -1,5 +1,6 @@
 import {meadowSites,meadowPools} from './meadow-catalog.js';
 import {neighbors} from './neighbors.js';
+import {bonusSites} from './bonus-catalog.js';
 export const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 export const smooth=(a,b,value)=>{const t=clamp((value-a)/(b-a),0,1);return t*t*(3-2*t);};
 export function random(seed){return ()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296;};}
@@ -9,7 +10,7 @@ export const sites=[
   {id:'snail',name:'落葉下的蝸牛',short:'陸生蝸牛',latin:'Gastropoda',x:-2.5,z:-6,note:'落葉遮住了直射的陽光。看牠以寬闊的腹足滑行，眼睛位於上方那一對較長的觸角末端。'},
   {id:'worm',name:'根鬚間的蚯蚓',short:'蚯蚓',latin:'Clitellata',x:1.35,z:-21.5,note:'潮濕的土壁旁，一圈圈體節交替收縮、舒展。沿牠的身體看，可以找到比周圍稍寬、顏色較淡的環帶。'}
 ];
-sites.push(...neighbors,...meadowSites);
+sites.push(...neighbors,...meadowSites,...bonusSites);
 export const start={x:0,z:13.6};
 export const pond={x:6,z:9,rx:2.05,rz:2.65};
 export const rocks=[{x:-4.8,z:3.8,r:1.16},{x:4.9,z:-4.3,r:1.08},{x:-5.6,z:12.8,r:.82},{x:5.7,z:14.9,r:1.2},{x:-4.6,z:-9.2,r:.96},{x:-6.9,z:-.4,r:1.13}];
@@ -58,6 +59,7 @@ export function allowed(x,z){
   if(((x+3.15)/1.7)**2+((z+6.4)/2.65)**2<1.0)return false;
   if(z< -19.2&&z> -24.55&&x>.87)return false;
   if(neighbors.some(s=>Math.hypot(x-s.x,z-s.z)<(s.id==='millipede'?.91:.80)))return false;
+  if(bonusSites.some(s=>Math.hypot(x-s.x,z-s.z)<.8))return false;
   return true;
 }
 export function move(p,dx,dz){

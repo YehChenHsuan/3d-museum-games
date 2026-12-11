@@ -3,7 +3,7 @@ import {allowed,start,move,nearby,sites,height,habitat,pond,rocks,antPose,bugPos
 test('continuous walking route reaches every observation, descends and exits',()=>{
   const p={...start},visited=new Set(),habitats=new Set();let low=0;
   for(let i=0;i<1980;i++){move(p,0,-.05);const s=nearby(p);if(s)visited.add(s.id);low=Math.min(low,height(p.x,p.z));habitats.add(habitat(p.z));}
-  assert.equal(visited.size,30);assert.equal(sites.length,30);assert.equal(new Set(sites.map(s=>s.latin)).size,30);assert.equal(habitats.size,8);assert.ok(low< -3.4&&height(p.x,p.z)>-.5);assert.ok(p.z>=-82.801&&p.z< -82.7);
+  assert.equal(visited.size,36);assert.equal(sites.length,36);assert.equal(new Set(sites.map(s=>s.latin)).size,36);assert.equal(habitats.size,8);assert.ok(low< -3.4&&height(p.x,p.z)>-.5);assert.ok(p.z>=-82.801&&p.z< -82.7);
 });
 test('water, rock, cave walls and animal lanes constrain player movement',()=>{
   for(const r of [pond,...rocks])assert.equal(allowed(r.x,r.z),false);

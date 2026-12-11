@@ -1,4 +1,4 @@
-export const regions=['山林溪谷','旱地與桉林','熱帶林緣','河口濕地','岩岸與島嶼'];
+export const regions=['山林溪谷','旱地與桉林','熱帶林緣','河口濕地','岩岸與島嶼','高山與極地'];
 const species=[
  ['bison','美洲野牛','Bison bison','肩峰高聳，低頭時前半身的深色長毛跟著晃動。'],
  ['moose','駝鹿','Alces alces','掌狀角隨頭轉動，長腿跨過林地的淺草。'],
@@ -19,7 +19,13 @@ const species=[
  ['penguin','非洲企鵝','Spheniscus demersus','黑背白腹的企鵝直立搖步，兩旁的鰭狀翼向外張開。'],
  ['seal','港海豹','Phoca vitulina','橢圓軀幹貼著水面，成對後鰭隨身體擺動。'],
  ['tortoise','加拉巴哥象龜','Chelonoidis niger','沉重的圓拱甲殼下，粗壯的腳緩緩換步。'],
- ['croc','尼羅鱷','Crocodylus niloticus','長吻與背部骨板露出水面，粗尾在身後左右彎動。']
+ ['croc','尼羅鱷','Crocodylus niloticus','長吻與背部骨板露出水面，粗尾在身後左右彎動。'],
+ ['reindeer','馴鹿','Rangifer tarandus','公母都長角，頸部垂著奶白色長毛，寬大的蹄能踩雪。'],
+ ['alpaca','羊駝','Vicugna pacos','蓬鬆的毛一路長到脖子，香蕉形的耳朵常常豎起。'],
+ ['polarbear','北極熊','Ursus maritimus','厚實白毛下其實是黑色皮膚，巨大的前掌像船槳。'],
+ ['snowleopard','雪豹','Panthera uncia','灰白毛上的玫瑰斑是偽裝，粗長的尾巴幾乎和身體一樣長。'],
+ ['arcticfox','北極狐','Vulpes lagopus','短耳短吻減少散熱，冬毛雪白蓬鬆。'],
+ ['puffin','北極海鸚','Fratercula arctica','黑白相間的身體配上三色大喙，站立時像穿著燕尾服。']
 ];
-export const eastSites=species.map(([id,name,latin,description],i)=>({id,name,latin,description,east:true,count:1,region:regions[Math.floor(i/4)],habitat:regions[Math.floor(i/4)]+'・'+name,center:56+Math.floor(i/2)*11.5,bank:i%2?1:-1,action:description}));
-export const eastBounds={gate:49.5,end:166.5,zMin:7.65,zMax:11.8};
+export const eastSites=species.map(([id,name,latin,description],i)=>({id,name,latin,description,east:true,count:1,region:regions[Math.min(5,Math.floor(i/4))],habitat:regions[Math.min(5,Math.floor(i/4))]+'・'+name,center:56+Math.floor(i/2)*11.5,bank:i%2?1:-1,action:description}));
+export const eastBounds={gate:49.5,end:201.5,zMin:7.65,zMax:11.8};

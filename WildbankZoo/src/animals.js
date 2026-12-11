@@ -1,12 +1,18 @@
 import * as T from 'three';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
 import {randomSource} from './simulation.js';
+import {microTexture} from '../../shared/render.js';
 const palette=new Map();
 export function material(color){
-  if(!palette.has(color))palette.set(color,new T.MeshStandardMaterial({color,roughness:.9}));
+  if(!palette.has(color)){
+    // 毛皮質感：柔光 sheen＋細毛凹凸；很深的顏色（眼睛、蹄、鼻頭）改用帶清漆的光澤材質
+    const c=new T.Color(color),lum=.2126*c.r+.7152*c.g+.0722*c.b;
+    palette.set(color,lum<.035?new T.MeshPhysicalMaterial({color,roughness:.32,clearcoat:.9,clearcoatRoughness:.12})
+      :new T.MeshPhysicalMaterial({color,roughness:.86,sheen:.55,sheenRoughness:.55,sheenColor:c.clone().lerp(new T.Color('#fff6e6'),.55),bumpMap:microTexture(),bumpScale:.45}));
+  }
   return palette.get(color);
 }
-const sphere=new T.SphereGeometry(1,16,12);
+const sphere=new T.SphereGeometry(1,32,24);
 export function piece(parent,geo,mat,x,y,z){
   const mesh=new T.Mesh(geo,typeof mat==='string'?material(mat):mat);mesh.position.set(x,y,z);
   mesh.castShadow=true;mesh.receiveShadow=true;parent.add(mesh);return mesh;
@@ -19,7 +25,7 @@ export function group(parent,x=0,y=0,z=0){
 }
 export function rod(parent,mat,a,b,r1,r2,sides=10){
   const start=new T.Vector3(...a),end=new T.Vector3(...b),line=end.clone().sub(start),mid=start.clone().lerp(end,.5);
-  const m=piece(parent,new T.CylinderGeometry(r2,r1,line.length(),sides),mat,...mid.toArray());
+  const m=piece(parent,new T.CylinderGeometry(r2,r1,line.length(),Math.max(sides,14)),mat,...mid.toArray());
   m.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),line.normalize());return m;
 }
 // Merge stationary pieces within each joint; preserve the independent joints.
@@ -65,7 +71,7 @@ function hideTexture(kind){
   }
   ctx.putImageData(pixels,0,0);
   const tex=new T.CanvasTexture(c);tex.colorSpace=T.SRGBColorSpace;tex.wrapS=tex.wrapT=T.RepeatWrapping;tex.anisotropy=4;
-  return new T.MeshStandardMaterial({map:tex,roughness:.94});
+  return new T.MeshPhysicalMaterial({map:tex,roughness:.9,sheen:.5,sheenRoughness:.55,sheenColor:new T.Color('#fff3dc'),bumpMap:microTexture(),bumpScale:.45});
 }
 const hides={};
 let shadowMat;
@@ -97,7 +103,7 @@ export function animalModel(scene,a){
   const hide=isE?material('#8c8377'):(hides[id]??=hideTexture(id));
   const legMat=isG?'#cc9d62':isE?'#8c8377':'#ded3b9';
   const dark=isE?'#776d63':isG?'#70482b':'#3d3935';
-  const root=group(scene),body=group(root);root.scale.setScalar(a.scale);
+  const root=group(scene),body=group(root);root.scale.setScalar(a.scale);if(a.i===0)root.userData.habitId=id;
   shadowMat??=softPatch('#443c29',.45);
   const contact=new T.Mesh(new T.PlaneGeometry(isE?2.65:1.65,isE?4.35:isG?3.35:2.55),shadowMat);
   contact.rotation.x=-Math.PI/2;contact.position.y=.012;contact.renderOrder=1;root.add(contact);

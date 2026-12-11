@@ -8,7 +8,7 @@ export function randomSource(seed=70217){return ()=>{seed=(Math.imul(seed,166452
 export const pond=site=>({x:site.center+7,z:-15,rx:4.7,rz:4.0});
 export const browse=site=>({x:site.center-7,z:-7});
 export function walkable(x,z){
-  if(x>49.5&&x<=166.5&&z>=7.65&&z<=11.8)return true;
+  if(x>49.5&&x<=201.5&&z>=7.65&&z<=11.8)return true;
   if(x< -49.5||x>49.5||z< -31.8||z>11.8)return false;
   return x<=-46.5||x>=46.5||z>=7.65||z<=-28.65;
 }

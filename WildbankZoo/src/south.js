@@ -33,7 +33,7 @@ function cheetahCoat(){
  const c=document.createElement('canvas');c.width=512;c.height=256;const ctx=c.getContext('2d'),rng=randomSource(578);
  ctx.fillStyle='#c69c63';ctx.fillRect(0,0,512,256);ctx.fillStyle='#473728';
  for(let i=0;i<25;i++)for(let j=0;j<12;j++){ctx.beginPath();ctx.ellipse(i*21+rng()*10,j*22+rng()*12,3+rng()*4,3+rng()*4,rng()*3,0,Math.PI*2);ctx.fill();}
- const map=new T.CanvasTexture(c);map.colorSpace=T.SRGBColorSpace;dotted=new T.MeshStandardMaterial({map,roughness:.94});return dotted;
+ const map=new T.CanvasTexture(c);map.colorSpace=T.SRGBColorSpace;dotted=new T.MeshPhysicalMaterial({map,roughness:.9,sheen:.5,sheenRoughness:.55,sheenColor:new T.Color('#fff3dc')});return dotted;
 }
 function cat(body,isLion){
  const coat=isLion?fur:cheetahCoat(),h=isLion?1.04:1.12,legs=[];
@@ -53,7 +53,7 @@ function cat(body,isLion){
   mane.computeVertexNormals();
   // Vertex colour is baked to a separate mesh so the stationary-part batch can keep it.
   mane.setAttribute('color',new T.Float32BufferAttribute(colors,3));
-  const ruff=piece(group(head),mane,new T.MeshStandardMaterial({vertexColors:true,roughness:.96}),0,.06,-.03);
+  const ruff=piece(group(head),mane,new T.MeshPhysicalMaterial({vertexColors:true,roughness:.92,sheen:.7,sheenRoughness:.5,sheenColor:new T.Color('#ffe2a8')}),0,.06,-.03);
   ruff.scale.set(.44,.50,.38);
  }
  oval(head,isLion?fur:'#c6a06a',0,.15,.19,.279,.276,.30);
@@ -162,7 +162,7 @@ export function southRange(scene){
   }
   if(s.id==='meerkat')for(const x of [-2.5,0,2.5]){oval(land,'#bb9a6c',cx+x,.04,15.95,.99,.32,.83);oval(land,'#65543e',cx+x+.36,.23,15.62,.26,.061,.20);}
   for(let i=0;i<s.count;i++){
-   const root=group(scene),body=group(root),id=s.id;
+   const root=group(scene),body=group(root),id=s.id;if(i===0)root.userData.habitId=id;
    const pose=id==='lion'||id==='cheetah'?cat(body,id==='lion'):id==='rhino'||id==='hippo'?heavy(body,id==='hippo'):id==='meerkat'?sentinel(body):bird(body,id==='flamingo');
    const joints=[];body.traverse(o=>{if(o.isGroup&&!o.children.some(k=>k.geometry?.attributes.color))joints.push(o);});for(const j of joints)batch(j);
    const focusHeight={lion:1.24,cheetah:1.23,hippo:1.05,rhino:1.28,meerkat:.65,ostrich:1.72,flamingo:1.38}[id];

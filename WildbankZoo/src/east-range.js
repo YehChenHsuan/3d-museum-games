@@ -2,6 +2,7 @@ import * as T from 'three';
 import {group,oval,rod,piece,batch} from './animals.js';
 import {tree} from './landscape.js';
 import {eastSites,regions} from './east-catalog.js';
+import {alpine,alpineIds,alpineHeights} from './alpine.js';
 const black='#35322d',cream='#e6ddc5',brown='#75543d',gray='#89867a';
 function tube(p,m,points,r){
  for(let i=1;i<points.length;i++){rod(p,m,points[i-1],points[i],r[i-1],r[i],9);if(i<points.length-1)oval(p,m,...points[i],r[i],r[i],r[i]);}
@@ -115,13 +116,14 @@ function low(g,id){
 }
 export function eastRange(scene){
  const gallery=group(scene),targets=new Map(),actors=[];
- const deck=piece(gallery,new T.BoxGeometry(118,.16,5.3),'#ae9875',108.5,.049,9.67);
+ const deck=piece(gallery,new T.BoxGeometry(153,.16,5.3),'#ae9875',126,.049,9.67);
  const rock=new T.IcosahedronGeometry(1,0);
  for(const s of eastSites){
   const region=regions.indexOf(s.region),cx=s.center,edge=s.bank===1?12.65:6.65,cz=edge+s.bank*6;
-  const wet=['otter','pelican','penguin','seal','croc','capybara'].includes(s.id);
-  oval(gallery,wet?'#8ea49a':['#99a476','#c5ab7b','#889957','#a1ad79','#a3a399'][region],cx,-.07,cz,5.55,.17,6.15);
-  if(wet)oval(gallery,'#759f9b',cx,.015,cz,4.93,.13,4.35);
+  const wet=['otter','pelican','penguin','seal','croc','capybara','polarbear','puffin'].includes(s.id),snow=region===5;
+  oval(gallery,wet?'#8ea49a':snow?'#e4e9e8':['#99a476','#c5ab7b','#889957','#a1ad79','#a3a399'][region],cx,-.07,cz,5.55,.17,6.15);
+  if(wet)oval(gallery,snow?'#86aebd':'#759f9b',cx,.015,cz,4.93,.13,4.35);
+  if(snow)for(let k=0;k<6;k++){const r=piece(gallery,rock,['#9aa3a6','#b4bbbd','#8f989c'][k%3],cx-5+k*2,.5,edge+s.bank*(15+2.4*Math.sin(k*1.7+cx)));r.scale.set(1.6,1.3+.7*Math.cos(cx+k),2);r.rotation.y=k;const cap=oval(gallery,'#f7fafa',r.position.x,r.position.y+r.scale.y*.72,r.position.z,r.scale.x*.75,.22,r.scale.z*.7);cap.rotation.y=k;}
   for(const side of [-1,1]){
    const x=cx+side*5.70;
    line(gallery,'#88795d',[x,0,edge],[x,2.2,edge],.077,.068);
@@ -130,7 +132,7 @@ export function eastRange(scene){
   }
   for(const y of [.43,1.0])line(gallery,'#8b795c',[cx-5.7,y,edge],[cx+5.7,y,edge],.038,.038);
   for(const y of [.45,1.00,2.15])line(gallery,'#897d63',[cx-5.7,y,edge+s.bank*13],[cx+5.7,y,edge+s.bank*13],.036,.034);
-  if(region!==4)tree(gallery,cx-3.6,edge+s.bank*(17.1+2*Math.sin(cx)),1.75+region*.15);
+  if(region<4)tree(gallery,cx-3.6,edge+s.bank*(17.1+2*Math.sin(cx)),1.75+region*.15);
   if(region===1||region===2)tree(gallery,cx+2,edge+s.bank*22,2.1);
   if(region===4)for(let k=0;k<5;k++){
    const outcrop=piece(gallery,rock,['#948b76','#aaa18b','#a59b87'][k%3],cx-5+k*2.35,.44,edge+s.bank*(16+2*Math.sin(k+cx)));
@@ -141,18 +143,18 @@ export function eastRange(scene){
   if(region===1){for(let j=0;j<3;j++)oval(gallery,'#909958',cx-3+j*2,.32,edge+s.bank*10,.70,.46,.63);}
   if(s.id==='panda')for(let j=0;j<11;j++)line(gallery,'#86925b',[cx-3+j*.31,0,cz+3],[cx-3+j*.31+.11,2.5+.48*Math.sin(j),cz+3],.058,.046);
   if(wet)for(let j=0;j<14;j++)line(gallery,'#819259',[cx-4+j*.21,.02,cz+3],[cx-4+j*.21+.15,.78+.21*Math.cos(j),cz+3],.034,.017);
-  const root=group(scene),body=group(root),pose=ungulates[s.id]?quadruped(body,s.id):['peafowl','pelican','penguin'].includes(s.id)?bird(body,s.id):['croc','seal','tortoise'].includes(s.id)?low(body,s.id):smallMammal(body,s.id);
+  const root=group(scene),body=group(root);root.userData.habitId=s.id;const pose=alpineIds.includes(s.id)?alpine(body,s.id):ungulates[s.id]?quadruped(body,s.id):['peafowl','pelican','penguin'].includes(s.id)?bird(body,s.id):['croc','seal','tortoise'].includes(s.id)?low(body,s.id):smallMammal(body,s.id);
   const joints=[];body.traverse(o=>{if(o.isGroup)joints.push(o);});for(const j of joints)batch(j);
-  const still=['panda','koala','peafowl'].includes(s.id),target={x:cx,y:1,z:cz};targets.set(s.id,target);
+  const still=['panda','koala','peafowl','puffin'].includes(s.id),target={x:cx,y:1,z:cz};targets.set(s.id,target);
   actors.push((t,viewer)=>{
    const a=t*.19+cx*.15,dx=still?0:1.44*Math.sin(a);
    root.position.set(cx+dx,.10,edge+s.bank*(4.7+.58*Math.cos(a)));root.rotation.y=still?(s.bank>0?Math.PI:0)+.28:Math.atan2(1.44*Math.cos(a),-s.bank*.58*Math.sin(a));
-   target.x=root.position.x;target.z=root.position.z;target.y=ungulates[s.id]?.[0]??(s.id==='koala'||s.id==='panda'?1.12:['seal','croc','otter','tortoise'].includes(s.id)?.49:.84);
+   target.x=root.position.x;target.z=root.position.z;target.y=alpineHeights[s.id]??ungulates[s.id]?.[0]??(s.id==='koala'||s.id==='panda'?1.12:['seal','croc','otter','tortoise'].includes(s.id)?.49:.84);
    root.visible=!viewer||Math.hypot(viewer.x-target.x,viewer.z-target.z)<46;
    if(root.visible)pose(t+cx*.07);
   });
  }
- for(const x of [50,73,96,119,142]){const region=regions[Math.round((x-50)/23)],c=document.createElement('canvas');c.width=512;c.height=112;const ctx=c.getContext('2d');ctx.fillStyle='#304735';ctx.fillRect(0,0,512,112);ctx.fillStyle='#f0e4c6';ctx.font='bold 48px Microsoft JhengHei';ctx.fillText(region,24,73);const map=new T.CanvasTexture(c);map.colorSpace=T.SRGBColorSpace;
+ for(const x of [50,73,96,119,142,165]){const region=regions[Math.round((x-50)/23)],c=document.createElement('canvas');c.width=512;c.height=112;const ctx=c.getContext('2d');ctx.fillStyle='#304735';ctx.fillRect(0,0,512,112);ctx.fillStyle='#f0e4c6';ctx.font='bold 48px Microsoft JhengHei';ctx.fillText(region,24,73);const map=new T.CanvasTexture(c);map.colorSpace=T.SRGBColorSpace;
   const sign=piece(gallery,new T.BoxGeometry(1.65,.41,.07),new T.MeshStandardMaterial({map}),x,1.42,6.82);line(gallery,'#7f7054',[x,0,6.82],[x,1.4,6.82],.051,.046);}
  batch(gallery);return {targets,update(t,p){for(const f of actors)f(t,p);}};
 }

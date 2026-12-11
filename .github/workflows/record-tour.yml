@@ -1,0 +1,51 @@
+name: Record narrated tour video
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  record:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Build games
+        run: |
+          for g in BeneathTheGrass WildbankZoo; do (cd $g && npm ci && npm run build); done
+          mkdir -p _site/beneath-the-grass _site/wildbank-zoo
+          cp site/index.html _site/index.html
+          cp -r BeneathTheGrass/dist/. _site/beneath-the-grass/
+          cp -r WildbankZoo/dist/. _site/wildbank-zoo/
+      - name: Install recorder
+        run: |
+          npm i --no-save playwright@1
+          npx playwright install --with-deps chromium
+          sudo apt-get update && sudo apt-get install -y ffmpeg
+          pip install edge-tts
+      - name: Record
+        run: |
+          (cd _site && python3 -m http.server 8080 >/dev/null 2>&1 &)
+          sleep 2
+          node tools/record-tour.mjs http://127.0.0.1:8080/ out
+          python3 tools/narrate.py out
+      - name: Publish video to the tour-video branch
+        run: |
+          mkdir -p /tmp/v && cp out/museum-tour.mp4 out/narration.srt out/tour-timings.json /tmp/v/
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout --orphan tour-video
+          git rm -rf . >/dev/null
+          cp /tmp/v/* .
+          git add museum-tour.mp4 narration.srt tour-timings.json
+          git commit -m "Narrated tour video"
+          git push -f origin tour-video
+      - uses: actions/upload-artifact@v4
+        with:
+          name: museum-tour
+          path: out/museum-tour.mp4

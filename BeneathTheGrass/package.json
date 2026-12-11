@@ -1,5 +1,5 @@
 {
   "name": "beneath-the-grass","version":"1.0.0","private":true,"type":"module",
-  "scripts":{"build":"node tools/build.mjs","start":"node tools/serve.mjs","test":"node --test tests/world.test.mjs","test:browser":"node tools/explore-test.mjs"},
+  "scripts":{"build":"node tools/build.mjs","start":"node tools/serve.mjs","test":"node --test tests/world.test.mjs tests/habits.test.mjs","test:browser":"node tools/explore-test.mjs"},
   "dependencies":{"three":"0.180.0"},"devDependencies":{"esbuild":"0.25.12","playwright-core":"1.56.1"}
 }

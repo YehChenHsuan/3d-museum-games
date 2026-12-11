@@ -1,15 +1,4 @@
-<!doctype html>
-<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#263b30"><title>野岸動物園｜草原觀察步道</title><link rel="icon" href="data:,"><link rel="stylesheet" href="./style.css"></head>
-<body>
-<main id="park"><canvas id="world" tabindex="0" aria-label="野岸動物園第一人稱三維草原"></canvas>
-<header><div class="brand"><span class="seal" aria-hidden="true">W</span><span>野岸動物園<small>WILDBANK ZOO</small></span></div><div class="tools"><span class="clock" title="園內模擬時間">☼ <time id="clock">08:20</time></span><button id="guide" class="head-btn">動物圖鑑</button><button id="map" class="head-btn">園區地圖</button></div></header>
-<div id="cross" hidden aria-hidden="true"></div>
-<section id="welcome" class="paper"><div class="eyebrow"><span class="bar"></span> SAVANNAH FIELD WALK</div><h1>草原觀察步道</h1><p>從木棧道望向金合歡樹，跟著動物的腳步，觀察牠們的一天。</p><button id="enter" class="primary">進入園區 <span>→</span></button><div class="welcome-foot">自由步行 <i></i> 五大東廊展區 <i></i> 30 種動物</div></section>
-<section id="location" hidden><span class="eyebrow">目前位置</span><strong id="where"></strong><span id="who"></span></section>
-<div id="help" hidden><kbd>W A S D</kbd> 移動 <span>·</span> 滑鼠環顧 <span>·</span> <kbd>Esc</kbd> 暫停</div>
-<button id="pause" hidden class="head-btn">暫停參觀</button>
-<div id="touch" hidden aria-label="螢幕移動控制"><button data-move="KeyW" aria-label="往前">↑</button><div><button data-move="KeyA" aria-label="向左">←</button><button data-move="KeyS" aria-label="往後">↓</button><button data-move="KeyD" aria-label="向右">→</button></div></div>
-<div id="error" role="alert" hidden></div>
-<dialog id="panel"><div class="dialog-top"><div><span class="eyebrow" id="panel-kicker"></span><h2 id="panel-title"></h2></div><button id="close" aria-label="關閉視窗">×</button></div><div id="panel-body"></div></dialog>
-</main><script type="module" src="./zoo.js"></script></body></html>
-
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#10180f"><title>野岸動物園｜WILDBANK ZOO</title><link rel="icon" href="data:,"><link rel="stylesheet" href="./shell.css"><link rel="stylesheet" href="./style.css"></head>
+<body><main id="park"><canvas id="world" tabindex="0" aria-label="野岸動物園第一人稱三維園區"></canvas>
+<div id="touch" hidden aria-label="螢幕移動控制"><button data-move="KeyW" aria-label="往前">▲</button><div><button data-move="KeyA" aria-label="向左">◀</button><button data-move="KeyS" aria-label="往後">▼</button><button data-move="KeyD" aria-label="向右">▶</button></div></div>
+<div id="error" role="alert" hidden></div></main><script type="module" src="./zoo.js"></script></body></html>
