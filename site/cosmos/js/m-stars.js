@@ -178,7 +178,7 @@ defineMission({
   hint: '一直按住「往前飛」不要放，等太陽變成一個小亮點，再按「好了」。',
   win: '飛得好遠！太陽看起來，就跟其他星星一樣，只是一個小亮點。',
   setup(api) {
-    const s = { d: 0, nudge: '' }, R = seeded(77), far = Array.from({ length: 16 }, () => ({ x: R(), y: R(), r: 4 + R() * 5, p: R() * 6 }));
+    const s = { d: 0, nudge: '', told: false }, R = seeded(77), far = Array.from({ length: 16 }, () => ({ x: R(), y: R(), r: 4 + R() * 5, p: R() * 6 }));
     let fly, done;
     const nudge = () => { if (!api.assist || api.ended) return; const want = s.d >= 0.9 ? 'done' : 'fly'; if (want !== s.nudge) { s.nudge = want; api.pointBtn(want === 'done' ? done : fly); } };
     const check = () => {
@@ -192,14 +192,15 @@ defineMission({
     return {
       draw(g, t, dt) {
         const { W, H } = api, u = SS(api), cx = W / 2, cy = H * 0.42, v = api.view;
-        if (!api.ended && fly.held) { s.d = Math.min(1, s.d + dt * (api.assist ? 0.3 : 0.2)); if (Math.random() < dt * 4) api.sfx.tone(180 + s.d * 200, 0.12, 'sawtooth', 0.03); }
+        if (!api.ended && fly.held) { s.d = Math.min(1, s.d + dt * (api.assist ? 0.3 : 0.24)); if (Math.random() < dt * 4) api.sfx.tone(180 + s.d * 200, 0.12, 'sawtooth', 0.03); }
+        if (s.d >= 0.9 && !s.told && !api.ended) { s.told = true; api.sfx.star(); api.say('太陽變成一個小亮點了！按「好了」。'); api.pointBtn(done); }
         nudge();
         // 遠方的星星：飛得越遠，看得越清楚
         const al = clamp(0.2 + s.d * 0.9, 0, 1);
         for (const f of far) { const x = v.x0 + f.x * (v.x1 - v.x0), y = v.y0 + f.y * (H * 0.72 - v.y0); if (dist(x, y, cx, cy) > u * 0.09) Art.sparkle(g, x, y, f.r * (0.8 + 0.2 * Math.sin(t * 3 + f.p)), '#fff', al); }
         // 飛行時往外衝的線
         if (fly.held && !api.ended) { g.save(); g.strokeStyle = 'rgba(255,255,255,.35)'; g.lineWidth = 2.5; g.lineCap = 'round'; for (let i = 0; i < 14; i++) { const a = i * 0.449 + 0.3, r0 = u * (0.2 + ((t * 0.9 + i * 0.37) % 1) * 0.5); g.beginPath(); g.moveTo(cx + Math.cos(a) * r0, cy + Math.sin(a) * r0); g.lineTo(cx + Math.cos(a) * (r0 + 26), cy + Math.sin(a) * (r0 + 26)); g.stroke(); } g.restore(); }
-        const r = u * 0.24 / (1 + Math.pow(s.d, 1.6) * 60);
+        const r = u * 0.24 * Math.pow(1 - Math.min(s.d, 1) * 0.97, 1.6);   // 飛到九成遠，太陽才會小到變成一個亮點
         if (r > 7) Art.sun(g, cx, cy, r, t, { face: r > 22 });
         else { Art.glow(g, cx, cy, 16, 'rgba(255,240,170,.8)'); Art.sparkle(g, cx, cy, 7 + Math.sin(t * 3) * 1.5, '#fff6cf'); }
         if (s.d >= 0.9) ring(g, cx, cy, 24, t, '#ffe066');

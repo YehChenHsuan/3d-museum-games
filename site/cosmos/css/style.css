@@ -129,27 +129,43 @@ h1, h2, p { margin: 0; }
   flex: none; display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "guide guide" "controls hint"; gap: 8px 10px; align-items: center;
   padding: 8px max(10px, env(safe-area-inset-right, 0px)) calc(10px + env(safe-area-inset-bottom, 0px)) max(10px, env(safe-area-inset-left, 0px));
   background: rgba(20, 12, 70, .78); box-shadow: 0 -2px 0 rgba(255, 255, 255, .12); position: relative; z-index: 2;
+  --gf: clamp(1rem, 2.4vmin + .4rem, 1.25rem);
 }
 .guide { grid-area: guide; display: flex; align-items: center; gap: 6px; min-width: 0; }
 .guide-cat { width: 68px; height: 68px; flex: none; }
 .guide-bubble {
-  flex: 1; min-width: 0; min-height: 58px; position: relative; text-align: left; background: #fff; color: var(--ink); border-radius: 20px; padding: 9px 44px 9px 16px;
-  font-size: clamp(1rem, 2.4vmin + .4rem, 1.25rem); font-weight: 900; line-height: 1.35; box-shadow: 0 4px 0 rgba(10, 5, 50, .4); display: flex; align-items: center;
+  flex: 1; min-width: 0; position: relative; text-align: left; background: #fff; color: var(--ink); border-radius: 20px; padding: 9px 44px 9px 16px;
+  font-size: var(--gf); font-weight: 900; line-height: 1.35; box-shadow: 0 4px 0 rgba(10, 5, 50, .4); display: flex; align-items: center;
+  /* 高度固定（三行字），說明變長變短時，上面的畫面大小都不會跟著變 */
+  height: calc(var(--gf) * 4.05 + 18px); overflow: hidden;
 }
+.guide-text { display: block; flex: 1; min-width: 0; }
 .guide-bubble::before { content: ""; position: absolute; left: -9px; top: 50%; margin-top: -9px; border: 9px solid transparent; border-right-color: #fff; border-left: 0; }
 .guide-ear { position: absolute; right: 12px; top: 50%; margin-top: -12px; width: 24px; height: 24px; color: var(--pink-d); }
 body.voice-off .guide-ear { opacity: .3; }
 @keyframes flash { 0% { transform: scale(1); } 30% { transform: scale(1.03); background: #fff6cf; } 100% { transform: scale(1); } }
 .guide-bubble.flash { animation: flash .5s ease; }
-.controls { grid-area: controls; display: flex; gap: 8px; flex-wrap: wrap; align-items: center; justify-content: flex-start; min-height: 52px; }
+.controls { grid-area: controls; display: flex; gap: 8px; flex-wrap: nowrap; align-items: center; justify-content: flex-start; min-height: 52px; min-width: 0; }
+.controls .btn { flex: 0 1 auto; min-width: 0; }
 .btn-hint { grid-area: hint; justify-self: end; }
 .btn-hold { min-width: 150px; touch-action: none; }
+.controls .btn-hold { flex: 0 1 150px; }
+/* 三個按鈕的任務（例如加熱、降溫、好了）：縮小一點，排成一排 */
+.controls.many .btn { padding: .45em .8em; }
+.controls.many .btn-hold { min-width: 0; flex: 1 1 0; }
 body.free .btn-hint, body.free #btn-play-reset { display: none; }
 body.free .controls { justify-content: center; }
+/* 直放的手機：說明框留四行字的高度，貓咪小一點 */
+@media (max-width: 480px) and (orientation: portrait) {
+  .guide-bubble { height: calc(var(--gf) * 5.4 + 18px); padding-right: 40px; }
+  .guide-cat { width: 60px; height: 60px; }
+}
 @media (min-width: 820px) and (min-height: 521px) {
   .panel { grid-template-columns: minmax(0, 1fr) auto auto; grid-template-areas: "guide controls hint"; padding-top: 10px; }
   .guide-cat { width: 84px; height: 84px; }
-  .controls { justify-content: flex-end; flex-wrap: nowrap; }
+  .controls { justify-content: flex-end; }
+  .guide-bubble { height: 84px; }
+  .controls.many .btn-hold { flex: 0 1 110px; }
 }
 /* 手機橫放：說明和按鈕放右邊，把高度留給畫面 */
 @media (orientation: landscape) and (max-height: 520px) {
@@ -157,18 +173,20 @@ body.free .controls { justify-content: center; }
   .icon-btn { width: 42px; height: 42px; }
   .play-body { flex-direction: row; }
   .panel {
-    width: clamp(210px, 30vw, 280px); grid-template-columns: minmax(0, 1fr); grid-template-areas: "guide" "controls" "hint"; align-content: space-between; gap: 6px;
+    width: clamp(210px, 30vw, 280px); grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto auto; grid-template-areas: "guide" "controls" "hint"; align-content: stretch; gap: 6px; --gf: .98rem;
     padding: 8px max(10px, env(safe-area-inset-right, 0px)) calc(8px + env(safe-area-inset-bottom, 0px)) 10px; box-shadow: -2px 0 0 rgba(255, 255, 255, .12);
   }
-  .guide { flex-direction: column; align-items: stretch; gap: 2px; }
-  .guide-cat { width: 54px; height: 54px; align-self: center; }
-  .guide-bubble { font-size: .98rem; padding: 8px 34px 8px 12px; min-height: 0; }
+  .guide { flex-direction: column; align-items: stretch; gap: 2px; align-self: stretch; min-height: 0; }
+  .guide-cat { width: 46px; height: 46px; align-self: center; }
+  .guide-bubble { padding: 8px 30px 8px 12px; height: auto; min-height: 0; flex: 1 1 0; }
   .guide-bubble::before { left: 50%; top: -9px; margin: 0 0 0 -9px; border: 9px solid transparent; border-bottom-color: #fff; border-top: 0; }
   .guide-ear { right: 8px; }
-  .controls { justify-content: center; }
-  .controls .btn, .btn-hint { min-height: 44px; font-size: .98rem; padding: .35em .9em; }
-  .btn-hint { justify-self: center; }
-  .btn-hold { min-width: 0; width: 100%; }
+  .controls { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px 6px; min-height: 0; }
+  .controls .btn, .btn-hint { min-height: 42px; font-size: .98rem; padding: .3em .7em; }
+  .controls .btn { grid-column: span 2; width: 100%; }
+  .controls.many .btn-hold { grid-column: span 1; }
+  .btn-hint { justify-self: stretch; }
+  .btn-hold { min-width: 0; }
 }
 
 /* ---------- 卡片（開場、成功、失敗、猜猜看、解說、完成） ---------- */
@@ -247,9 +265,34 @@ body.free .controls { justify-content: center; }
   .card.explain .ex-head { grid-area: head; } .card.explain .ex-stage-wrap { grid-area: stage; } .card.explain .ex-keys { grid-area: keys; }
   .card.explain .card-actions { grid-area: actions; margin: 0; } .card.explain .ex-text-toggle { grid-area: toggle; } .card.explain .ex-text { grid-area: text; }
   .card.explain .btn-big { min-height: 52px; font-size: 1.1rem; }
-  .quiz-opt { min-height: 0; }
-  .card.quiz { gap: 6px; }
-  .stars-big { font-size: 2.6rem !important; }
+  .card h2 { font-size: 1.4rem; }
+  .card.explain { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); row-gap: 5px; }
+  .card.explain .ex-head { gap: 4px 8px; }
+  .card.explain .ex-ans { font-size: .95rem; padding: 2px 12px 2px 6px; }
+  .card.explain .ex-ans canvas { width: 32px !important; height: 32px !important; }
+  .card.explain .ex-keys { gap: 6px; min-height: 0; }
+  .card.explain .ex-key { font-size: .98rem; padding: .15em .8em; }
+  .card.explain .card-actions { flex-wrap: nowrap; gap: 8px; }
+  .card.explain .card-actions .btn { min-height: 46px; font-size: 1rem; padding: .3em .9em; }
+  .card.explain .ex-text-toggle { padding: 2px 10px; font-size: .82rem; }
+  .card.quiz { width: min(900px, 100%); display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "q listen" "opts opts"; align-items: center; gap: 8px 10px; }
+  .quiz-q { grid-area: q; font-size: 1.25rem; }
+  .quiz-listen { grid-area: listen; }
+  .quiz-opts { grid-area: opts; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .quiz-opt { min-height: 0; flex-direction: column; text-align: center; padding: 8px 6px 9px; gap: 4px; position: relative; font-size: 1.02rem; }
+  .quiz-opt .abc { position: absolute; left: 8px; top: 8px; width: 28px; height: 28px; font-size: .9rem; }
+  .quiz-opt .qi canvas { width: 50px !important; height: 50px !important; }
+  .quiz-tip { display: none; }
+  .qc-panel { padding: 14px 22px 16px; width: min(440px, 100%); }
+  .qc-opt { flex-direction: row; text-align: left; gap: 10px; font-size: 1.2rem; padding-right: 44px; }
+  .qc-opt .qi canvas { width: 56px !important; height: 56px !important; }
+  .qc-yes, .qc-no { width: 74px; height: 74px; font-size: 38px; }
+  .stars-big { font-size: 2.4rem !important; }
+  .card.finish { width: min(660px, 100%); display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-areas: "sticker h" "sticker stars" "sticker why" "sticker badge" "actions actions"; justify-items: center; align-items: center; gap: 4px 18px; }
+  .card.finish h2 { grid-area: h; } .card.finish .stars-big { grid-area: stars; } .card.finish .star-why { grid-area: why; }
+  .card.finish .badge-new { grid-area: badge; font-size: 1.05rem; padding: .2em 1em; } .card.finish .sticker { grid-area: sticker; padding-left: 8px; }
+  .card.finish .card-actions { grid-area: actions; margin-top: 4px; }
+  .card.finish .card-actions .btn { min-height: 46px; padding: .3em 1em; }
 }
 
 .stars-big { display: flex; gap: 10px; font-size: clamp(3rem, 12vmin, 4.4rem); line-height: 1; }

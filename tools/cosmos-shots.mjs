@@ -28,7 +28,8 @@ const measure = () => {
     const st = document.querySelector('#stage-wrap').getBoundingClientRect(); info.stage = [Math.round(st.width), Math.round(st.height)];
     if (st.width * st.height < vw * vh * 0.34) bad.push(`stage is small: ${Math.round(st.width)}x${Math.round(st.height)}`);
     if (!vis(overlay)) {
-      const gt = document.getElementById('guide-text'); if (vis(gt) && gt.scrollHeight > gt.clientHeight + 3) bad.push(`guide text clipped ${gt.scrollHeight}>${gt.clientHeight}: ${gt.textContent.slice(0, 14)}`);
+      const gt = document.getElementById('guide-text'), gb = document.getElementById('guide-bubble');
+      if (vis(gt)) { const c = getComputedStyle(gb), room = gb.clientHeight - parseFloat(c.paddingTop) - parseFloat(c.paddingBottom), fs = parseFloat(getComputedStyle(gt).fontSize); info.guideFont = fs; if (gt.offsetHeight > room + 2) bad.push(`guide text clipped ${gt.offsetHeight}>${Math.round(room)}: ${gt.textContent.slice(0, 14)}`); if (fs < 13) info.smallGuide = `${fs}px: ${gt.textContent.slice(0, 14)}`; }
       const btns = [...document.querySelectorAll('#controls .btn, #btn-hint')].filter(vis);
       btns.forEach(b => { inside(b, 'button ' + b.textContent.trim()); const r = b.getBoundingClientRect(); if (r.height < 40 || r.width < 44) bad.push(`button too small ${b.textContent.trim()} ${Math.round(r.width)}x${Math.round(r.height)}`); if (b.scrollWidth > b.clientWidth + 2) bad.push('button text clipped ' + b.textContent.trim()); });
       for (let i = 0; i < btns.length; i++) for (let j = i + 1; j < btns.length; j++) { const a = btns[i].getBoundingClientRect(), b = btns[j].getBoundingClientRect(); if (a.left < b.right - 1 && b.left < a.right - 1 && a.top < b.bottom - 1 && b.top < a.bottom - 1) bad.push(`buttons overlap ${btns[i].textContent.trim()} / ${btns[j].textContent.trim()}`); }
@@ -46,7 +47,7 @@ const measure = () => {
   }
   return { bad, info };
 };
-const check = async (page, n, step) => { const m = await page.evaluate(measure); for (const b of m.bad) fail(`[${n}] ${step}: ${b}`); if (m.info.cardScroll) warn(`[${n}] ${step}: card scrolls ${m.info.cardScroll}`); return m.info; };
+const check = async (page, n, step) => { const m = await page.evaluate(measure); for (const b of m.bad) fail(`[${n}] ${step}: ${b}`); if (m.info.cardScroll) warn(`[${n}] ${step}: card scrolls ${m.info.cardScroll}`); if (m.info.smallGuide) warn(`[${n}] ${step}: guide text is small ${m.info.smallGuide}`); return m.info; };
 
 await Promise.all(views.map(async ([n, w, h, full]) => {
   const mobile = !/desktop|laptop/.test(n);
@@ -90,10 +91,11 @@ await Promise.all(views.map(async ([n, w, h, full]) => {
         await page.evaluate(i => window.__cosmos.open(i), id); await T(500);
         if (k === 0) await shot(page, n, `m${tag}-0-intro`); await check(page, n, id + ' intro');
         await page.locator('#card [data-a=go]').click(); await T(900);
-        await check(page, n, id + ' play');
+        const i1 = await check(page, n, id + ' play');
         await page.locator('#btn-hint').click(); await T(900);
         if (shoot) await shot(page, n, `m${tag}-1-play`);
-        await check(page, n, id + ' play+hint');
+        const i2 = await check(page, n, id + ' play+hint');
+        if (i1.stage && i2.stage && (i1.stage[0] !== i2.stage[0] || i1.stage[1] !== i2.stage[1])) fail(`[${n}] ${id}: the stage changed size when the hint text appeared ${i1.stage} -> ${i2.stage}`);
         if (k === 0) {   // 失敗卡片
           await page.evaluate(() => window.__cosmos.App.api.fail('測試：沒有成功', '測試：這裡會說明原因', { keep: true })); await page.waitForSelector('#card [data-a=retry]', { timeout: 8000 }); await T(300);
           await shot(page, n, `m${tag}-1b-fail`); await check(page, n, id + ' fail'); await page.locator('#card [data-a=retry]').click(); await T(400);
@@ -131,8 +133,8 @@ await Promise.all(views.map(async ([n, w, h, full]) => {
       await page.waitForSelector('#card [data-a=quiz]', { timeout: 10000 }).catch(() => fail(`[${n}] crater: real taps did not finish the mission`));
       await page.evaluate(() => window.__cosmos.open('sunstar')); await T(400); await page.locator('#card [data-a=go]').click(); await T(700);
       const hb = await page.locator('#controls .btn-hold').first().boundingBox();
-      if (mobile) { const cdp = await ctx.newCDPSession(page); await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: hb.x + hb.width / 2, y: hb.y + hb.height / 2 }] }); await T(6500); await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] }); }
-      else { await page.mouse.move(hb.x + hb.width / 2, hb.y + hb.height / 2); await page.mouse.down(); await T(6500); await page.mouse.up(); }
+      if (mobile) { const cdp = await ctx.newCDPSession(page); await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: hb.x + hb.width / 2, y: hb.y + hb.height / 2 }] }); await page.waitForFunction(() => document.querySelector('#guide-text').textContent.includes('小亮點了'), null, { timeout: 30000 }).catch(() => {}); await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] }); }
+      else { await page.mouse.move(hb.x + hb.width / 2, hb.y + hb.height / 2); await page.mouse.down(); await page.waitForFunction(() => document.querySelector('#guide-text').textContent.includes('小亮點了'), null, { timeout: 30000 }).catch(() => {}); await page.mouse.up(); }
       await T(200); await shot(page, n, 'x1-sunstar-far');
       await page.locator('#controls .btn-green').click();
       await page.waitForSelector('#card [data-a=quiz]', { timeout: 10000 }).catch(() => fail(`[${n}] sunstar: holding the button did not finish the mission`));

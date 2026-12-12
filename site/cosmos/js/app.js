@@ -57,13 +57,26 @@ const Stage = {
     return [(e.clientX - r.left - this.ox) / this.scale, (e.clientY - r.top - this.oy) / this.scale];
   },
 };
+// 說明框的高度是固定的：字太多時把字縮小一點，畫面才不會跟著變大變小
+function fitGuide() {
+  const b = $('#guide-bubble'), el = $('#guide-text'); if (!b || !el) return;
+  el.style.fontSize = '';
+  if (!b.clientHeight) return;
+  const cs = getComputedStyle(b), room = b.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+  let fs = parseFloat(getComputedStyle(el).fontSize) || 16, n = 0;
+  while (el.offsetHeight > room + 1 && fs > 11 && n++ < 14) { fs -= 0.75; el.style.fontSize = fs + 'px'; }
+}
+function countButtons() { const c = $('#controls'); if (c) c.classList.toggle('many', c.children.length >= 3); }
 function syncApiSize() {
   const a = App.api; if (!a) return;
   a.W = Stage.W; a.H = Stage.H; a.P = Stage.P;
   a.view = { x0: -Stage.ox / Stage.scale, y0: -Stage.oy / Stage.scale, x1: (Stage.cssW - Stage.ox) / Stage.scale, y1: (Stage.cssH - Stage.oy) / Stage.scale };
 }
 window.addEventListener('resize', () => { if (App.screen === 'play') Stage.resize(); Bg.resize(); });
-if (window.ResizeObserver) new ResizeObserver(() => { if (App.screen === 'play') Stage.resize(); }).observe($('#stage-wrap'));
+if (window.ResizeObserver) {
+  new ResizeObserver(() => { if (App.screen === 'play') Stage.resize(); }).observe($('#stage-wrap'));
+  new ResizeObserver(() => { if (App.screen === 'play') fitGuide(); }).observe($('#guide-bubble'));
+}
 
 {
   const cv = Stage.cv; let pid = null;
@@ -98,19 +111,19 @@ function makeApi(m) {
     sfx: Sfx,
     say(text, o = {}) {
       api.stepText = text;
-      const el = $('#guide-text'); el.textContent = text;
+      const el = $('#guide-text'); el.textContent = text; fitGuide();
       const b = $('#guide-bubble'); b.classList.remove('flash'); void b.offsetWidth; b.classList.add('flash');
       if (!o.quiet && !App.preview) Voice.speak(text);
     },
     after(sec, fn) { api.timers.push({ at: api.t + sec, fn }); },
     button(label, fn, o = {}) {
-      const el = H('button', { class: 'btn ' + (o.kind === 'soft' ? 'btn-soft' : o.kind === 'go' ? 'btn-green' : 'btn-primary'), html: `<span>${label}</span>` }, controls);
+      const el = H('button', { class: 'btn ' + (o.kind === 'soft' ? 'btn-soft' : o.kind === 'go' ? 'btn-green' : 'btn-primary'), html: `<span>${label}</span>` }, controls); countButtons();
       el.addEventListener('click', () => { if (api.busy || api.ended || App.preview) return; Sfx.unlock(); Sfx.click(); api.hintPt = null; try { fn(); } catch (err) { console.error(err); } });
-      return { el, label(s) { el.firstChild.textContent = s; }, show(on) { el.hidden = !on; }, enable(on) { el.disabled = !on; }, remove() { el.remove(); } };
+      return { el, label(s) { el.firstChild.textContent = s; }, show(on) { el.hidden = !on; }, enable(on) { el.disabled = !on; }, remove() { el.remove(); countButtons(); } };
     },
     // 按住不放的按鈕（例如加熱、噴射）
     holdButton(label, onDown, onUp, o = {}) {
-      const el = H('button', { class: 'btn btn-hold ' + (o.kind === 'soft' ? 'btn-soft' : 'btn-primary'), html: `<span>${label}</span>` }, controls);
+      const el = H('button', { class: 'btn btn-hold ' + (o.kind === 'soft' ? 'btn-soft' : 'btn-primary'), html: `<span>${label}</span>` }, controls); countButtons();
       let held = false;
       const down = e => { if (api.busy || api.ended || App.preview) return; e.preventDefault(); Sfx.unlock(); held = true; el.classList.add('held'); api.hintPt = null; try { el.setPointerCapture(e.pointerId); } catch (err) { } onDown(); };
       const up = () => { if (!held) return; held = false; el.classList.remove('held'); onUp && onUp(); };
@@ -118,7 +131,7 @@ function makeApi(m) {
       el.addEventListener('contextmenu', e => e.preventDefault());
       return { el, get held() { return held; }, show(on) { el.hidden = !on; }, label(s) { el.firstChild.textContent = s; } };
     },
-    clearButtons() { controls.innerHTML = ''; },
+    clearButtons() { controls.innerHTML = ''; countButtons(); },
     // 提示的小手：點一下（x,y 可以是函式）或拖曳
     point(x, y) { api.hintPt = { kind: 'tap', a: typeof x === 'function' ? x : () => [x, y], t0: api.t }; },
     pointDrag(x1, y1, x2, y2) { api.hintPt = { kind: 'drag', a: typeof x1 === 'function' ? x1 : () => [x1, y1, x2, y2], t0: api.t }; },
@@ -285,6 +298,7 @@ function openMission(m) {
   document.body.classList.toggle('free', !!m.free);
   show('play');
   Stage.resize();
+  fitGuide();
   if (m.free) { startScene(m, false, false); return; }
   startScene(m, false, true);   // 先畫好場景當背景，再蓋上開場卡片
   introCard(m);
