@@ -1,0 +1,54 @@
+name: Earthquake hall check
+
+# 用八種螢幕尺寸把地震探險館的 16 個展品都玩一輪，並檢查大廳首頁的卡片版面。截圖放到 quake-shots 分支。
+on:
+  push:
+    branches: ['quake-*', '!quake-shots']
+  workflow_dispatch:
+    inputs:
+      only:
+        description: "只測這些展品（用逗號分開，留空就全部測）"
+        default: ""
+
+permissions:
+  contents: write
+
+jobs:
+  shots:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Assemble the site (halls only, 3D games are not needed here)
+        run: |
+          mkdir -p root/3d-museum-games
+          cp -r site/. root/3d-museum-games/
+          for f in site/earthquake/js/*.js tools/quake-shots.mjs; do node --check "$f"; done
+      - name: Install browser
+        timeout-minutes: 12
+        run: |
+          npm i --no-save playwright@1
+          npx playwright install --with-deps chromium
+      - name: Play every exhibit and take screenshots
+        timeout-minutes: 28
+        env:
+          QUAKE_ONLY: ${{ inputs.only }}
+        run: |
+          (cd root && python3 -m http.server 8080 >/dev/null 2>&1 &)
+          sleep 2
+          mkdir -p shots
+          set -o pipefail
+          node tools/quake-shots.mjs http://127.0.0.1:8080/3d-museum-games/ shots 2>&1 | tee shots/log.txt
+      - name: Publish to the quake-shots branch
+        if: always()
+        run: |
+          mkdir -p /tmp/s && cp shots/* /tmp/s/ || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout --orphan quake-shots
+          git rm -rf . >/dev/null
+          cp /tmp/s/* . || true
+          git add *.png log.txt && git commit -m "Earthquake hall screenshots" && git push -f origin quake-shots
