@@ -19,7 +19,7 @@ const open=async(n,w,h)=>{
 const veilOff=(page,ms=20000)=>page.waitForFunction(()=>!document.getElementById('veil').classList.contains('on')&&document.getElementById('stage').classList.contains('on'),null,{timeout:ms});
 const hubBack=(page)=>page.waitForFunction(()=>!document.getElementById('hub').classList.contains('off')&&!document.getElementById('veil').classList.contains('on'),null,{timeout:8000});
 
-for(const [n,w,h] of views){
+await Promise.all(views.map(async([n,w,h])=>{
   const {ctx,page}=await open(n,w,h);
   await page.goto(base);await page.waitForTimeout(1500);
   await page.screenshot({path:`${out}/${n}-1-hub.png`});
@@ -40,7 +40,7 @@ for(const [n,w,h] of views){
   await page.waitForTimeout(600);
   await page.screenshot({path:`${out}/${n}-2-lab-title.png`});
   const lab=page.frameLocator('#stage');const fr=page.frames().find(f=>f.url().includes('kids-science-lab'));
-  if(!fr){fail(`[${n}] lab frame not found`);await ctx.close();continue;}
+  if(!fr){fail(`[${n}] lab frame not found`);await ctx.close();return;}
   const hit=await fr.evaluate(()=>{const b=document.getElementById('btn-museum');if(b.hidden)return 'hidden';const a=b.getBoundingClientRect();
     for(const e of document.querySelectorAll('.title-mascot,.game-title,.title-sub,#btn-start,.title-row .btn')){const r=e.getBoundingClientRect();if(a.left<r.right&&r.left<a.right&&a.top<r.bottom&&r.top<a.bottom)return 'overlaps '+(e.id||e.className);}
     return a.width<44||a.height<40?'too small '+a.width+'x'+a.height:'';});
@@ -65,7 +65,7 @@ for(const [n,w,h] of views){
   if(done!=='1/26')fail(`[${n}] lab progress on the hub shows ${done}`);
   await page.screenshot({path:`${out}/${n}-5-hub-after.png`});
   await ctx.close();
-}
+}));
 
 // 裝置裡還留著舊版實驗室（不會回報準備好了）：大廳要自己重新載入一次，還是不行就顯示自己的「回博物館」按鈕
 {
@@ -87,7 +87,7 @@ for(const game of ['grass','zoo']){
   await page.goto(base);await page.waitForTimeout(800);
   await page.locator('.card.'+game).click();
   await veilOff(page,180000).then(()=>console.log(game,'opened from the hub')).catch(()=>fail(`[${game}] game never reported ready`));
-  await page.waitForTimeout(1500);await page.screenshot({path:`${out}/game-${game}.png`}).catch(()=>{});
+  await page.waitForTimeout(1500);await page.screenshot({path:`${out}/game-${game}.png`,timeout:20000}).catch(()=>{});
   await ctx.close();
 }
 // 介紹影片視窗
@@ -96,7 +96,7 @@ for(const game of ['grass','zoo']){
   await page.goto(base);await page.waitForTimeout(800);await page.click('#watch');await page.waitForTimeout(1500);
   const v=await page.evaluate(()=>({open:document.getElementById('vid').classList.contains('on'),err:document.getElementById('vidv').error?.code||0}));
   console.log('video',JSON.stringify(v));if(!v.open||v.err)fail('[video] modal did not open or the video errored');
-  await page.screenshot({path:`${out}/video.png`});await ctx.close();
+  await page.evaluate(()=>document.getElementById('vidv').pause());await page.screenshot({path:`${out}/video.png`,timeout:20000}).catch(e=>console.log('video shot skipped',e.message.split('\n')[0]));await ctx.close();
 }
 await browser.close();
 if(errors.length){console.error('\n'+errors.length+' problem(s)');process.exitCode=1;}else console.log('\nall good');

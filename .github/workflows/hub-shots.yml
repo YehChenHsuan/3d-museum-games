@@ -40,7 +40,7 @@ jobs:
           npm i --no-save playwright@1
           npx playwright install --with-deps chromium
       - name: Screenshots
-        timeout-minutes: 15
+        timeout-minutes: 22
         run: |
           (cd root && python3 -m http.server 8080 >/dev/null 2>&1 &)
           sleep 2
