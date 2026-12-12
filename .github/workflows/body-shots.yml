@@ -1,0 +1,45 @@
+name: Body hall checks
+
+# 人體探險館：用多種螢幕尺寸截圖，並照著提示把 12 個探險站玩到成功。截圖放到 body-shots 分支。
+on:
+  push:
+    branches: ['body-*']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  shots:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Assemble the site
+        run: |
+          mkdir -p root/3d-museum-games
+          cp -r site/. root/3d-museum-games/
+      - name: Install browser
+        timeout-minutes: 12
+        run: |
+          npm i --no-save playwright@1
+          npx playwright install --with-deps chromium
+          sudo apt-get install -y fonts-noto-cjk fonts-noto-color-emoji
+      - name: Play every station and take screenshots
+        run: |
+          (cd root && python3 -m http.server 8080 >/dev/null 2>&1 &)
+          sleep 2
+          node tools/body-shots.mjs http://127.0.0.1:8080/3d-museum-games/ shots
+      - name: Publish screenshots to the body-shots branch
+        if: always()
+        run: |
+          cd shots
+          rm -f _sheet.html
+          git init -q
+          git checkout -q --orphan body-shots
+          git add -A
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -qm "Body hall checks for ${GITHUB_SHA::7}"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" body-shots
