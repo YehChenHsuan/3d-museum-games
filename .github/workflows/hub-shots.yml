@@ -1,0 +1,57 @@
+name: Hub screenshots
+
+# 用十種螢幕尺寸檢查大廳首頁（三個展館），並從大廳打開喵博士科學實驗室玩完一個實驗。截圖放到 hub-shots 分支。
+on:
+  push:
+    branches: ['hub-*']
+  workflow_dispatch:
+    inputs:
+      lab_ref:
+        description: "科學實驗室要用的分支"
+        default: main
+
+permissions:
+  contents: write
+
+jobs:
+  shots:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      LAB_REF: ${{ inputs.lab_ref || (github.ref_name != 'main' && 'fix-museum-link') || 'main' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Build games and assemble the site like the live one
+        run: |
+          for g in BeneathTheGrass WildbankZoo; do (cd $g && npm ci && npm run build); done
+          mkdir -p root/3d-museum-games/beneath-the-grass root/3d-museum-games/wildbank-zoo
+          cp -r site/. root/3d-museum-games/
+          cp -r BeneathTheGrass/dist/. root/3d-museum-games/beneath-the-grass/
+          cp -r WildbankZoo/dist/. root/3d-museum-games/wildbank-zoo/
+          git clone --depth 1 -b "$LAB_REF" https://github.com/YehChenHsuan/kids-science-lab root/kids-science-lab \
+            || git clone --depth 1 https://github.com/YehChenHsuan/kids-science-lab root/kids-science-lab
+          git -C root/kids-science-lab log -1 --format='lab %h %s'
+      - name: Install browser
+        timeout-minutes: 12
+        run: |
+          npm i --no-save playwright@1
+          npx playwright install --with-deps chromium
+      - name: Screenshots
+        timeout-minutes: 15
+        run: |
+          (cd root && python3 -m http.server 8080 >/dev/null 2>&1 &)
+          sleep 2
+          node tools/hub-shots.mjs http://127.0.0.1:8080/3d-museum-games/ shots
+      - name: Publish to the hub-shots branch
+        if: always()
+        run: |
+          mkdir -p /tmp/s && cp shots/*.png /tmp/s/ || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout --orphan hub-shots
+          git rm -rf . >/dev/null
+          cp /tmp/s/* . || true
+          git add *.png && git commit -m "Hub screenshots" && git push -f origin hub-shots
