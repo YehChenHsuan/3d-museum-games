@@ -20,7 +20,7 @@ defineExhibit({
     S('rect', { x: 70, y: 90, width: 150, height: 120, rx: 8, fill: '#bfe6ff', stroke: OL, 'stroke-width': 4 }, g); S('path', { d: 'M145 90 V210 M70 150 H220', stroke: OL, 'stroke-width': 4 }, g);
     // 書櫃和書
     S('rect', { x: 640, y: 150, width: 120, height: 250, rx: 6, fill: '#d9a066', stroke: OL, 'stroke-width': 4 }, g); S('path', { d: 'M640 235 H760 M640 318 H760', stroke: OL, 'stroke-width': 4 }, g);
-    const books = [['#f0674f', 656, 176], ['#5b8def', 684, 170], ['#2bb673', 714, 180], ['#ffd23f', 664, 262], ['#b04fd8', 700, 256]].map(([c, x, y]) => ({ el: S('rect', { x, y, width: 22, height: 235 - y > 80 ? 318 - y - 2 : 235 - y - 2, rx: 3, fill: c, stroke: OL, 'stroke-width': 2.5 }, g), x, y, tx: rand(470, 610), r: rand(60, 110) }));
+    const books = [['#f0674f', 656, 176], ['#5b8def', 684, 170], ['#2bb673', 714, 180], ['#ffd23f', 664, 262], ['#b04fd8', 700, 256]].map(([c, x, y]) => ({ el: S('rect', { x, y, width: 22, height: (y < 235 ? 235 : 318) - y - 2, rx: 3, fill: c, stroke: OL, 'stroke-width': 2.5 }, g), x, y, tx: rand(470, 610), r: rand(60, 110) }));
     // 吊燈
     const lamp = S('g', { transform: 'translate(560 0)' }, g); S('path', { d: 'M0 0 V70', stroke: OL, 'stroke-width': 4 }, lamp); S('path', { d: 'M-34 104 Q0 50 34 104Z', fill: '#ffd23f', stroke: OL, 'stroke-width': 4, 'stroke-linejoin': 'round' }, lamp);
     // 桌子
@@ -203,9 +203,9 @@ defineExhibit({
     let got = 0, over = false;
     ITEMS.forEach((it, i) => {
       const [x, y] = POS[i], ig = S('g', { transform: `translate(${x} ${y})` }, g);
-      S('circle', { r: 62, fill: '#fff', stroke: OL, 'stroke-width': 4 }, ig);
-      S('g', { transform: 'translate(-40 -46) scale(.8)', html: ICON[it.id] }, ig);
-      label(ig, 0, 56, it.n, { size: 22 });
+      S('circle', { cy: -8, r: 54, fill: '#fff', stroke: OL, 'stroke-width': 4 }, ig);
+      S('g', { transform: 'translate(-37 -45) scale(.74)', html: ICON[it.id] }, ig);
+      label(ig, 0, 70, it.n, { size: 22 });
       it.x = x; it.y = y; it.g = ig;
       ctx.tap(ig, () => pick(it));
     });

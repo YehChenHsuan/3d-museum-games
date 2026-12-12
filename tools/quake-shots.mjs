@@ -177,6 +177,7 @@ if(!process.env.QUAKE_SKIP_HUB)await Promise.all(views.map(async([n,w,h])=>{
   try{
     await page.goto(base);await sleep(1300);
     const measure=async(label)=>{
+      await page.evaluate(()=>{document.getElementById('hub').scrollTop=0;});await sleep(150);
       const m=await page.evaluate(()=>{const r=e=>{const b=e.getBoundingClientRect();return [Math.round(b.left),Math.round(b.top),Math.round(b.right),Math.round(b.bottom)]};const hub=document.getElementById('hub');
         return {cards:[...document.querySelectorAll('.card')].map(r),scroll:[hub.scrollHeight,hub.clientHeight,getComputedStyle(hub).overflowY],bar:r(document.querySelector('.bar')),logo:r(document.querySelector('.logo h1')),
           over:[...document.querySelectorAll('.card h2,.card .meter,.card .en')].filter(e=>e.scrollWidth>e.clientWidth+1).map(e=>e.className+':'+e.textContent)}});

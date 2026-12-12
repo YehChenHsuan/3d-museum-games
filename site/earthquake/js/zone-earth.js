@@ -271,7 +271,7 @@ defineExhibit({
     const lRoad = S('path', { stroke: '#8a94a8', 'stroke-width': 30, fill: 'none' }, left), lDash = S('path', { stroke: '#fff', 'stroke-width': 3, 'stroke-dasharray': '16 14', fill: 'none' }, left);
     const lHouse = Art.house(left, 0, 0, 70, 54, { roof: '#5b8def' }), lTree = Art.tree(left, 0, 0, 1.2), lFaceG = S('g', {}, left), lFace = Art.face(lFaceG, 0, 0, 1.3, 'smile');
     const arrow = S('g', {}, g); Art.arrow(arrow, 235, 492, 235, 446, '#ff6b4a', 12);
-    const en = gauge(g, 560, 22, 210, 30, '#ff6b4a', '力量');
+    const en = gauge(g, 596, 22, 176, 30, '#ff6b4a', '力量');
     // 板塊上某個位置的位移：離斷層越遠，被推得越多（卡住的時候）
     const dy = x => -(off + strain * (1 - clamp((x - 70) / 320, 0, 1) ** 2) * 1.0);
     function draw() {
@@ -317,7 +317,7 @@ defineExhibit({
       draw();
     });
     drawFault(); faultG.innerHTML = ''; draw();
-    label(g, 235, 54, '板塊', { size: 26 }); label(g, 565, 54, '板塊', { size: 26 });
+    label(g, 235, 54, '板塊', { size: 26 }); label(g, 462, 54, '板塊', { size: 26 });
     ctx.say('兩塊板塊的中間，要放粗粗的石頭，還是滑滑的冰？選一個，再用力推！');
     ctx.hint(() => {
       if (!surface || surface === 'ice' && strain === 0 && off === 0) { ctx.pointBtn('stone'); ctx.say('選粗粗的石頭，板塊才會卡住！'); }
