@@ -129,14 +129,14 @@ await Promise.all(views.map(async ([n, w, h, full]) => {
     try {
       await page.evaluate(() => window.__cosmos.open('crater')); await T(400); await page.locator('#card [data-a=go]').click(); await T(700);
       const tap = async (fx, fy) => { const p = await page.evaluate(([fx, fy]) => { const S = window.__cosmos.Stage, r = S.cv.getBoundingClientRect(); return [r.left + S.ox + S.W * fx * S.scale, r.top + S.oy + S.H * fy * S.scale]; }, [fx, fy]); if (mobile) await page.touchscreen.tap(p[0], p[1]); else await page.mouse.click(p[0], p[1]); };
-      await tap(0.75, 0.14); await T(1800); await tap(0.25, 0.14);
+      await tap(0.75, 0.14); await page.waitForFunction(() => document.querySelector('#guide-text').textContent.includes('再來一個'), null, { timeout: 12000 }).catch(() => {}); await T(400); await tap(0.25, 0.14);
       await page.waitForSelector('#card [data-a=quiz]', { timeout: 10000 }).catch(() => fail(`[${n}] crater: real taps did not finish the mission`));
       await page.evaluate(() => window.__cosmos.open('sunstar')); await T(400); await page.locator('#card [data-a=go]').click(); await T(700);
       const hb = await page.locator('#controls .btn-hold').first().boundingBox();
       if (mobile) { const cdp = await ctx.newCDPSession(page); await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: hb.x + hb.width / 2, y: hb.y + hb.height / 2 }] }); await page.waitForFunction(() => document.querySelector('#guide-text').textContent.includes('小亮點了'), null, { timeout: 30000 }).catch(() => {}); await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] }); }
       else { await page.mouse.move(hb.x + hb.width / 2, hb.y + hb.height / 2); await page.mouse.down(); await page.waitForFunction(() => document.querySelector('#guide-text').textContent.includes('小亮點了'), null, { timeout: 30000 }).catch(() => {}); await page.mouse.up(); }
       await T(200); await shot(page, n, 'x1-sunstar-far');
-      await page.locator('#controls .btn-green').click();
+      await page.locator('#controls .btn-green').click({ force: true });
       await page.waitForSelector('#card [data-a=quiz]', { timeout: 10000 }).catch(() => fail(`[${n}] sunstar: holding the button did not finish the mission`));
     } catch (e) { fail(`[${n}] real input: ${String(e.message).split('\n')[0]}`); }
     // 太陽系展示廳

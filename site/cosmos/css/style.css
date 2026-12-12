@@ -51,7 +51,7 @@ h1, h2, p { margin: 0; }
 .icon-btn:active { transform: scale(.92); }
 .icon-btn svg { width: 26px; height: 26px; }
 .voice-toggle.off { background: rgba(255, 107, 107, .3); box-shadow: inset 0 0 0 2.5px #ff9c9c; }
-@keyframes nudge { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.1); filter: brightness(1.15); } }
+@keyframes nudge { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.045); filter: brightness(1.15); } }
 .btn.nudge { animation: nudge .7s ease-in-out infinite; outline: 4px solid var(--yellow); outline-offset: 3px; }
 
 /* ---------- 上方工具列 ---------- */
