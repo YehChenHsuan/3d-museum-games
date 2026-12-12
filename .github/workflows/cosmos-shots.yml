@@ -1,0 +1,46 @@
+name: Cosmos hall screenshots
+
+# 用八種螢幕尺寸把宇宙探索館的 16 個任務都玩一遍，檢查版面並截圖。截圖放到 cosmos-shots 分支。
+on:
+  push:
+    branches: ['cosmos-wip*']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  shots:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Assemble the site like the live one (static halls only)
+        run: |
+          mkdir -p root/3d-museum-games
+          cp -r site/. root/3d-museum-games/
+          for f in site/cosmos/js/*.js tools/cosmos-shots.mjs; do node --check "$f"; done
+      - name: Install browser
+        timeout-minutes: 12
+        run: |
+          npm i --no-save playwright@1
+          npx playwright install --with-deps chromium
+      - name: Screenshots
+        timeout-minutes: 25
+        run: |
+          (cd root && python3 -m http.server 8080 >/dev/null 2>&1 &)
+          sleep 2
+          node tools/cosmos-shots.mjs http://127.0.0.1:8080/3d-museum-games/ shots
+      - name: Publish to the cosmos-shots branch
+        if: always()
+        run: |
+          mkdir -p /tmp/s && cp shots/*.jpg shots/report.txt /tmp/s/ || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout --orphan cosmos-shots
+          git rm -rf . >/dev/null
+          cp /tmp/s/* . || true
+          git add *.jpg report.txt && git commit -m "Cosmos hall screenshots" && git push -f origin cosmos-shots

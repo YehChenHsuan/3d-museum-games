@@ -1,0 +1,13 @@
+{
+  "name": "宇宙探索館",
+  "short_name": "宇宙探索館",
+  "description": "跟著太空喵博士，完成 16 個太空任務，認識地球、月亮、太陽系和星星。",
+  "lang": "zh-Hant",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#1b1464",
+  "theme_color": "#1b1464",
+  "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}
