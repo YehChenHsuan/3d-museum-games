@@ -1,0 +1,106 @@
+errors: 0
+
+[desktop] blood: ok 18.0s
+[desktop] bones: ok 6.6s
+[desktop] brain: ok 21.5s
+[desktop] digest: ok 13.0s
+[desktop] ear: ok 21.6s
+[desktop] eye: ok 8.2s
+[desktop] heart: ok 5.0s
+[desktop] hub cards 4 scrolls true
+[desktop] kidney: ok 12.8s
+[desktop] lungs: ok 11.7s
+[desktop] muscle: ok 5.6s
+[desktop] senses: ok 5.1s
+[desktop] teeth: ok 7.9s
+[ipad-land] blood: ok 19.1s
+[ipad-land] bones: ok 6.5s
+[ipad-land] brain: ok 21.6s
+[ipad-land] digest: ok 13.0s
+[ipad-land] ear: ok 21.6s
+[ipad-land] eye: ok 8.2s
+[ipad-land] heart: ok 4.5s
+[ipad-land] hub cards 4 scrolls true
+[ipad-land] kidney: ok 12.8s
+[ipad-land] lungs: ok 11.6s
+[ipad-land] muscle: ok 5.6s
+[ipad-land] senses: ok 5.2s
+[ipad-land] teeth: ok 8.0s
+[ipad] blood: ok 17.5s
+[ipad] bones: ok 6.5s
+[ipad] brain: ok 21.5s
+[ipad] digest: ok 13.0s
+[ipad] ear: ok 21.6s
+[ipad] eye: ok 8.2s
+[ipad] heart: ok 5.0s
+[ipad] hub cards 4 scrolls true
+[ipad] kidney: ok 12.8s
+[ipad] lungs: ok 11.6s
+[ipad] muscle: ok 5.6s
+[ipad] senses: ok 5.1s
+[ipad] teeth: ok 7.9s
+[laptop] blood: ok 18.9s
+[laptop] bones: ok 6.6s
+[laptop] brain: ok 21.5s
+[laptop] digest: ok 13.0s
+[laptop] ear: ok 21.6s
+[laptop] eye: ok 8.2s
+[laptop] heart: ok 4.6s
+[laptop] hub cards 4 scrolls true
+[laptop] kidney: ok 11.6s
+[laptop] lungs: ok 11.7s
+[laptop] muscle: ok 5.6s
+[laptop] senses: ok 5.2s
+[laptop] teeth: ok 8.0s
+[phone-land-s] blood: ok 17.8s
+[phone-land-s] bones: ok 6.5s
+[phone-land-s] brain: ok 21.5s
+[phone-land-s] digest: ok 13.0s
+[phone-land-s] ear: ok 21.6s
+[phone-land-s] eye: ok 8.2s
+[phone-land-s] heart: ok 4.5s
+[phone-land-s] hub cards 4 scrolls true
+[phone-land-s] kidney: ok 11.6s
+[phone-land-s] lungs: ok 11.6s
+[phone-land-s] muscle: ok 5.6s
+[phone-land-s] senses: ok 5.1s
+[phone-land-s] teeth: ok 7.9s
+[phone-land] blood: ok 20.2s
+[phone-land] bones: ok 6.5s
+[phone-land] brain: ok 21.6s
+[phone-land] digest: ok 13.0s
+[phone-land] ear: ok 21.6s
+[phone-land] eye: ok 8.2s
+[phone-land] heart: ok 5.0s
+[phone-land] hub cards 4 scrolls true
+[phone-land] kidney: ok 12.8s
+[phone-land] lungs: ok 11.6s
+[phone-land] muscle: ok 5.6s
+[phone-land] senses: ok 5.1s
+[phone-land] teeth: ok 8.0s
+[phone-s] blood: ok 19.1s
+[phone-s] bones: ok 6.5s
+[phone-s] brain: ok 21.5s
+[phone-s] digest: ok 13.0s
+[phone-s] ear: ok 21.6s
+[phone-s] eye: ok 8.2s
+[phone-s] heart: ok 5.0s
+[phone-s] hub cards 4 scrolls true
+[phone-s] kidney: ok 13.9s
+[phone-s] lungs: ok 11.7s
+[phone-s] muscle: ok 5.6s
+[phone-s] senses: ok 5.2s
+[phone-s] teeth: ok 8.0s
+[phone] blood: ok 18.0s
+[phone] bones: ok 6.5s
+[phone] brain: ok 21.5s
+[phone] digest: ok 13.0s
+[phone] ear: ok 21.6s
+[phone] eye: ok 8.2s
+[phone] heart: ok 5.0s
+[phone] hub cards 4 scrolls true
+[phone] kidney: ok 13.9s
+[phone] lungs: ok 11.6s
+[phone] muscle: ok 5.6s
+[phone] senses: ok 5.2s
+[phone] teeth: ok 8.1s
