@@ -130,7 +130,7 @@ svg.ico, svg.moo { display: block; width: 100%; height: 100%; overflow: visible;
 .voice-off .guide-ear { display: none; }
 .guide.pop .guide-bubble { animation: pop .3s; }
 @keyframes pop { 0% { transform: scale(.94); } 60% { transform: scale(1.03); } }
-.controls { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 10px; overflow-y: auto; padding: 2px 4px 8px 2px; }
+.controls { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 10px; overflow-x: hidden; overflow-y: auto; padding: 10px 10px 12px; margin: -8px -8px 0; }
 .ctl { width: 100%; min-height: 62px; white-space: normal; justify-content: flex-start; padding: .35em 1em .35em .6em; border-radius: 20px; text-align: left; }
 .ctl .ico { width: 46px; height: 46px; }
 .ctl.sel { background: var(--c); color: #fff; }
