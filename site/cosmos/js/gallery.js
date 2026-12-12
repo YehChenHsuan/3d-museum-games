@@ -68,7 +68,7 @@ const GALLERY = {
           g.restore();
           if (seen) Art.star5(g, x + l.tr * 0.8, l.ty - l.tr * 0.8, 6.5, '#ffd43b', 0, '#e3a400');
         }
-        if (s.cheer > 0) { g.save(); g.globalAlpha = Math.min(1, s.cheer); Art.label(g, '★ 太陽系小導遊', l.cx, l.cy - l.u * 0.3, 22, { bg: '#ffd43b', color: '#6b4a00', border: '#fff' }); g.restore(); }
+        if (s.cheer > 0) { g.save(); g.globalAlpha = Math.min(1, s.cheer); Art.label(g, '★ 太陽系小導遊', l.cx, Math.max(H * (api.P ? 0.1 : 0.09) + 66, l.cy - l.u * 0.3), 22, { bg: '#ffd43b', color: '#6b4a00', border: '#fff' }); g.restore(); }
       },
       down(x, y) { s.downX = x; s.downY = y; },
       up(x, y) {
