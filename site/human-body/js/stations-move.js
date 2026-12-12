@@ -152,7 +152,7 @@ defineStation({
       tri.setAttribute('rx', lerp(64, 82, t)); tri.setAttribute('ry', lerp(19, 12, t));
       biFace.innerHTML = Art.face(228, bcy - 1, lerp(.9, 1.5, t), t > .5 ? 'open' : 'smile');
       triFace.innerHTML = t > .5 ? '' : Art.face(228, 359, .9);
-      tagA.setAttribute('y', lerp(256, 222, t));
+      tagA.setAttribute('y', lerp(248, 216, t));
     };
     draw(0); ctx.progress(0, 3);
     const move = (to, dur) => { busy = true; const from = angle; return tween(dur, t => draw(lerp(from, to, t)), Ease.back).then(() => { busy = false; }); };
