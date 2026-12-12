@@ -136,7 +136,7 @@ svg.ico, svg.moo { display: block; width: 100%; height: 100%; overflow: visible;
 .ctl.sel { background: var(--c); color: #fff; }
 .ctl.go { background: linear-gradient(#4fd18a, #2bb673); color: #fff; justify-content: center; text-shadow: 0 2px 0 rgba(0, 80, 40, .4); }
 .ctl.hint-pulse { animation: hintPulse .8s ease-in-out infinite; }
-@keyframes hintPulse { 50% { box-shadow: 0 5px 0 var(--line), 0 0 0 8px rgba(255, 180, 0, .65); transform: scale(1.03); } }
+@keyframes hintPulse { 50% { box-shadow: 0 5px 0 var(--line), 0 0 0 8px rgba(255, 180, 0, .7); filter: brightness(1.06); } }
 .btn-hint { flex: none; width: 100%; }
 .hand { pointer-events: none; }
 .hand-in { animation: handBob .9s ease-in-out infinite; }
