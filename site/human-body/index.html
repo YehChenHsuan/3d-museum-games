@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover, user-scalable=no">
+<title>人體探險館｜自然博物館</title>
+<meta name="description" content="自然博物館的人體展館：12 個動手任務，認識骨頭、肌肉、心臟、肺、消化、大腦、眼睛、耳朵、牙齒和血液。有語音，適合 6 歲以上。">
+<meta name="theme-color" content="#ff7f8f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Huninn&display=swap">
+<link rel="stylesheet" href="css/style.css?v=1">
+</head>
+<body>
+<div id="app">
+
+  <!-- 標題畫面 -->
+  <section id="screen-title" class="screen active" aria-label="人體探險館">
+    <div class="title-deco" aria-hidden="true"><i class="d1"></i><i class="d2"></i><i class="d3"></i><i class="d4"></i><i class="d5"></i><i class="d6"></i></div>
+    <div class="title-top">
+      <button class="btn btn-soft museum-back" id="btn-museum" hidden><span class="ico">🏛️</span><span>回博物館</span></button>
+      <span class="grow"></span>
+      <button class="icon-btn voice-toggle" aria-label="語音開關"></button>
+      <button class="icon-btn" id="btn-settings-title" aria-label="設定">⚙️</button>
+    </div>
+    <div class="title-wrap">
+      <div class="title-art" id="title-art"></div>
+      <div class="title-text">
+        <span class="title-en">BODY EXPLORER</span>
+        <h1 class="game-title"><span>人體</span><span>探險館</span></h1>
+        <p class="title-sub">身體裡面在忙什麼？動手玩玩看！</p>
+        <button class="btn btn-big btn-primary" id="btn-start"><span class="ico">▶</span><span>開始探險</span></button>
+        <button class="btn btn-soft" id="btn-book-title"><span class="ico">📖</span><span>我的貼紙簿</span></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 身體地圖 -->
+  <section id="screen-map" class="screen" aria-label="身體地圖">
+    <header class="topbar">
+      <button class="icon-btn" id="btn-map-home" aria-label="回到首頁">🏠</button>
+      <div class="topbar-title">想去哪裡探險？</div>
+      <div class="star-pill" id="map-stars">⭐ 0</div>
+      <button class="icon-btn" id="btn-book" aria-label="我的貼紙簿">📖</button>
+      <button class="icon-btn voice-toggle" aria-label="語音開關"></button>
+      <button class="icon-btn" id="btn-settings" aria-label="設定">⚙️</button>
+    </header>
+    <div class="map-body">
+      <div class="pins" id="pins-left"></div>
+      <div class="map-fig" id="map-fig"></div>
+      <div class="pins" id="pins-right"></div>
+    </div>
+  </section>
+
+  <!-- 探險站 -->
+  <section id="screen-play" class="screen" aria-label="探險站">
+    <header class="topbar">
+      <button class="icon-btn" id="btn-play-back" aria-label="回到身體地圖"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M14.5 5 L7.5 12 L14.5 19" fill="none" stroke="#6b4a2e" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <div class="topbar-title" id="play-title">探險站</div>
+      <button class="icon-btn" id="btn-play-reset" aria-label="重新開始">🔄</button>
+      <button class="icon-btn voice-toggle" aria-label="語音開關"></button>
+    </header>
+    <div class="play-body">
+      <div class="stage-wrap" id="stage-wrap">
+        <svg id="stage" viewBox="0 0 600 600" preserveAspectRatio="xMidYMid meet" aria-label="探險舞台"></svg>
+      </div>
+      <aside class="panel" id="panel">
+        <div class="guide">
+          <div class="guide-cat" id="guide-cat"></div>
+          <div class="guide-bubble" id="guide-bubble">
+            <div class="guide-text" id="guide-text"></div>
+            <div class="pips" id="pips"></div>
+          </div>
+        </div>
+        <div class="controls" id="controls"></div>
+        <div class="panel-row">
+          <button class="btn btn-soft" id="btn-replay" aria-label="再聽一次"><span class="ico">🔁</span><span>再聽一次</span></button>
+          <button class="btn btn-hint" id="btn-hint" aria-label="提示"><span class="ico">💡</span><span>提示</span></button>
+        </div>
+      </aside>
+    </div>
+    <div class="overlay" id="overlay" hidden>
+      <div class="card" id="card"></div>
+    </div>
+  </section>
+
+  <!-- 貼紙簿 -->
+  <section id="screen-book" class="screen" aria-label="我的貼紙簿">
+    <header class="topbar">
+      <button class="icon-btn" id="btn-book-back" aria-label="返回"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M14.5 5 L7.5 12 L14.5 19" fill="none" stroke="#6b4a2e" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <div class="topbar-title">我的身體貼紙簿</div>
+      <div class="star-pill" id="book-count">0 / 12</div>
+      <button class="icon-btn voice-toggle" aria-label="語音開關"></button>
+    </header>
+    <div class="book-body">
+      <div class="badge-row" id="badge-row"></div>
+      <div class="book-grid" id="book-grid"></div>
+      <div class="book-note" id="book-note" hidden></div>
+    </div>
+  </section>
+
+  <div class="modal" id="modal" hidden>
+    <div class="modal-card" id="modal-card"></div>
+  </div>
+  <div class="confetti" id="confetti" aria-hidden="true"></div>
+  <noscript><p style="padding:2rem;font-size:1.4rem">請開啟 JavaScript 才能玩喔！</p></noscript>
+</div>
+
+<script src="js/core.js?v=1"></script>
+<script src="js/art.js?v=1"></script>
+<script src="js/stations-move.js?v=1"></script>
+<script src="js/stations-power.js?v=1"></script>
+<script src="js/stations-sense.js?v=1"></script>
+<script src="js/stations-guard.js?v=1"></script>
+<script src="js/explain.js?v=1"></script>
+<script src="js/app.js?v=1"></script>
+</body>
+</html>
