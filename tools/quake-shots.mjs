@@ -216,9 +216,9 @@ if(!process.env.QUAKE_SKIP_HUB)await Promise.all(views.map(async([n,w,h])=>{
       if(t[0]!=='1/16'||t[1]!=='3/48')fail(`[hub ${n}] hall progress on the hub shows ${t}`);
       await page.screenshot({path:`${out}/hub-${n}-after.png`});
     }
-    // 模擬之後再加展館：補到五張、六張，看版面
-    for(const want of [5,6]){
-      const have=await page.evaluate(want=>{const box=document.querySelector('.cards');while(box.children.length<want){const c=box.children[box.children.length-1].cloneNode(true);c.removeAttribute('id');c.querySelectorAll('[id]').forEach(e=>e.removeAttribute('id'));box.appendChild(c);}window.dispatchEvent(new Event('resize'));window.__hubLayout&&window.__hubLayout();return box.children.length;},want);
+    // 模擬之後再加展館：比現在多一張、多兩張，看版面
+    for(const want of [real+1,real+2]){
+      const have=await page.evaluate(want=>{const box=document.querySelector('.cards');while(box.children.length<want){const c=box.children[box.children.length-1].cloneNode(true);c.removeAttribute('id');c.querySelectorAll('[id]').forEach(e=>e.removeAttribute('id'));box.appendChild(c);}window.dispatchEvent(new Event('resize'));return box.children.length;},want);
       await sleep(300);
       if(have===want)await measure(`${want}cards`);
     }
