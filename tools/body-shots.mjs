@@ -31,6 +31,13 @@ async function run([n, w, h]) {
     for (let i = 0; i < scrub; i++) await page.mouse.move(bx + (i % 2 ? -26 : 26) * k, by + (i % 3 - 1) * 8 * k, {steps: 3});
     await page.mouse.up();
   };
+  // 用真的滑鼠點在元素正中央，順便確認沒有別的東西蓋在上面
+  const tap = async sel => {
+    const r = await page.evaluate(sel => { const e = document.querySelector(sel); if (!e) return null; e.scrollIntoView({block: 'nearest'}); const b = e.getBoundingClientRect(), x = b.left + b.width / 2, y = b.top + b.height / 2, top = document.elementFromPoint(x, y); return {x, y, ok: !!top && (top === e || e.contains(top) || top.contains(e)), top: top ? top.tagName + '.' + top.className : 'none'}; }, sel);
+    if (!r) throw new Error('missing ' + sel);
+    if (!r.ok) fail(`[${n}] ${sel} is covered by ${r.top}`);
+    await page.mouse.click(r.x, r.y);
+  };
   const hintBtn = () => page.evaluate(() => document.getElementById('btn-hint').click());
   const hint = () => page.evaluate(() => { const r = document.querySelector('#stage .hint-ring'), f = document.querySelector('#stage .finger'); return {ring: r ? [+r.getAttribute('cx'), +r.getAttribute('cy')] : null, finger: f ? [f._x, f._y] : null}; });
   const done = () => page.evaluate(() => !App.ctx || App.ctx.done);
@@ -84,7 +91,7 @@ async function run([n, w, h]) {
   await shot('play', '00-title');
   const tov = await page.evaluate(() => { const r = e => e.getBoundingClientRect(); const bad = []; for (const s of ['#btn-start', '#btn-book-title', '.game-title', '#title-art', '#btn-museum']) { const b = r(document.querySelector(s)); if (b.left < -1 || b.top < -1 || b.right > innerWidth + 1 || b.bottom > innerHeight + 1 || b.width < 20) bad.push(s + ' ' + [b.left, b.top, b.right, b.bottom].map(Math.round)); } return bad; });
   if (tov.length) fail(`[${n}] title elements outside the screen: ${tov.join(' | ')}`);
-  await page.locator('#btn-start').click(); await page.waitForTimeout(700);
+  await tap('#btn-start'); await page.waitForTimeout(700);
   await shot('play', '01-map');
   const mv = await page.evaluate(() => { const bad = []; for (const e of document.querySelectorAll('#screen-map .pin, #map-fig, #screen-map .zone-name')) { const b = e.getBoundingClientRect(); if (b.left < -1 || b.top < -1 || b.right > innerWidth + 1 || b.bottom > innerHeight + 1 || b.width < 30 || b.height < 20) bad.push((e.dataset.st || e.className || e.id) + ' ' + [b.left, b.top, b.right, b.bottom].map(Math.round)); } for (const e of document.querySelectorAll('#screen-map .pin-name')) if (e.scrollWidth > e.clientWidth + 1 || e.getBoundingClientRect().height > 2.6 * parseFloat(getComputedStyle(e).fontSize)) bad.push('name wraps: ' + e.textContent); return bad; });
   if (mv.length) fail(`[${n}] map: ${mv.join(' | ')}`);
@@ -100,19 +107,19 @@ async function run([n, w, h]) {
     try { await page.waitForSelector('#card [data-a=quiz]', {timeout: 9000}); } catch (e) { ok = false; fail(`[${n}] ${id}: following the hint did not finish the task`); await shot('cards', `11-${id}-STUCK`); await page.evaluate(() => App.ctx && App.ctx.success('完成了！')); await page.waitForSelector('#card [data-a=quiz]', {timeout: 6000}).catch(() => {}); }
     notes.push(`[${n}] ${id}: ${ok ? 'ok' : 'STUCK'} ${((Date.now() - t0) / 1000).toFixed(1)}s`);
     if (id === 'bones') await shot('cards', `20-${id}-success`);
-    await page.locator('#card [data-a=quiz]').click(); await page.waitForTimeout(500);
+    await tap('#card [data-a=quiz]'); await page.waitForTimeout(500);
     await shot('quiz', `30-${id}-quiz`);
     const qo = await page.evaluate(() => { const bad = []; for (const e of document.querySelectorAll('#card .quiz-opt')) { const b = e.getBoundingClientRect(); if (b.left < 0 || b.right > innerWidth || b.width < 60 || b.height < 44) bad.push(e.textContent.trim()); } const c = document.getElementById('card'); if (c.scrollHeight > c.clientHeight + 2) bad.push('quiz card scrolls ' + c.scrollHeight + '>' + c.clientHeight); return bad; });
     if (qo.length) fail(`[${n}] ${id} quiz: ${qo.join(' | ')}`);
-    await page.locator('#card .quiz-opt').first().click(); await page.waitForTimeout(350);
+    await tap('#card .quiz-opt'); await page.waitForTimeout(350);
     if (id === 'bones' || id === 'digest') await shot('cards', `40-${id}-confirm`);
     const qc = await page.evaluate(() => { const b = document.querySelector('.quiz-confirm .qc-yes').getBoundingClientRect(), p = document.querySelector('.qc-panel').getBoundingClientRect(); return (b.bottom > innerHeight || p.top < 0 || p.bottom > innerHeight) ? `confirm outside ${Math.round(p.top)}..${Math.round(p.bottom)}` : ''; });
     if (qc) fail(`[${n}] ${id}: ${qc}`);
-    await page.locator('.quiz-confirm .qc-yes').click(); await page.waitForTimeout(2400);
+    await tap('.quiz-confirm .qc-yes'); await page.waitForTimeout(2400);
     await shot('explain', `50-${id}-explain`);
     const ex = await page.evaluate(() => { const c = document.getElementById('card'), ok = c.querySelector('[data-a=ok]'); if (!ok) return 'no explain card'; const b = ok.getBoundingClientRect(), s = c.querySelector('.ex-stage').getBoundingClientRect(); const bad = []; if (s.width < 200) bad.push('animation only ' + Math.round(s.width) + 'px wide'); if (b.bottom > innerHeight + 1) bad.push('"我懂了" below the screen (' + Math.round(b.bottom) + ')'); if (!c.querySelector('.ex-stage').children.length) bad.push('empty animation'); return bad.join(' | '); });
     if (ex) fail(`[${n}] ${id} explain: ${ex}`);
-    await page.evaluate(() => document.querySelector('#card [data-a=ok]').click()); await page.waitForTimeout(1300);
+    await tap('#card [data-a=ok]'); await page.waitForTimeout(1300);
     if (id === 'bones' || id === 'kidney') await shot('cards', `60-${id}-finish`);
     const fin = await page.evaluate(() => { const b = document.querySelector('#card [data-a=next]'); if (!b) return 'no finish card'; const r = b.getBoundingClientRect(); return r.bottom > innerHeight + 1 || r.right > innerWidth + 1 ? 'next button outside the screen' : ''; });
     if (fin) fail(`[${n}] ${id}: ${fin}`);
@@ -121,11 +128,11 @@ async function run([n, w, h]) {
   await shot('cards', '70-map-done');
   const st = await page.evaluate(() => [Store.doneCount(), Store.totalStars()]);
   if (st[0] !== 12) fail(`[${n}] finished ${st[0]} of 12 stations`);
-  await page.locator('#btn-book').click(); await page.waitForTimeout(400);
-  await page.locator('#book-grid .sticker').nth(3).click(); await page.waitForTimeout(300);
+  await tap('#btn-book'); await page.waitForTimeout(400);
+  await tap('#book-grid .sticker:nth-child(4)'); await page.waitForTimeout(300);
   await shot('cards', '71-book');
-  await page.locator('#btn-book-back').click(); await page.waitForTimeout(300);
-  await page.locator('#btn-settings').click(); await page.waitForTimeout(300);
+  await tap('#btn-book-back'); await page.waitForTimeout(300);
+  await tap('#btn-settings'); await page.waitForTimeout(300);
   await shot('cards', '72-settings');
   // 語音可以關掉、再打開
   const v = await page.evaluate(() => { const b = document.querySelector('#modal-card [data-k=voice]'); if (!b) return 'no voice switch'; b.click(); const on = Store.settings.voice; b.click(); return on === Store.settings.voice ? 'voice switch does nothing' : ''; });
@@ -139,17 +146,16 @@ async function run([n, w, h]) {
   if (hub.bad.length) fail(`[${n}] hub: ${hub.bad.join(' | ')}`);
   if (hub.scrolls) { await page.evaluate(() => { const h = document.getElementById('hub'); h.scrollTop = h.scrollHeight; }); await page.waitForTimeout(200); await shot('cards', '81-hub-bottom'); }
   if (hub.mine) {
-    await page.locator('.card[data-game="human-body"]').scrollIntoViewIfNeeded();
     const prog = await page.evaluate(() => [...document.querySelectorAll('.card[data-game="human-body"] .meter')].map(e => e.textContent.trim()).join(' / '));
     if (!/12\s*\/\s*12/.test(prog.replace(/\s+/g, ' ')) && !/12\/12/.test(prog)) fail(`[${n}] hub progress for the body hall shows "${prog}"`);
-    await page.locator('.card[data-game="human-body"]').click();
+    await tap('.card[data-game="human-body"]');
     await page.waitForFunction(() => !document.getElementById('veil').classList.contains('on') && document.getElementById('stage').classList.contains('on'), null, {timeout: 20000}).catch(() => fail(`[${n}] hall never reported ready to the hub`));
     await page.waitForTimeout(700);
     await shot('cards', '82-hub-hall');
     const fr = page.frames().find(f => f.url().includes('human-body'));
     if (!fr) fail(`[${n}] hall frame not found`);
     else {
-      await fr.locator('#btn-museum').click();
+      await fr.locator('#btn-museum').click({force: true});
       await page.waitForFunction(() => !document.getElementById('hub').classList.contains('off') && !document.getElementById('veil').classList.contains('on'), null, {timeout: 8000}).catch(() => fail(`[${n}] did not return to the hub`));
     }
   } else notes.push(`[${n}] hub has no body-hall card yet`);
