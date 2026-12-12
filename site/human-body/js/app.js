@@ -169,7 +169,7 @@ function openStation(st) {
   startStation(st);
 }
 function startStation(st) {
-  ANIM_EPOCH++; Voice.stop(); closeCard(); clearStage();
+  ANIM_EPOCH++; Voice.stop(); closeCard(); clearStage(); $('#confetti').innerHTML = '';
   App.run = { quizOk: false };
   const ctx = App.ctx = makeCtx(st);
   try { st.setup(ctx); } catch (e) { console.error(e); }
@@ -210,7 +210,7 @@ function confetti() {
     setTimeout(() => p.remove(), 2600);
   }
 }
-const optIcon = o => o.i ? Art.icon(o.i) : `<span class="emo">${o.e || ''}</span>`;
+const optIcon = o => o.i ? Art.icon(o.i) : o.s ? `<svg viewBox="0 0 100 100" class="icon" aria-hidden="true">${o.s}</svg>` : `<span class="emo">${o.e || ''}</span>`;
 
 function successCard(st) {
   const c = card(`

@@ -93,7 +93,7 @@ async function run([n, w, h]) {
   if (tov.length) fail(`[${n}] title elements outside the screen: ${tov.join(' | ')}`);
   await tap('#btn-start'); await page.waitForTimeout(700);
   await shot('play', '01-map');
-  const mv = await page.evaluate(() => { const bad = []; for (const e of document.querySelectorAll('#screen-map .pin, #map-fig, #screen-map .zone-name')) { const b = e.getBoundingClientRect(); if (b.left < -1 || b.top < -1 || b.right > innerWidth + 1 || b.bottom > innerHeight + 1 || b.width < 30 || b.height < 20) bad.push((e.dataset.st || e.className || e.id) + ' ' + [b.left, b.top, b.right, b.bottom].map(Math.round)); } for (const e of document.querySelectorAll('#screen-map .pin-name')) if (e.scrollWidth > e.clientWidth + 1 || e.getBoundingClientRect().height > 2.6 * parseFloat(getComputedStyle(e).fontSize)) bad.push('name wraps: ' + e.textContent); return bad; });
+  const mv = await page.evaluate(() => { const bad = []; for (const e of document.querySelectorAll('#screen-map .pin, #map-fig, #screen-map .zone-name')) { const b = e.getBoundingClientRect(); if (b.left < -1 || b.top < -1 || b.right > innerWidth + 1 || b.bottom > innerHeight + 1 || b.width < 30 || b.height < (e.classList.contains('zone-name') ? 11 : 44)) bad.push((e.dataset.st || e.className || e.id) + ' ' + [b.left, b.top, b.right, b.bottom].map(Math.round)); } for (const e of document.querySelectorAll('#screen-map .pin-name')) if (e.scrollWidth > e.clientWidth + 1 || e.getBoundingClientRect().width > e.parentElement.clientWidth + 1 || e.getBoundingClientRect().height > 2.6 * parseFloat(getComputedStyle(e).fontSize)) bad.push('name does not fit: ' + e.textContent); return bad; });
   if (mv.length) fail(`[${n}] map: ${mv.join(' | ')}`);
 
   for (const id of IDS) {

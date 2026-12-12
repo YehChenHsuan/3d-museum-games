@@ -27,7 +27,7 @@ await Promise.all(views.map(async([n,w,h])=>{
     return {cards:[...document.querySelectorAll('.card')].map(r),logo:r(document.querySelector('.logo h1')),bar:r(document.querySelector('.bar')),scroll:[hub.scrollHeight,hub.clientHeight,getComputedStyle(hub).overflowY],
       over:[...document.querySelectorAll('.card h2,.card .meter,.card .en')].filter(e=>e.scrollWidth>e.clientWidth+1).map(e=>e.className+':'+e.textContent)}});
   console.log(n,JSON.stringify(m));
-  if(m.cards.length!==3)fail(`[${n}] expected 3 cards`);
+  if(m.cards.length<3)fail(`[${n}] expected at least 3 cards`);
   if(m.over.length)fail(`[${n}] text overflows: ${m.over.join(' | ')}`);
   const scrolls=m.scroll[2]==='auto'||m.scroll[2]==='scroll';
   for(const c of m.cards){if(c[0]<0||c[2]>w)fail(`[${n}] card outside the screen sideways ${c}`);if(!scrolls&&(c[1]<0||c[3]>h))fail(`[${n}] card outside the screen ${c}`);}

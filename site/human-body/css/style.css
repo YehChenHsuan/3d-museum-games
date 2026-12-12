@@ -78,13 +78,13 @@ svg { display: block; }
 .pins { min-width: 0; min-height: 0; display: flex; gap: clamp(6px, 1.2vw, 16px); }
 .zone { flex: 1; min-width: 0; min-height: 0; display: flex; flex-direction: column; gap: clamp(5px, 1.2vh, 12px); background: color-mix(in srgb, var(--c) 14%, #fff); border: 3px solid #fff; border-radius: var(--r); padding: clamp(6px, 1vh, 12px); box-shadow: 0 4px 0 rgba(160, 110, 70, .1); }
 .zone-name { flex: none; text-align: center; font-size: clamp(.9rem, 2.2vmin, 1.2rem); font-weight: 900; color: #fff; background: var(--c); border-radius: 999px; padding: 2px 8px; }
-.pin { flex: 1; min-height: 0; display: grid; grid-template-columns: auto minmax(0, 1fr); align-content: center; align-items: center; column-gap: clamp(6px, 1vw, 12px); padding: 4px clamp(6px, 1vw, 14px); background: #fff; border-radius: 18px; border: 3px solid #fff; box-shadow: 0 4px 0 var(--d); text-align: left; transition: transform .08s; }
+.pin { flex: 1; min-height: 0; min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: 4px; background: #fff; border-radius: 18px; border: 3px solid #fff; box-shadow: 0 4px 0 var(--d); text-align: center; transition: transform .08s; }
 .pin:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--d); }
 .pin:hover, .pin:focus-visible { border-color: var(--c); }
-.pin-ico { grid-row: 1 / 3; height: clamp(36px, 10vh, 76px); aspect-ratio: 1; }
+.pin-ico { flex: none; height: clamp(40px, 11vh, 96px); aspect-ratio: 1; }
 .pin-ico svg { width: 100%; height: 100%; }
-.pin-name { grid-column: 2; align-self: end; min-width: 0; font-size: clamp(.92rem, 2.3vmin, 1.25rem); font-weight: 900; line-height: 1.15; }
-.pin-stars { grid-column: 2; align-self: start; display: flex; font-size: clamp(.8rem, 1.9vmin, 1.1rem); color: #e2d6c6; letter-spacing: -1px; }
+.pin-name { flex: none; max-width: 100%; white-space: nowrap; font-size: clamp(.8rem, 1.45vw, 1.35rem); font-weight: 900; line-height: 1.15; }
+.pin-stars { flex: none; display: flex; font-size: clamp(.8rem, 1.9vmin, 1.1rem); color: #e2d6c6; letter-spacing: -1px; }
 .pin-stars i { font-style: normal; }
 .pin-stars i.on { color: #ffb400; }
 .pin.done { background: color-mix(in srgb, var(--c) 10%, #fff); }
@@ -113,6 +113,7 @@ svg { display: block; }
 @keyframes oops { 0%, 100% { transform: translateX(0); } 20%, 60% { transform: translateX(-8px) rotate(-6deg); } 40%, 80% { transform: translateX(8px) rotate(6deg); } }
 .guide-bubble { position: relative; width: 100%; background: #fff; border: 4px solid var(--c); border-radius: 24px; padding: 12px 16px; box-shadow: 0 5px 0 rgba(120, 80, 50, .12); text-align: center; }
 .guide-bubble::before { content: ''; position: absolute; left: 50%; top: -14px; width: 20px; height: 20px; background: #fff; border-left: 4px solid var(--c); border-top: 4px solid var(--c); transform: translateX(-50%) rotate(45deg); }
+.guide-text, .pips { position: relative; z-index: 1; }
 .guide-text { font-size: clamp(1.1rem, 2.9vmin, 1.5rem); font-weight: 900; line-height: 1.3; min-height: 1.3em; }
 .pips { display: flex; justify-content: center; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
 .pips:empty { display: none; }
@@ -256,12 +257,12 @@ svg { display: block; }
   #pins-right { grid-column: 2; grid-row: 2; }
   .pins { gap: 6px; }
   .zone { padding: 6px 4px; border-radius: 18px; }
-  .pin { display: flex; flex-direction: column; justify-content: center; gap: 0; padding: 4px 2px; text-align: center; border-radius: 16px; }
+  .pin { gap: 0; padding: 4px 2px; border-radius: 16px; }
   .pin-ico { height: clamp(34px, 6.4vh, 68px); }
-  .pin-name { flex: none; font-size: clamp(.8rem, 3.4vw, 1.15rem); }
-  .play-body { flex-direction: column; align-items: center; padding: 10px; gap: 10px; }
+  .pin-name { white-space: normal; font-size: clamp(.8rem, 3.4vw, 1.15rem); }
+  .play-body { flex-direction: column; align-items: center; justify-content: center; padding: 10px; gap: 10px; }
   .stage-wrap { height: auto; width: 100%; max-width: 100%; max-height: calc(100% - 196px); }
-  .panel { width: 100%; max-width: 620px; min-width: 0; justify-content: flex-start; gap: 10px; }
+  .panel { flex: none; width: 100%; max-width: 620px; min-width: 0; justify-content: flex-start; gap: 10px; }
   .guide { flex-direction: row; align-items: flex-end; gap: 6px; }
   .guide-cat { width: clamp(64px, 18vw, 110px); flex: none; }
   .guide-bubble { flex: 1; text-align: left; padding: 10px 14px; }
@@ -302,9 +303,9 @@ svg { display: block; }
   .map-body { padding: 6px 8px; gap: 6px; }
   .zone { padding: 4px; gap: 4px; border-radius: 16px; }
   .zone-name { font-size: .8rem; padding: 0 6px; }
-  .pin { padding: 2px 6px; border-radius: 14px; column-gap: 6px; }
+  .pin { padding: 2px; border-radius: 14px; gap: 0; }
   .pin-ico { height: clamp(28px, 11vh, 44px); }
-  .pin-name { font-size: .9rem; }
+  .pin-name { font-size: .8rem; }
   .pin-stars { font-size: .7rem; }
   .play-body { padding: 6px 8px; gap: 8px; }
   .panel { gap: 6px; }

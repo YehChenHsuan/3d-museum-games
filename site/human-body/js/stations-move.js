@@ -116,13 +116,19 @@ defineStation({
   hint: '點發亮的那條肌肉。', hintShort: '點發亮的肌肉！',
   setup(ctx) {
     const svg = ctx.svg, EX = 330, EY = 330;
-    stageBg(svg, '#fff1dc', `<rect y="470" width="600" height="130" fill="#ffe0b8"/><circle cx="40" cy="330" r="150" fill="#7cc6f2"/><circle cx="40" cy="330" r="150" fill="none" stroke="#3d95c9" stroke-width="4"/>`);
-    const SK = '#ffd9b8', SKD = '#d99a5b';
+    const SK = '#ffd9b8', SKD = '#d99a5b', MAXA = 100;
+    stageBg(svg, '#fff1dc', `<rect y="490" width="600" height="110" fill="#ffe0b8"/>
+      <path d="M-30 280 Q-30 244 24 244 H104 Q172 244 172 312 V610 H-30Z" fill="#7cc6f2" stroke="#3d95c9" stroke-width="4"/>
+      <circle cx="78" cy="160" r="70" fill="${SK}" stroke="${SKD}" stroke-width="4"/>
+      <path d="M10 152 C2 92 48 74 82 82 C122 70 156 102 148 154 C132 130 108 118 82 118 C54 118 28 128 10 152Z" fill="#7a4a2a"/>
+      ${Art.face(80, 172, 2.3, 'smile')}`);
     const g = S('g', {}, svg);
     // 上臂
     S('path', { d: `M120 ${EY} L${EX} ${EY}`, stroke: SKD, 'stroke-width': 104, 'stroke-linecap': 'round' }, g);
     const bump = S('ellipse', { cx: 228, cy: 300, rx: 84, ry: 26, fill: SK, stroke: SKD, 'stroke-width': 4 }, g);
     S('path', { d: `M120 ${EY} L${EX} ${EY}`, stroke: SK, 'stroke-width': 96, 'stroke-linecap': 'round' }, g);
+    // 短袖
+    S('path', { d: `M112 ${EY - 60} H138 Q150 ${EY} 138 ${EY + 60} H112 Q60 ${EY + 60} 60 ${EY} Q60 ${EY - 60} 112 ${EY - 60}Z`, fill: '#7cc6f2', stroke: '#3d95c9', 'stroke-width': 4, 'stroke-linejoin': 'round' }, g);
     // 前臂（繞著手肘轉）
     const fore = S('g', {}, g);
     fore.innerHTML = `<path d="M${EX} ${EY} L500 ${EY}" stroke="${SKD}" stroke-width="80" stroke-linecap="round"/><path d="M${EX} ${EY} L500 ${EY}" stroke="${SK}" stroke-width="72" stroke-linecap="round"/>
@@ -133,12 +139,12 @@ defineStation({
     const bi = S('ellipse', { cx: 228, cy: 304, rx: 78, ry: 17, fill: '#ff7b7b', stroke: '#d94a55', 'stroke-width': 4, class: 'muscle' }, g);
     const tri = S('ellipse', { cx: 228, cy: 360, rx: 64, ry: 19, fill: '#f0606e', stroke: '#b93a48', 'stroke-width': 4, class: 'muscle' }, g);
     const biFace = S('g', {}, g), triFace = S('g', {}, g);
-    const tagA = T('上面的肌肉', 228, 232, 22, svg, { fill: '#d94a55' }), tagB = T('下面的肌肉', 228, 420, 22, svg, { fill: '#b93a48' });
+    const tagA = T('上面的肌肉', 214, 232, 22, svg, { fill: '#d94a55' }), tagB = T('下面的肌肉', 214, 424, 22, svg, { fill: '#b93a48' });
     const biHit = S('ellipse', { cx: 228, cy: 290, rx: 96, ry: 44, fill: 'transparent', class: 'hit' }, svg);
     const triHit = S('ellipse', { cx: 228, cy: 372, rx: 96, ry: 38, fill: 'transparent', class: 'hit' }, svg);
     let angle = 0, bent = false, busy = false, lifts = 0;
     const draw = a => {
-      angle = a; const t = a / 112;
+      angle = a; const t = a / MAXA;
       fore.setAttribute('transform', `rotate(${-a} ${EX} ${EY})`);
       const brx = lerp(78, 58, t), bry = lerp(17, 36, t), bcy = lerp(304, 286, t);
       bi.setAttribute('rx', brx); bi.setAttribute('ry', bry); bi.setAttribute('cy', bcy);
@@ -146,14 +152,14 @@ defineStation({
       tri.setAttribute('rx', lerp(64, 82, t)); tri.setAttribute('ry', lerp(19, 12, t));
       biFace.innerHTML = Art.face(228, bcy - 1, lerp(.9, 1.5, t), t > .5 ? 'open' : 'smile');
       triFace.innerHTML = t > .5 ? '' : Art.face(228, 359, .9);
-      tagA.setAttribute('y', lerp(262, 228, t));
+      tagA.setAttribute('y', lerp(256, 222, t));
     };
     draw(0); ctx.progress(0, 3);
     const move = (to, dur) => { busy = true; const from = angle; return tween(dur, t => draw(lerp(from, to, t)), Ease.back).then(() => { busy = false; }); };
     tappable(biHit, async () => {
       if (ctx.done || busy) return;
       if (bent) return ctx.fail('手臂已經彎起來了！要放下來，請下面的肌肉幫忙。', '點下面的肌肉！');
-      ctx.clearHint(); Sfx.pick(); await move(112, 520); bent = true; lifts++; ctx.progress(lifts, 3); Sfx.star();
+      ctx.clearHint(); Sfx.pick(); await move(MAXA, 520); bent = true; lifts++; ctx.progress(lifts, 3); Sfx.star();
       if (lifts >= 3) ctx.success('三次都舉起來了！你是大力士！');
       else ctx.say('舉起來了！上面的肌肉縮短，變得鼓鼓的。現在放下來。', '舉起來了！再放下來');
     });

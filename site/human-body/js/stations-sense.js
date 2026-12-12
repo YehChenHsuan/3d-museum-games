@@ -91,7 +91,7 @@ defineStation({
   },
   quiz: {
     q: '走進暗暗的房間，瞳孔會怎麼樣？',
-    options: [{ t: '變大', e: '⚫', ok: true }, { t: '變小', e: '▪️' }, { t: '閉起來', e: '😑' }],
+    options: [{ t: '變大', s: '<path d="M6 50 Q50 12 94 50 Q50 88 6 50Z" fill="#fff" stroke="#3a2a22" stroke-width="5" stroke-linejoin="round"/><circle cx="50" cy="50" r="24" fill="#4dabf7" stroke="#1c7ed6" stroke-width="3"/><circle cx="50" cy="50" r="17" fill="#1b1b2f"/><circle cx="42" cy="42" r="4" fill="#fff"/>', ok: true }, { t: '變小', s: '<path d="M6 50 Q50 12 94 50 Q50 88 6 50Z" fill="#fff" stroke="#3a2a22" stroke-width="5" stroke-linejoin="round"/><circle cx="50" cy="50" r="24" fill="#4dabf7" stroke="#1c7ed6" stroke-width="3"/><circle cx="50" cy="50" r="6" fill="#1b1b2f"/><circle cx="42" cy="42" r="4" fill="#fff"/>' }, { t: '閉起來', e: '😑' }],
   },
   explain: '瞳孔是讓光進到眼睛裡的小洞。太亮的時候，瞳孔變小，光才不會太多。暗暗的時候，瞳孔變大，讓更多光進來，才看得清楚。',
   keys: [['瞳孔是小洞', '小洞'], ['太亮變小', '瞳孔變小'], ['太暗變大', '瞳孔變大']],
