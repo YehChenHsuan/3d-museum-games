@@ -305,11 +305,19 @@ function tappable(el, fn) {
 }
 // 讓元素彈一下
 function bounce(el, s = 1.25, dur = 380) {
-  const x = el._x || 0, y = el._y || 0, b = el._s || 1, r = el._r || 0;
-  return tween(dur, t => setPos(el, x, y, b * (1 + (s - 1) * Math.sin(t * Math.PI)), r), Ease.linear).then(() => setPos(el, x, y, b, r));
+  // 記住原本的大小：連續點很多下，也不會越彈越大
+  if (!el._bn) el._bs = el._s || 1;
+  el._bn = (el._bn || 0) + 1;
+  const b = el._bs, id = el._bid = (el._bid || 0) + 1;
+  return tween(dur, t => { if (id === el._bid) setPos(el, el._x || 0, el._y || 0, b * (1 + (s - 1) * Math.sin(t * Math.PI)), el._r || 0); }, Ease.linear)
+    .then(ok => { el._bn--; if (id === el._bid) setPos(el, el._x || 0, el._y || 0, b, el._r || 0); return ok; });
 }
 // 左右搖一搖（表示不對）
 function shake(el, amp = 9, dur = 360) {
-  const x = el._x || 0, y = el._y || 0, b = el._s || 1, r = el._r || 0;
-  return tween(dur, t => setPos(el, x + Math.sin(t * Math.PI * 5) * amp * (1 - t), y, b, r), Ease.linear).then(() => setPos(el, x, y, b, r));
+  // 記住原本的位置：連續搖也不會越搖越歪
+  if (!el._sn) el._sx = el._x || 0;
+  el._sn = (el._sn || 0) + 1;
+  const x = el._sx, id = el._sid = (el._sid || 0) + 1;
+  return tween(dur, t => { if (id === el._sid) setPos(el, x + Math.sin(t * Math.PI * 5) * amp * (1 - t), el._y || 0, el._s || 1, el._r || 0); }, Ease.linear)
+    .then(ok => { el._sn--; if (id === el._sid) setPos(el, x, el._y || 0, el._s || 1, el._r || 0); return ok; });
 }

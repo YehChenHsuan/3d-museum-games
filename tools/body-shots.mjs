@@ -53,7 +53,12 @@ async function run([n, w, h]) {
       await hintBtn();
       for (let i = 0; i < 3; i++) { await page.waitForFunction(() => !!document.querySelector('#stage polygon[fill="#ffd23f"]'), null, {timeout: 15000}); await sleep(120); await click(300, 530); await sleep(1200); }
     },
-    async heart() { await hintBtn(); for (let i = 0; i < 16 && !(await done()); i++) { await click(300, 318); await sleep(340); } await sleep(1200); },
+    async heart() {
+      await hintBtn(); for (let i = 0; i < 20 && !(await done()); i++) { await click(300, 318); await sleep(270); } await sleep(1200);
+      // 連續快點以後，心臟要回到原本的大小
+      const big = await page.evaluate(() => [...document.querySelectorAll('#stage g.tap')].map(g => g._s || 1).filter(v => v > 1.05 || v < .95));
+      if (big.length) fail(`[${n}] heart: scale stuck after fast taps (${big.join(',')})`);
+    },
     async lungs() {
       await hintBtn();
       for (let i = 0; i < 3; i++) { const [x, y] = await P(300, 556); await page.mouse.move(x, y); await page.mouse.down(); await sleep(1500); await page.mouse.up(); await sleep(2300); }
