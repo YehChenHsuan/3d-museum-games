@@ -6,7 +6,7 @@ defineStation({
   id: 'compost', zone: 'save', icon: '🪱', title: '廚餘變肥料', sub: '3D 堆肥桶：果皮變成土', is3D: true,
   intro: '果皮菜葉不要丟！放進堆肥桶，它們會慢慢變成肥沃的土。',
   async build(ctx) {
-    const w = await ctx.three({ bg: '#dff3d6', fogColor: '#dff3d6', target: [0, 0.9, 0], dist: 8, pitch: 0.5, yaw: 0.5 });
+    const w = await ctx.three({ bg: '#dff3d6', fogColor: '#dff3d6', target: [0.8, 1.0, 0.3], dist: 11, pitch: 0.52, yaw: 0.5 });
     if (!w) return;
     const { THREE, root, toon } = w; const low = w.lib.lowSphere;
     const ground = new THREE.Mesh(new THREE.CylinderGeometry(5.5, 5.8, 0.5, 28), toon('#8ed35f')); ground.position.y = -0.25; root.add(ground);

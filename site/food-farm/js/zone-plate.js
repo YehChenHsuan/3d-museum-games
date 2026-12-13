@@ -22,7 +22,7 @@ defineStation({
   id: 'my-plate', zone: 'plate', icon: '🍽️', title: '我的餐盤', sub: '3D 餐盤：六句口訣排一餐', is3D: true,
   intro: '先在右邊選一種食物，再點 3D 餐盤上它該放的位置！',
   async build(ctx) {
-    const w = await ctx.three({ bg: '#ffe9d6', fogColor: '#ffe9d6', target: [0, 0, 0.2], dist: 7.4, pitch: 0.92, yaw: 0.0, yawMin: -0.9, yawMax: 0.9 });
+    const w = await ctx.three({ bg: '#ffe9d6', fogColor: '#ffe9d6', target: [0.5, 0, 0.1], dist: 10.5, pitch: 0.98, yaw: 0.0, yawMin: -0.9, yawMax: 0.9 });
     if (!w) return;
     const { THREE, root, toon } = w;
     const table = new THREE.Mesh(new THREE.BoxGeometry(12, 0.4, 9), toon('#e8b27a')); table.position.y = -0.3; root.add(table);
