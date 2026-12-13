@@ -33,7 +33,7 @@ function makeSky(scene){
       c+=vec3(.18,.12,.055)*pow(s,11.)+vec3(.32,.25,.17)*smoothstep(.995,.999,s);
       gl_FragColor=vec4(c,1.);}`});
   // 天空跟著鏡頭走，半徑小一點，鏡頭的可視距離就能縮短（遠處本來就被霧遮住）
-  const sky=new T.Mesh(new T.SphereGeometry(70,32,16),m);sky.frustumCulled=false;sky.renderOrder=-1;scene.add(sky);return sky;
+  const sky=new T.Mesh(new T.SphereGeometry(45,32,16),m);sky.frustumCulled=false;sky.renderOrder=-1;scene.add(sky);return sky;
 }
 function blades(scene,mat,solids){
   // 依位置分成幾塊，鏡頭看不到的那幾塊就不畫
@@ -107,8 +107,8 @@ export function makeHabitat(scene){
   const rockMat=new T.MeshStandardMaterial({map:soil,bumpMap:soil,bumpScale:.08,color:'#c1c0a8',roughness:.86}),stone=new T.IcosahedronGeometry(1,1);
   for(const r of rocks){const m=put(staticWorld,stone,rockMat,r.x,height(r.x,r.z)+r.r*.22,r.z);m.scale.set(r.r,r.r*.76,r.r*.88);m.rotation.y=between(0,3.3);}
   // Mineral grains and fragments provide parallax right at the visitor's feet.
-  // 依位置分成幾群，看不到的那群不畫；畫質「流暢」時改用面數較少的石子
-  const pebFine=new T.IcosahedronGeometry(1,1),pebPlain=new T.IcosahedronGeometry(1,0),pebMat=new T.MeshStandardMaterial({roughness:.88,bumpMap:soil,bumpScale:.018}),dummy=new T.Object3D();
+  // 依位置分成幾群，看不到的那群不畫；畫質「流暢」時只畫一半的石子
+  const pebFine=new T.IcosahedronGeometry(1,1),pebMat=new T.MeshStandardMaterial({roughness:.88,bumpMap:soil,bumpScale:.018}),dummy=new T.Object3D();
   const grains=[];for(let i=0;i<4500;i++){const x=between(-13,13),z=between(-35,18),r=between(.022,.132);
     dummy.position.set(x,height(x,z)+r*.19,z);dummy.rotation.set(rng(),rng()*6,rng());dummy.scale.set(r*between(.75,1.6),r*between(.35,.77),r);dummy.updateMatrix();
     grains.push({z,matrix:dummy.matrix.clone(),color:new T.Color(['#695241','#7c6751','#594939','#ac9977','#443c34'][i%5])});
@@ -116,7 +116,7 @@ export function makeHabitat(scene){
   const pebbles=[];
   for(let z0=-35;z0<18;z0+=18){const set=grains.filter(g=>g.z>=z0&&g.z<z0+18);if(!set.length)continue;
     const peb=new T.InstancedMesh(pebFine,pebMat,set.length);set.forEach((g,i)=>{peb.setMatrixAt(i,g.matrix);peb.setColorAt(i,g.color);});
-    peb.computeBoundingSphere();peb.receiveShadow=true;scene.add(peb);pebbles.push(peb);}
+    peb.userData.all=set.length;peb.computeBoundingSphere();peb.receiveShadow=true;scene.add(peb);pebbles.push(peb);}
   const wet=new T.MeshStandardMaterial({color:'#6d9c8a',roughness:.11,metalness:.35,envMapIntensity:1.05});
   oval(staticWorld,wet,pond.x,-.108,pond.z,pond.rx,.025,pond.rz);
   const drop=new T.MeshPhysicalMaterial({color:'#d7eedb',metalness:.14,roughness:.045,clearcoat:1,transparent:true,opacity:.77,envMapIntensity:1.5});
@@ -191,6 +191,6 @@ export function makeHabitat(scene){
   }
   mergeStatic(staticWorld,22);
   return {solids,update:(t,cam)=>{wind.value=t;if(cam)sky.position.copy(cam.position);},
-    detail:level=>{for(const p of pebbles)p.geometry=level==='low'?pebPlain:pebFine;}};
+    detail:level=>{for(const p of pebbles)p.count=level==='low'?Math.ceil(p.userData.all*.5):p.userData.all;}};
 }
 
