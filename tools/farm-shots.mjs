@@ -53,15 +53,14 @@ for(const [n,w,h,full] of views){
       await page.click('#btn-hint').catch(()=>{});await sleep(1200);await shot(`10-${String(i+1).padStart(2,'0')}-${id}-hint`);
       // 學習卡與蓋章畫面
       if(i%4===0){
-        await page.evaluate(()=>{const ctx=window.__lastCtx;});
-        await page.evaluate(id=>{showResult(STATIONS.find(s=>s.id===id));},id).catch(e=>fail(`[${n}] showResult ${id}: ${e.message}`));
+                await page.evaluate(id=>{setTimeout(()=>showResult(STATIONS.find(s=>s.id===id)));},id).catch(e=>fail(`[${n}] showResult ${id}: ${e.message}`));
         await sleep(1200);await shot(`10-${String(i+1).padStart(2,'0')}-${id}-result`);await layout(page,n,id+' result');
       }
     }
   }
   if(full){
     await page.goto(base+'food-farm/?station=rainbow-plate');await page.waitForFunction(()=>window.__farmReady);await sleep(1500);
-    await page.evaluate(()=>showLearn({title:'測試學習卡',art:'<div style="font-size:46px">🍅🥕</div>',points:[{icon:'🌈',text:'第一點'},{icon:'🥗',text:'第二點比較長一點的句子，看看會不會超出畫面'},{icon:'🍭',text:'第三點'}],keywords:['a','b']},{say:()=>Promise.resolve()})).catch(()=>{});
+    await page.evaluate(()=>void setTimeout(()=>showLearn({title:'測試學習卡',art:'<div style="font-size:46px">🍅🥕</div>',points:[{icon:'🌈',text:'第一點'},{icon:'🥗',text:'第二點比較長一點的句子，看看會不會超出畫面'},{icon:'🍭',text:'第三點'}],keywords:['a','b']},{say:()=>Promise.resolve()}))).catch(()=>{});
     await sleep(1500);await shot('20-learn');await layout(page,n,'learn');
   }
   // 首頁卡片
