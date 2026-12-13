@@ -1,0 +1,25 @@
+[desktop] seed-grow fps(swiftshader)=23.5
+[desktop] rice-journey fps(swiftshader)=24
+[desktop] bee-pollinate fps(swiftshader)=22.5
+[desktop] my-plate fps(swiftshader)=21.5
+[desktop] compost fps(swiftshader)=30
+[phone] seed-grow fps(swiftshader)=60.5
+[phone] rice-journey fps(swiftshader)=60.5
+[phone] bee-pollinate fps(swiftshader)=60.5
+[phone] my-plate fps(swiftshader)=60.5
+[phone] compost fps(swiftshader)=60.5
+[phone-land] seed-grow fps(swiftshader)=60.5
+[phone-land] rice-journey fps(swiftshader)=60.5
+[phone-land] bee-pollinate fps(swiftshader)=60.5
+[phone-land] my-plate fps(swiftshader)=60.5
+[phone-land] compost fps(swiftshader)=60.5
+[tablet] seed-grow fps(swiftshader)=46
+[tablet] bee-pollinate fps(swiftshader)=41
+[tablet] my-plate fps(swiftshader)=46
+[tablet] compost fps(swiftshader)=60.5
+[laptop] seed-grow fps(swiftshader)=29.5
+[laptop] bee-pollinate fps(swiftshader)=26.5
+[laptop] my-plate fps(swiftshader)=29
+[laptop] compost fps(swiftshader)=42.5
+
+ALL OK
