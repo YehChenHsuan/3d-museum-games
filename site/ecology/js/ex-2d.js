@@ -24,6 +24,17 @@ defineExhibit({
         return H('div', { class: 'chain-slot', html: `<b>${k + 1}</b>` }, row);
       });
       const pool = H('div', { class: 'chain-pool' }, wrap);
+      // 依展示框大小決定格子和卡片大小，橫式手機也排得下
+      const n = R.list.length, fitChain = () => {
+        const W = wrap.clientWidth - 24, Ht = wrap.clientHeight - 30 - 40;
+        if (W <= 0 || Ht <= 0) return;
+        const arrow = Math.max(16, Math.min(32, W * 0.03));
+        const slot = Math.max(36, Math.min(120, (W - (n - 1) * (arrow + 8)) / n, Ht * 0.36));
+        const perRow = Math.min(n, Math.max(1, Math.floor((W + 10) / (Math.min(130, Ht * 0.42) + 10))));
+        const card = Math.max(52, Math.min(130, Ht * (perRow < n ? 0.27 : 0.42), (W - (perRow - 1) * 10) / perRow));
+        wrap.style.setProperty('--slot', slot + 'px'); wrap.style.setProperty('--arrow', arrow + 'px'); wrap.style.setProperty('--card', card + 'px');
+      };
+      fitChain(); requestAnimationFrame(fitChain);
       const items = shuffle(R.list.map((x, k) => ({ e: x[0], n: x[1], k })));
       const btns = items.map(it => {
         const b = H('button', { class: 'chain-card', html: `<span class="ce">${it.e}</span><span class="cn">${it.n}</span>` }, pool);
@@ -107,7 +118,9 @@ defineExhibit({
       for (const t of things) {
         if (t.gone) continue;
         t.x += t.v * dt * (t.trash ? .6 : 1.4);
-        if (t.x > 92) { t.x = 92; t.v = -Math.abs(t.v); } if (t.x < 2) { t.x = 2; t.v = Math.abs(t.v); }
+        const mx = Math.max(2, 99 - t.el.offsetWidth / W), my = Math.max(4, 97 - t.el.offsetHeight / Hh - 1.6);
+        if (t.x > mx) { t.x = mx; t.v = -Math.abs(t.v); } if (t.x < 1) { t.x = 1; t.v = Math.abs(t.v); }
+        if (t.y > my) t.y = my;
         const bob = Math.sin(time * 1.6 + t.p) * 1.6;
         t.el.style.transform = `translate(${(t.x * W).toFixed(1)}px, ${((t.y + bob) * Hh).toFixed(1)}px) scaleX(${!t.trash && t.v > 0 ? -1 : 1})`;
       }

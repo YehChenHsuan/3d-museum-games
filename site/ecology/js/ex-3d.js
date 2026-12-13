@@ -132,7 +132,11 @@ const Eco3D = {
         t.obj.getWorldPosition(v3); v3.y += t.dy; v3.project(camera);
         if (v3.z > 1) { t.d.style.display = 'none'; continue; }
         t.d.style.display = '';
-        t.d.style.transform = `translate(${((v3.x + 1) / 2 * w).toFixed(1)}px,${((1 - v3.y) / 2 * h).toFixed(1)}px) translate(-50%,-100%)`;
+        // 標籤保持在展示框裡，也不跑到上方進度點下面
+        const tw = t.d.offsetWidth, th = t.d.offsetHeight;
+        const x = clamp((v3.x + 1) / 2 * w, tw / 2 + 6, Math.max(tw / 2 + 6, w - tw / 2 - 6));
+        const y = clamp((1 - v3.y) / 2 * h, th + 36, Math.max(th + 36, h - 6));
+        t.d.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px) translate(-50%,-100%)`;
       }
     };
 
@@ -310,7 +314,7 @@ defineExhibit({
       { obj: mtn, label: '⛰️ 點高山', ask: '雨水落在山上了。點一下高山，看看水流去哪裡！', wrong: '點那座高高的山！' },
     ];
     let step = 0, phase = 'idle', askTag = null;
-    const showAsk = i => { const st = steps[i]; askTag = E.tag(st.obj, st.label, 'ask', st.obj === mtn ? 3.5 : st.obj === sun ? 2.2 : 2); };
+    const showAsk = i => { const st = steps[i]; askTag = E.tag(st.obj, st.label, 'ask', st.obj === mtn ? 3.5 : st.obj === sun ? -1.6 : 2); };
     showAsk(0);
     const words = H('div', { class: 'cycle-word' }, ctx.host);
     const showWord = w => { words.textContent = w; words.classList.remove('on'); void words.offsetWidth; words.classList.add('on'); };
@@ -376,7 +380,7 @@ defineExhibit({
   learn: '紙類、塑膠、鐵鋁罐、廚餘分開丟，資源才能再利用',
   async start(ctx) {
     ctx.controls([]);
-    const E = await with3D(ctx, { sky: '#ffe9cf', fogFar: 80, fitWidth: true, orbit: { dist: 17, yaw: 0, pitch: 0.55, auto: 0, yawRange: [-0.5, 0.5], minPitch: 0.35, maxPitch: 0.9, target: [0, 1.2, 0] } });
+    const E = await with3D(ctx, { sky: '#ffe9cf', fogFar: 80, fitWidth: true, orbit: { dist: 15.5, yaw: 0, pitch: 0.55, auto: 0, yawRange: [-0.5, 0.5], minPitch: 0.35, maxPitch: 0.9, target: [0, 1.1, 0.3] } });
     if (!E) return;
     const { THREE, scene } = E;
     const floor = E.mesh(new THREE.BoxGeometry(30, 0.4, 16), '#e9d8b8'); floor.position.y = -0.2; scene.add(floor);
@@ -417,7 +421,7 @@ defineExhibit({
       moving = true; const sp = cur;
       E.anim(1600, p => { sp.position.x = -9 + p * 9; }, Ease.out).then(ok => {
         if (!ok) return; moving = false;
-        curTag = E.tag(sp, it[1], 'item', 1.2);
+        curTag = E.tag(sp, it[1], 'item', -1.3);
         ctx.say(`這是${it[1]}。要丟進哪一個回收桶？`);
       });
     };
