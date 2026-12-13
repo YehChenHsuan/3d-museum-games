@@ -40,6 +40,9 @@ jobs:
           cp -r site/. _site/
           cp -r BeneathTheGrass/dist/. _site/beneath-the-grass/
           cp -r WildbankZoo/dist/. _site/wildbank-zoo/
+          # 環境生態館的 3D 展品用的 three.js（和 3D 遊戲同一版）
+          mkdir -p _site/vendor/three
+          cp BeneathTheGrass/node_modules/three/build/three.module.min.js BeneathTheGrass/node_modules/three/build/three.core.min.js _site/vendor/three/
           touch _site/.nojekyll
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3

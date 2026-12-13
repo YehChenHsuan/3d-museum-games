@@ -1,0 +1,48 @@
+name: Ecology hall check
+
+# 環境生態館：用多種螢幕尺寸截圖，自動把 12 個展品玩到完成，並檢查大廳卡片。截圖放到 eco-shots 分支。
+on:
+  push:
+    branches: ['eco-*', '!eco-shots']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  shots:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Assemble the site like the live one (three.js from the same version the 3D games use)
+        run: |
+          for f in site/ecology/js/*.js tools/eco-shots.mjs; do node --check "$f"; done
+          npm i --no-save three@0.180.0 playwright@1
+          mkdir -p root/3d-museum-games/vendor/three
+          cp -r site/. root/3d-museum-games/
+          cp node_modules/three/build/three.module.min.js node_modules/three/build/three.core.min.js root/3d-museum-games/vendor/three/
+      - name: Install browser
+        timeout-minutes: 12
+        run: |
+          npx playwright install --with-deps chromium
+          sudo apt-get install -y fonts-noto-cjk fonts-noto-color-emoji
+      - name: Play every exhibit and take screenshots
+        timeout-minutes: 25
+        run: |
+          (cd root && python3 -m http.server 8080 >/dev/null 2>&1 &)
+          sleep 2
+          node tools/eco-shots.mjs http://127.0.0.1:8080/3d-museum-games/ shots
+      - name: Publish to the eco-shots branch
+        if: always()
+        run: |
+          mkdir -p /tmp/s && cp shots/* /tmp/s/ || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout --orphan eco-shots
+          git rm -rf . >/dev/null
+          cp /tmp/s/* . || true
+          git add *.png report.txt && git commit -m "Ecology hall screenshots" && git push -f origin eco-shots

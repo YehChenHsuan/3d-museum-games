@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>環境生態館｜自然博物館</title>
+<meta name="description" content="自然博物館的環境生態館：跟著小樹蛙綠綠，玩 12 個互動展品，其中 4 個是 3D 小遊戲。認識森林生態、水循環、垃圾分類和綠色能源。有語音輔助，可以關閉。">
+<meta name="theme-color" content="#3fae4a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='46' fill='%233fae4a'/%3E%3Cpath d='M50 82 C22 66 24 34 50 18 C76 34 78 66 50 82Z' fill='%23bff07a'/%3E%3Cpath d='M50 80 V30' stroke='%2324803a' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Huninn&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="app">
+
+  <section id="screen-title" class="screen active" aria-label="標題畫面">
+    <div class="title-bg" aria-hidden="true">
+      <i class="cl c1"></i><i class="cl c2"></i><i class="cl c3"></i>
+      <svg class="title-ground" viewBox="0 0 800 200" preserveAspectRatio="none"><path d="M0 70 Q200 30 400 60 T800 50 V200 H0Z" fill="#9fe07a"/><path d="M0 110 Q220 80 420 104 T800 96 V200 H0Z" fill="#6cc24a"/><path d="M0 150 Q200 128 400 146 T800 138 V200 H0Z" fill="#5ab0e8"/></svg>
+      <div class="title-trees"></div>
+    </div>
+    <button class="btn btn-small btn-soft museum-back" id="btn-museum">🏛️ 回博物館</button>
+    <button class="icon-btn voice-toggle title-voice" data-voice-toggle aria-label="語音開關"></button>
+    <div class="title-wrap">
+      <button class="title-mascot" id="title-mascot" aria-label="樹蛙綠綠"></button>
+      <div class="title-text">
+        <span class="title-en">ECOLOGY HALL</span>
+        <h1 class="game-title">環境生態館</h1>
+        <p class="title-sub">跟著小樹蛙綠綠，一起守護地球！</p>
+        <button class="btn btn-big btn-primary" id="btn-start">▶ 開始探險</button>
+        <div class="title-row">
+          <button class="btn btn-soft" id="btn-book-title">📖 集章冊</button>
+          <button class="btn btn-soft" id="btn-settings-title">⚙️ 設定</button>
+          <button class="btn btn-soft" id="btn-parents">👨‍👩‍👧 給大人</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="screen-map" class="screen" aria-label="選擇展品">
+    <header class="topbar">
+      <button class="icon-btn" id="btn-map-home" aria-label="回到首頁">🏠</button>
+      <div class="topbar-title">選一個展品吧！</div>
+      <div class="star-pill" id="map-stars">⭐ 0</div>
+      <button class="icon-btn" id="btn-book" aria-label="集章冊">📖</button>
+      <button class="icon-btn voice-toggle" data-voice-toggle aria-label="語音開關"></button>
+    </header>
+    <nav class="zone-tabs" id="zone-tabs" aria-label="展區"></nav>
+    <div class="map-body">
+      <div class="zone-banner" id="zone-banner"></div>
+      <div class="ex-grid" id="ex-grid"></div>
+    </div>
+  </section>
+
+  <section id="screen-play" class="screen" aria-label="展品">
+    <header class="topbar">
+      <button class="icon-btn" id="btn-play-back" aria-label="回到展區">⬅</button>
+      <div class="topbar-title" id="play-title">展品</div>
+      <div class="badge3d" id="badge3d" hidden>3D</div>
+      <button class="icon-btn" id="btn-play-reset" aria-label="重新開始">🔄</button>
+      <button class="icon-btn voice-toggle" data-voice-toggle aria-label="語音開關"></button>
+    </header>
+    <div class="play-body">
+      <div class="stage-wrap" id="stage-wrap">
+        <div class="stage" id="stage"></div>
+        <div class="progress-dots" id="dots"></div>
+        <div class="toast" id="toast" hidden></div>
+        <div class="loading3d" id="loading3d" hidden><div class="spin"></div><span>3D 場景準備中…</span></div>
+      </div>
+      <aside class="panel">
+        <button class="guide" id="guide" aria-label="再聽一次">
+          <span class="guide-frog" id="guide-frog"></span>
+          <span class="guide-bubble"><span class="guide-text" id="guide-text"></span><span class="guide-ear" aria-hidden="true">🔊</span></span>
+        </button>
+        <div class="controls" id="controls"></div>
+        <button class="btn btn-hint" id="btn-hint">💡 提示</button>
+      </aside>
+    </div>
+    <div class="overlay" id="overlay" hidden><div class="card" id="card"></div></div>
+  </section>
+
+  <section id="screen-book" class="screen" aria-label="集章冊">
+    <header class="topbar">
+      <button class="icon-btn" id="btn-book-back" aria-label="返回">⬅</button>
+      <div class="topbar-title">📖 我的集章冊</div>
+      <div class="star-pill" id="book-count">0 / 12</div>
+    </header>
+    <div class="book-body">
+      <div class="badge-row" id="badge-row"></div>
+      <div class="book-grid" id="book-grid"></div>
+    </div>
+  </section>
+
+  <div class="modal" id="modal" hidden><div class="modal-card" id="modal-card"></div></div>
+  <noscript><p style="padding:2rem;font-size:1.4rem">請開啟 JavaScript 才能參觀喔！</p></noscript>
+</div>
+
+<script src="js/core.js"></script>
+<script src="js/art.js"></script>
+<script src="js/app.js"></script>
+<script src="js/ex-2d.js"></script>
+<script src="js/ex-quiz.js"></script>
+<script src="js/ex-3d.js"></script>
+<script>boot();</script>
+</body>
+</html>

@@ -122,6 +122,14 @@
 @keyframes qk{0%,55%,100%{transform:none}60%{transform:translate(-3px,0) rotate(-3deg)}66%{transform:translate(3px,0) rotate(3deg)}72%{transform:translate(-3px,0) rotate(-2deg)}78%{transform:translate(2px,0) rotate(2deg)}86%{transform:none}}
 @keyframes qz{0%,50%{opacity:.25}60%,80%{opacity:1}100%{opacity:.25}}
 @media (max-width:600px) and (min-height:501px){.card.quake svg.scene{top:-20px;bottom:auto;height:102px}}
+.card.eco .art{background:radial-gradient(circle at 80% 16%,#fff6b0 0 30px,#fff6b000 78px),linear-gradient(#9fe3ff 0%,#dff6ff 52%,#8fd65e 52.5%,#6cc24a 100%)}
+.card.eco .info .en{background:#2f9a44}.card.eco .info h2{color:#24803a}
+.card.eco .meter b i{background:#3fae4a}.card.eco .meter.h b i{background:var(--sun)}
+.card.eco .frog{animation:ehop 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
+.card.eco .spin{animation:espin 6s linear infinite;transform-box:fill-box;transform-origin:50% 50%}
+@keyframes ehop{0%,100%{transform:none}40%{transform:translateY(-10px)}55%{transform:none}}
+@keyframes espin{to{transform:rotate(360deg)}}
+@media (min-width:900px) and (orientation:landscape){#hub.many8 .cards{--cols:4}}
 </style>
 </head>
 <body>
@@ -171,6 +179,13 @@
       <div class="info"><span class="en">EARTHQUAKE HALL</span><h2>地震探險館</h2><p>跟著地牛哞哞玩 16 個互動展品：切開地球、追地震波、蓋防震屋，學會保護自己。</p>
         <div class="meter"><span>展品</span><b><i id="q-done"></i></b><span id="q-done-t">0/16</span></div><div class="meter h"><span>星星</span><b><i id="q-star"></i></b><span id="q-star-t">0/48</span></div></div>
     </div>
+    <div class="card eco" tabindex="0" data-game="ecology">
+      <div class="art"></div>
+      <svg class="scene" viewBox="0 0 400 220" preserveAspectRatio="xMidYMax meet"><path d="M-800 176h2000v44H-800z" fill="#6cc24a"/><path d="M-800 196q200-14 400 0t400 0 400 0V220H-800z" fill="#5ab0e8"/><rect x="52" y="140" width="8" height="38" rx="3" fill="#8a5a33"/><circle cx="56" cy="124" r="24" fill="#3fae4a"/><circle cx="40" cy="138" r="14" fill="#3fae4a"/><circle cx="72" cy="138" r="14" fill="#3fae4a"/><rect x="330" y="150" width="7" height="30" rx="3" fill="#8a5a33"/><circle cx="333" cy="136" r="20" fill="#2f9a44"/><g transform="translate(286 92)"><rect x="-3" y="0" width="6" height="84" fill="#fff"/><g class="spin"><path d="M0 0l-4-36h8z" fill="#fff"/><path d="M0 0l-4-36h8z" fill="#fff" transform="rotate(120)"/><path d="M0 0l-4-36h8z" fill="#fff" transform="rotate(240)"/><circle r="5" fill="#ddd"/></g></g><g transform="translate(140 132)"><rect x="0" y="16" width="36" height="30" rx="4" fill="#2f7fe0"/><rect x="40" y="16" width="36" height="30" rx="4" fill="#f2c230"/><rect x="80" y="16" width="36" height="30" rx="4" fill="#3fae4a"/><path d="M18 22l6 10h-12z" fill="#fff"/><path d="M58 22l6 10h-12z" fill="#fff"/><path d="M98 22l6 10h-12z" fill="#fff"/></g><g class="frog" transform="translate(196 150) scale(.32)"><ellipse cx="100" cy="128" rx="66" ry="52" fill="#4cc05a"/><ellipse cx="100" cy="140" rx="42" ry="34" fill="#dff7b6"/><ellipse cx="100" cy="80" rx="76" ry="46" fill="#4cc05a"/><circle cx="70" cy="46" r="24" fill="#4cc05a"/><circle cx="130" cy="46" r="24" fill="#4cc05a"/><circle cx="70" cy="46" r="17" fill="#fff"/><circle cx="130" cy="46" r="17" fill="#fff"/><circle cx="70" cy="46" r="8" fill="#2b2b2b"/><circle cx="130" cy="46" r="8" fill="#2b2b2b"/><path d="M72 92q28 34 56 0z" fill="#e2566b"/></g></svg>
+      <span class="play">出發 ▶</span>
+      <div class="info"><span class="en">ECOLOGY HALL</span><h2>環境生態館</h2><p>跟著小樹蛙綠綠玩 12 個展品，其中 4 個是 3D 遊戲：生態島、水循環、回收工廠、綠能小鎮。</p>
+        <div class="meter"><span>展品</span><b><i id="e-done"></i></b><span id="e-done-t">0/12</span></div><div class="meter h"><span>星星</span><b><i id="e-star"></i></b><span id="e-star-t">0/36</span></div></div>
+    </div>
   </div>
   <div class="bar"><button class="btn" id="watch">▶ 觀看介紹影片</button><button class="btn" id="tour">旁白導覽</button><button class="btn" id="full">全螢幕</button></div>
 </section>
@@ -184,7 +199,7 @@
 <div id="veil"><div><div class="ring"></div><small>LOADING</small></div></div>
 <script>
 const $=id=>document.getElementById(id),cards=[...document.querySelectorAll('.card')],stage=$('stage'),veil=$('veil'),hub=$('hub');
-if(cards.length>3)hub.classList.add('many');
+if(cards.length>3)hub.classList.add('many');if(cards.length>6)hub.classList.add('many8');
 const qs=new URLSearchParams(location.search),capture=qs.has('capture');
 let sel=0,playing=false,tourQueue=[];
 const count=k=>{try{return JSON.parse(localStorage.getItem(k)||'[]').length}catch{return 0}};
@@ -207,6 +222,10 @@ function progress(){
   let qk={};try{qk=JSON.parse(localStorage.getItem('quake-hall-v1')||'{}').stars||{}}catch{}
   const qv=Object.values(qk).map(Number).filter(n=>n>0),qd=Math.min(16,qv.length),qn=Math.min(48,qv.reduce((a,b)=>a+Math.min(3,b),0));
   $('q-done').style.width=qd/16*100+'%';$('q-star').style.width=qn/48*100+'%';$('q-done-t').textContent=qd+'/16';$('q-star-t').textContent=qn+'/48';
+  // 環境生態館的進度
+  let es={};try{es=JSON.parse(localStorage.getItem('eco-hall-v1')||'{}').stars||{}}catch{}
+  const ev=Object.values(es).map(Number).filter(n=>n>0),ed=Math.min(12,ev.length),en=Math.min(36,ev.reduce((a,b)=>a+Math.min(3,b),0));
+  $('e-done').style.width=ed/12*100+'%';$('e-star').style.width=en/36*100+'%';$('e-done-t').textContent=ed+'/12';$('e-star-t').textContent=en+'/36';
 }
 let actx;function tick(f=660){try{actx??=new AudioContext();const o=actx.createOscillator(),g=actx.createGain();o.frequency.value=f;g.gain.setValueAtTime(.05,actx.currentTime);g.gain.exponentialRampToValueAtTime(.0001,actx.currentTime+.12);o.connect(g).connect(actx.destination);o.start();o.stop(actx.currentTime+.13);}catch{}}
 function mark(i){if(sel!==i)tick(560);sel=i;cards.forEach((c,j)=>c.classList.toggle('sel',j===i));}
