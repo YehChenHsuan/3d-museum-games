@@ -63,7 +63,7 @@ for(const [dev,quality] of runs){
         const top=(m)=>[...m].sort((a,b)=>b[1]-a[1]).slice(0,14).map(([k,v])=>k+' '+Math.round(v));
         return {total:Math.round(total),byTop:top(byTop),byGeo:top(byGeo)};
       });
-      if(process.env.SHOTS!=='0'&&((dev==='phone'&&quality==='low')||(dev==='laptop'&&quality==='high')))await page.screenshot({path:`${out}/${g.key}-${dev}-${quality}-${spots.length}.jpg`,type:'jpeg',quality:70});
+      if(process.env.SHOTS!=='0'&&((dev==='phone'&&quality==='low')||(dev==='laptop'&&quality==='high')))await page.screenshot({path:`${out}/${g.key}-${dev}-${quality}-${spots.length}.jpg`,type:'jpeg',quality:70,timeout:180e3}).catch(e=>console.log('screenshot skipped',e.message.slice(0,80)));
       spots.push({at:[x,z],...r});
     }
     const avg=k=>+(spots.reduce((a,s)=>a+(s[k]||0),0)/spots.length).toFixed(1);
