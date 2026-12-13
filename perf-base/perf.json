@@ -1,0 +1,1152 @@
+[
+ {
+  "device": "phone",
+  "quality": "auto",
+  "game": "grass",
+  "loadMs": 3887,
+  "compilesAtLoad": 20,
+  "avg": {
+   "msPerFrame": 679.1,
+   "jsAvg": 10.7,
+   "callsPerFrame": 153.3,
+   "trisPerFrame": 926766.6
+  },
+  "canvasEnd": "222x464",
+  "spots": [
+   {
+    "at": [
+     0,
+     13.6
+    ],
+    "frames": 5,
+    "msPerFrame": 1215.9,
+    "jsAvg": 10.9,
+    "jsP90": 12.9,
+    "callsPerFrame": 327,
+    "trisPerFrame": 1336515,
+    "compiles": 0,
+    "canvas": "370x774"
+   },
+   {
+    "at": [
+     2.6,
+     4.2
+    ],
+    "frames": 5,
+    "msPerFrame": 902.5,
+    "jsAvg": 7.78,
+    "jsP90": 9.7,
+    "callsPerFrame": 247,
+    "trisPerFrame": 1285846,
+    "compiles": 0,
+    "canvas": "370x774"
+   },
+   {
+    "at": [
+     -2.5,
+     -3.5
+    ],
+    "frames": 8,
+    "msPerFrame": 685.2,
+    "jsAvg": 6.71,
+    "jsP90": 8.4,
+    "callsPerFrame": 194,
+    "trisPerFrame": 1265348,
+    "compiles": 0,
+    "canvas": "370x774"
+   },
+   {
+    "at": [
+     1.3,
+     -19
+    ],
+    "frames": 7,
+    "msPerFrame": 805.1,
+    "jsAvg": 7.03,
+    "jsP90": 9.5,
+    "callsPerFrame": 117,
+    "trisPerFrame": 1099554,
+    "compiles": 0,
+    "canvas": "370x774"
+   },
+   {
+    "at": [
+     0,
+     -40
+    ],
+    "frames": 11,
+    "msPerFrame": 526,
+    "jsAvg": 7.9,
+    "jsP90": 8.3,
+    "callsPerFrame": 76,
+    "trisPerFrame": 510260,
+    "compiles": 0,
+    "canvas": "370x774"
+   },
+   {
+    "at": [
+     0,
+     -58
+    ],
+    "frames": 13,
+    "msPerFrame": 452.8,
+    "jsAvg": 6.52,
+    "jsP90": 9.4,
+    "callsPerFrame": 85,
+    "trisPerFrame": 501676,
+    "compiles": 0,
+    "canvas": "370x774"
+   },
+   {
+    "at": [
+     0,
+     -70
+    ],
+    "frames": 37,
+    "msPerFrame": 165.9,
+    "jsAvg": 28.24,
+    "jsP90": 7.9,
+    "callsPerFrame": 27,
+    "trisPerFrame": 488167,
+    "compiles": 0,
+    "canvas": "222x464"
+   }
+  ],
+  "errors": []
+ },
+ {
+  "device": "phone",
+  "quality": "auto",
+  "game": "zoo",
+  "loadMs": 2619,
+  "compilesAtLoad": 10,
+  "avg": {
+   "msPerFrame": 396.6,
+   "jsAvg": 14.8,
+   "callsPerFrame": 78,
+   "trisPerFrame": 502560
+  },
+  "canvasEnd": "222x464",
+  "spots": [
+   {
+    "at": [
+     0.7,
+     9.7
+    ],
+    "frames": 8,
+    "msPerFrame": 767.1,
+    "jsAvg": 3.91,
+    "jsP90": 7,
+    "callsPerFrame": 116,
+    "trisPerFrame": 650646,
+    "compiles": 0,
+    "canvas": "370x774"
+   },
+   {
+    "at": [
+     -30,
+     9.7
+    ],
+    "frames": 17,
+    "msPerFrame": 360.2,
+    "jsAvg": 3.8,
+    "jsP90": 6.2,
+    "callsPerFrame": 128,
+    "trisPerFrame": 652669,
+    "compiles": 0,
+    "canvas": "370x774"
+   },
+   {
+    "at": [
+     0,
+     9.7
+    ],
+    "frames": 19,
+    "msPerFrame": 295.6,
+    "jsAvg": 3.62,
+    "jsP90": 5.5,
+    "callsPerFrame": 113,
+    "trisPerFrame": 641175,
+    "compiles": 0,
+    "canvas": "370x774"
+   },
+   {
+    "at": [
+     30,
+     9.7
+    ],
+    "frames": 15,
+    "msPerFrame": 403.6,
+    "jsAvg": 56.49,
+    "jsP90": 5.7,
+    "callsPerFrame": 97,
+    "trisPerFrame": 619631,
+    "compiles": 0,
+    "canvas": "315x657"
+   },
+   {
+    "at": [
+     70,
+     9.7
+    ],
+    "frames": 22,
+    "msPerFrame": 269.7,
+    "jsAvg": 2.49,
+    "jsP90": 4.1,
+    "callsPerFrame": 33,
+    "trisPerFrame": 432367,
+    "compiles": 0,
+    "canvas": "315x657"
+   },
+   {
+    "at": [
+     120,
+     9.7
+    ],
+    "frames": 12,
+    "msPerFrame": 514.9,
+    "jsAvg": 2.68,
+    "jsP90": 4.8,
+    "callsPerFrame": 32,
+    "trisPerFrame": 376514,
+    "compiles": 0,
+    "canvas": "315x657"
+   },
+   {
+    "at": [
+     160,
+     9.7
+    ],
+    "frames": 34,
+    "msPerFrame": 165.3,
+    "jsAvg": 30.94,
+    "jsP90": 4.6,
+    "callsPerFrame": 27,
+    "trisPerFrame": 144918,
+    "compiles": 0,
+    "canvas": "222x464"
+   }
+  ],
+  "errors": []
+ },
+ {
+  "device": "phone",
+  "quality": "low",
+  "game": "grass",
+  "loadMs": 1900,
+  "compilesAtLoad": 20,
+  "avg": {
+   "msPerFrame": 605.4,
+   "jsAvg": 6.5,
+   "callsPerFrame": 153.7,
+   "trisPerFrame": 926818.1
+  },
+  "canvasEnd": "370x774",
+  "spots": [
+   {
+    "at": [
+     0,
+     13.6
+    ],
+    "frames": 10,
+    "msPerFrame": 628.2,
+    "jsAvg": 9.82,
+    "jsP90": 13.5,
+    "callsPerFrame": 326,
+    "trisPerFrame": 1336524,
+    "compiles": 0,
+    "canvas": "370x774"
+   },
+   {
+    "at": [
+     2.6,
+     4.2
+    ],
+    "frames": 11,
+    "msPerFrame": 478.7,
+    "jsAvg": 5.73,
+    "jsP90": 6.8,
+    "callsPerFrame": 247,
+    "trisPerFrame": 1285829,
+    "compiles": 0,
+    "canvas": "370x774"
+   },
+   {
+    "at": [
+     -2.5,
+     -3.5
+    ],
+    "frames": 6,
+    "msPerFrame": 1012.2,
+    "jsAvg": 6.85,
+    "jsP90": 8.3,
+    "callsPerFrame": 194,
+    "trisPerFrame": 1265348,
+    "compiles": 0,
+    "canvas": "370x774"
+   },
+   {
+    "at": [
+     1.3,
+     -19
+    ],
+    "frames": 7,
+    "msPerFrame": 815.8,
+    "jsAvg": 5.36,
+    "jsP90": 7.5,
+    "callsPerFrame": 117,
+    "trisPerFrame": 1099554,
+    "compiles": 0,
+    "canvas": "370x774"
+   },
+   {
+    "at": [
+     0,
+     -40
+    ],
+    "frames": 8,
+    "msPerFrame": 753.4,
+    "jsAvg": 5.44,
+    "jsP90": 7.6,
+    "callsPerFrame": 76,
+    "trisPerFrame": 510006,
+    "compiles": 0,
+    "canvas": "370x774"
+   },
+   {
+    "at": [
+     0,
+     -58
+    ],
+    "frames": 21,
+    "msPerFrame": 296.3,
+    "jsAvg": 7.52,
+    "jsP90": 9.4,
+    "callsPerFrame": 91,
+    "trisPerFrame": 502508,
+    "compiles": 0,
+    "canvas": "370x774"
+   },
+   {
+    "at": [
+     0,
+     -70
+    ],
+    "frames": 24,
+    "msPerFrame": 253.4,
+    "jsAvg": 5.12,
+    "jsP90": 7,
+    "callsPerFrame": 25,
+    "trisPerFrame": 487958,
+    "compiles": 0,
+    "canvas": "370x774"
+   }
+  ],
+  "errors": []
+ },
+ {
+  "device": "phone",
+  "quality": "low",
+  "game": "zoo",
+  "loadMs": 2040,
+  "compilesAtLoad": 10,
+  "avg": {
+   "msPerFrame": 401,
+   "jsAvg": 3.3,
+   "callsPerFrame": 78,
+   "trisPerFrame": 502361.9
+  },
+  "canvasEnd": "370x774",
+  "spots": [
+   {
+    "at": [
+     0.7,
+     9.7
+    ],
+    "frames": 9,
+    "msPerFrame": 636.3,
+    "jsAvg": 4.3,
+    "jsP90": 6.2,
+    "callsPerFrame": 116,
+    "trisPerFrame": 650523,
+    "compiles": 0,
+    "canvas": "370x774"
+   },
+   {
+    "at": [
+     -30,
+     9.7
+    ],
+    "frames": 19,
+    "msPerFrame": 320.9,
+    "jsAvg": 4.87,
+    "jsP90": 8.1,
+    "callsPerFrame": 129,
+    "trisPerFrame": 654471,
+    "compiles": 0,
+    "canvas": "370x774"
+   },
+   {
+    "at": [
+     0,
+     9.7
+    ],
+    "frames": 18,
+    "msPerFrame": 321.9,
+    "jsAvg": 3.76,
+    "jsP90": 5.4,
+    "callsPerFrame": 113,
+    "trisPerFrame": 640833,
+    "compiles": 0,
+    "canvas": "370x774"
+   },
+   {
+    "at": [
+     30,
+     9.7
+    ],
+    "frames": 10,
+    "msPerFrame": 584.8,
+    "jsAvg": 3.7,
+    "jsP90": 6.1,
+    "callsPerFrame": 97,
+    "trisPerFrame": 620075,
+    "compiles": 0,
+    "canvas": "370x774"
+   },
+   {
+    "at": [
+     70,
+     9.7
+    ],
+    "frames": 18,
+    "msPerFrame": 325.2,
+    "jsAvg": 2.01,
+    "jsP90": 2.3,
+    "callsPerFrame": 32,
+    "trisPerFrame": 429199,
+    "compiles": 0,
+    "canvas": "370x774"
+   },
+   {
+    "at": [
+     120,
+     9.7
+    ],
+    "frames": 17,
+    "msPerFrame": 350,
+    "jsAvg": 2.44,
+    "jsP90": 6,
+    "callsPerFrame": 32,
+    "trisPerFrame": 376514,
+    "compiles": 0,
+    "canvas": "370x774"
+   },
+   {
+    "at": [
+     160,
+     9.7
+    ],
+    "frames": 22,
+    "msPerFrame": 268.2,
+    "jsAvg": 2.16,
+    "jsP90": 2.6,
+    "callsPerFrame": 27,
+    "trisPerFrame": 144918,
+    "compiles": 0,
+    "canvas": "370x774"
+   }
+  ],
+  "errors": []
+ },
+ {
+  "device": "laptop",
+  "quality": "auto",
+  "game": "grass",
+  "loadMs": 2288,
+  "compilesAtLoad": 23,
+  "avg": {
+   "msPerFrame": 1273.1,
+   "jsAvg": 9.5,
+   "callsPerFrame": 195.6,
+   "trisPerFrame": 946888.9
+  },
+  "canvasEnd": "1152x648",
+  "spots": [
+   {
+    "at": [
+     0,
+     13.6
+    ],
+    "frames": 6,
+    "msPerFrame": 521,
+    "jsAvg": 8.22,
+    "jsP90": 12.7,
+    "callsPerFrame": 424,
+    "trisPerFrame": 1379995,
+    "compiles": 0,
+    "canvas": "1152x648"
+   },
+   {
+    "at": [
+     2.6,
+     4.2
+    ],
+    "frames": 2,
+    "msPerFrame": 48.4,
+    "jsAvg": 10.55,
+    "jsP90": 14.5,
+    "callsPerFrame": 277,
+    "trisPerFrame": 1312244,
+    "compiles": 0,
+    "canvas": "1152x648"
+   },
+   {
+    "at": [
+     -2.5,
+     -3.5
+    ],
+    "frames": 5,
+    "msPerFrame": 1174.4,
+    "jsAvg": 7.92,
+    "jsP90": 11.6,
+    "callsPerFrame": 212,
+    "trisPerFrame": 1268004,
+    "compiles": 0,
+    "canvas": "1152x648"
+   },
+   {
+    "at": [
+     1.3,
+     -19
+    ],
+    "frames": 2,
+    "msPerFrame": 583.6,
+    "jsAvg": 9.9,
+    "jsP90": 10,
+    "callsPerFrame": 132,
+    "trisPerFrame": 1103826,
+    "compiles": 0,
+    "canvas": "1152x648"
+   },
+   {
+    "at": [
+     0,
+     -40
+    ],
+    "frames": 3,
+    "msPerFrame": 2190.6,
+    "jsAvg": 8.13,
+    "jsP90": 9.8,
+    "callsPerFrame": 163,
+    "trisPerFrame": 561986,
+    "compiles": 0,
+    "canvas": "1152x648"
+   },
+   {
+    "at": [
+     0,
+     -58
+    ],
+    "frames": 2,
+    "msPerFrame": 4361,
+    "jsAvg": 14.6,
+    "jsP90": 20.5,
+    "callsPerFrame": 115,
+    "trisPerFrame": 506587,
+    "compiles": 0,
+    "canvas": "1152x648"
+   },
+   {
+    "at": [
+     0,
+     -70
+    ],
+    "frames": 2,
+    "msPerFrame": 33,
+    "jsAvg": 6.9,
+    "jsP90": 10.2,
+    "callsPerFrame": 46,
+    "trisPerFrame": 495580,
+    "compiles": 0,
+    "canvas": "1152x648"
+   }
+  ],
+  "errors": []
+ },
+ {
+  "device": "laptop",
+  "quality": "auto",
+  "game": "zoo",
+  "loadMs": 2263,
+  "compilesAtLoad": 10,
+  "avg": {
+   "msPerFrame": 1406.3,
+   "jsAvg": 5.6,
+   "callsPerFrame": 142.6,
+   "trisPerFrame": 667034
+  },
+  "canvasEnd": "1152x648",
+  "spots": [
+   {
+    "at": [
+     0.7,
+     9.7
+    ],
+    "frames": 5,
+    "msPerFrame": 1087.3,
+    "jsAvg": 6.22,
+    "jsP90": 12,
+    "callsPerFrame": 264,
+    "trisPerFrame": 870098,
+    "compiles": 0,
+    "canvas": "1152x648"
+   },
+   {
+    "at": [
+     -30,
+     9.7
+    ],
+    "frames": 3,
+    "msPerFrame": 1758.3,
+    "jsAvg": 5.33,
+    "jsP90": 6,
+    "callsPerFrame": 225,
+    "trisPerFrame": 781180,
+    "compiles": 0,
+    "canvas": "1152x648"
+   },
+   {
+    "at": [
+     0,
+     9.7
+    ],
+    "frames": 2,
+    "msPerFrame": 1771.5,
+    "jsAvg": 2.85,
+    "jsP90": 2.9,
+    "callsPerFrame": 195,
+    "trisPerFrame": 768924,
+    "compiles": 0,
+    "canvas": "1152x648"
+   },
+   {
+    "at": [
+     30,
+     9.7
+    ],
+    "frames": 4,
+    "msPerFrame": 1915.9,
+    "jsAvg": 4.83,
+    "jsP90": 7.4,
+    "callsPerFrame": 150,
+    "trisPerFrame": 805376,
+    "compiles": 0,
+    "canvas": "1152x648"
+   },
+   {
+    "at": [
+     70,
+     9.7
+    ],
+    "frames": 3,
+    "msPerFrame": 1727.5,
+    "jsAvg": 4.87,
+    "jsP90": 9,
+    "callsPerFrame": 65,
+    "trisPerFrame": 502944,
+    "compiles": 0,
+    "canvas": "1152x648"
+   },
+   {
+    "at": [
+     120,
+     9.7
+    ],
+    "frames": 4,
+    "msPerFrame": 1108,
+    "jsAvg": 8.35,
+    "jsP90": 22.7,
+    "callsPerFrame": 56,
+    "trisPerFrame": 474710,
+    "compiles": 0,
+    "canvas": "1152x648"
+   },
+   {
+    "at": [
+     160,
+     9.7
+    ],
+    "frames": 11,
+    "msPerFrame": 475.5,
+    "jsAvg": 6.51,
+    "jsP90": 6.5,
+    "callsPerFrame": 43,
+    "trisPerFrame": 466006,
+    "compiles": 0,
+    "canvas": "1152x648"
+   }
+  ],
+  "errors": []
+ },
+ {
+  "device": "laptop",
+  "quality": "medium",
+  "game": "grass",
+  "loadMs": 4450,
+  "compilesAtLoad": 24,
+  "avg": {
+   "msPerFrame": 26.5,
+   "jsAvg": 3183.6,
+   "callsPerFrame": 260.9,
+   "trisPerFrame": 932415.1
+  },
+  "canvasEnd": "1280x720",
+  "spots": [
+   {
+    "at": [
+     0,
+     13.6
+    ],
+    "frames": 15,
+    "msPerFrame": 185.6,
+    "jsAvg": 8.72,
+    "jsP90": 11.7,
+    "callsPerFrame": 645,
+    "trisPerFrame": 1900499,
+    "compiles": 0,
+    "canvas": "1280x720"
+   },
+   {
+    "at": [
+     2.6,
+     4.2
+    ],
+    "frames": 1,
+    "msPerFrame": null,
+    "jsAvg": 8.8,
+    "jsP90": 8.8,
+    "callsPerFrame": 277,
+    "trisPerFrame": 1312244,
+    "compiles": 0,
+    "canvas": "1280x720"
+   },
+   {
+    "at": [
+     -2.5,
+     -3.5
+    ],
+    "frames": 1,
+    "msPerFrame": null,
+    "jsAvg": 5.4,
+    "jsP90": 5.4,
+    "callsPerFrame": 212,
+    "trisPerFrame": 1268004,
+    "compiles": 0,
+    "canvas": "1280x720"
+   },
+   {
+    "at": [
+     1.3,
+     -19
+    ],
+    "frames": 0,
+    "msPerFrame": null,
+    "jsAvg": 0,
+    "jsP90": 0,
+    "callsPerFrame": 0,
+    "trisPerFrame": 0,
+    "compiles": 0,
+    "canvas": "1280x720"
+   },
+   {
+    "at": [
+     0,
+     -40
+    ],
+    "frames": 1,
+    "msPerFrame": null,
+    "jsAvg": 22256.1,
+    "jsP90": 22256.1,
+    "callsPerFrame": 577,
+    "trisPerFrame": 1539572,
+    "compiles": 2,
+    "canvas": "1280x720"
+   },
+   {
+    "at": [
+     0,
+     -58
+    ],
+    "frames": 1,
+    "msPerFrame": null,
+    "jsAvg": 6.4,
+    "jsP90": 6.4,
+    "callsPerFrame": 115,
+    "trisPerFrame": 506587,
+    "compiles": 0,
+    "canvas": "1280x720"
+   },
+   {
+    "at": [
+     0,
+     -70
+    ],
+    "frames": 0,
+    "msPerFrame": null,
+    "jsAvg": 0,
+    "jsP90": 0,
+    "callsPerFrame": 0,
+    "trisPerFrame": 0,
+    "compiles": 0,
+    "canvas": "1280x720"
+   }
+  ],
+  "errors": []
+ },
+ {
+  "device": "laptop",
+  "quality": "medium",
+  "game": "zoo",
+  "loadMs": 2856,
+  "compilesAtLoad": 11,
+  "avg": {
+   "msPerFrame": 1372,
+   "jsAvg": 8.2,
+   "callsPerFrame": 332.6,
+   "trisPerFrame": 1214583.4
+  },
+  "canvasEnd": "1280x720",
+  "spots": [
+   {
+    "at": [
+     0.7,
+     9.7
+    ],
+    "frames": 3,
+    "msPerFrame": 1637,
+    "jsAvg": 5.77,
+    "jsP90": 7.9,
+    "callsPerFrame": 420,
+    "trisPerFrame": 1322871,
+    "compiles": 0,
+    "canvas": "1280x720"
+   },
+   {
+    "at": [
+     -30,
+     9.7
+    ],
+    "frames": 2,
+    "msPerFrame": 1933.6,
+    "jsAvg": 7.4,
+    "jsP90": 10.8,
+    "callsPerFrame": 447,
+    "trisPerFrame": 1421964,
+    "compiles": 0,
+    "canvas": "1280x720"
+   },
+   {
+    "at": [
+     0,
+     9.7
+    ],
+    "frames": 1,
+    "msPerFrame": null,
+    "jsAvg": 3.3,
+    "jsP90": 3.3,
+    "callsPerFrame": 195,
+    "trisPerFrame": 768924,
+    "compiles": 0,
+    "canvas": "1280x720"
+   },
+   {
+    "at": [
+     30,
+     9.7
+    ],
+    "frames": 6,
+    "msPerFrame": 1115,
+    "jsAvg": 9.15,
+    "jsP90": 23.7,
+    "callsPerFrame": 389,
+    "trisPerFrame": 1489428,
+    "compiles": 0,
+    "canvas": "1280x720"
+   },
+   {
+    "at": [
+     70,
+     9.7
+    ],
+    "frames": 2,
+    "msPerFrame": 3793,
+    "jsAvg": 24,
+    "jsP90": 40.1,
+    "callsPerFrame": 304,
+    "trisPerFrame": 1186260,
+    "compiles": 0,
+    "canvas": "1280x720"
+   },
+   {
+    "at": [
+     120,
+     9.7
+    ],
+    "frames": 4,
+    "msPerFrame": 743.2,
+    "jsAvg": 4.58,
+    "jsP90": 8.4,
+    "callsPerFrame": 277,
+    "trisPerFrame": 1114306,
+    "compiles": 0,
+    "canvas": "1280x720"
+   },
+   {
+    "at": [
+     160,
+     9.7
+    ],
+    "frames": 7,
+    "msPerFrame": 382.3,
+    "jsAvg": 2.86,
+    "jsP90": 5.4,
+    "callsPerFrame": 296,
+    "trisPerFrame": 1198331,
+    "compiles": 0,
+    "canvas": "1280x720"
+   }
+  ],
+  "errors": []
+ },
+ {
+  "device": "laptop",
+  "quality": "high",
+  "game": "grass",
+  "loadMs": 6881,
+  "compilesAtLoad": 33,
+  "avg": {
+   "msPerFrame": 16.8,
+   "jsAvg": 4334,
+   "callsPerFrame": 522.9,
+   "trisPerFrame": 1597086.1
+  },
+  "canvasEnd": "1280x720",
+  "spots": [
+   {
+    "at": [
+     0,
+     13.6
+    ],
+    "frames": 10,
+    "msPerFrame": 117.6,
+    "jsAvg": 9.03,
+    "jsP90": 12.7,
+    "callsPerFrame": 852,
+    "trisPerFrame": 2355620,
+    "compiles": 0,
+    "canvas": "1280x720"
+   },
+   {
+    "at": [
+     2.6,
+     4.2
+    ],
+    "frames": 0,
+    "msPerFrame": null,
+    "jsAvg": 0,
+    "jsP90": 0,
+    "callsPerFrame": 0,
+    "trisPerFrame": 0,
+    "compiles": 0,
+    "canvas": "1280x720"
+   },
+   {
+    "at": [
+     -2.5,
+     -3.5
+    ],
+    "frames": 1,
+    "msPerFrame": null,
+    "jsAvg": 9.6,
+    "jsP90": 9.6,
+    "callsPerFrame": 640,
+    "trisPerFrame": 2245604,
+    "compiles": 0,
+    "canvas": "1280x720"
+   },
+   {
+    "at": [
+     1.3,
+     -19
+    ],
+    "frames": 1,
+    "msPerFrame": null,
+    "jsAvg": 9.6,
+    "jsP90": 9.6,
+    "callsPerFrame": 560,
+    "trisPerFrame": 2081426,
+    "compiles": 0,
+    "canvas": "1280x720"
+   },
+   {
+    "at": [
+     0,
+     -40
+    ],
+    "frames": 1,
+    "msPerFrame": null,
+    "jsAvg": 30263.5,
+    "jsP90": 30263.5,
+    "callsPerFrame": 591,
+    "trisPerFrame": 1539586,
+    "compiles": 2,
+    "canvas": "1280x720"
+   },
+   {
+    "at": [
+     0,
+     -58
+    ],
+    "frames": 1,
+    "msPerFrame": null,
+    "jsAvg": 27.2,
+    "jsP90": 27.2,
+    "callsPerFrame": 543,
+    "trisPerFrame": 1484187,
+    "compiles": 0,
+    "canvas": "1280x720"
+   },
+   {
+    "at": [
+     0,
+     -70
+    ],
+    "frames": 1,
+    "msPerFrame": null,
+    "jsAvg": 18.9,
+    "jsP90": 18.9,
+    "callsPerFrame": 474,
+    "trisPerFrame": 1473180,
+    "compiles": 0,
+    "canvas": "1280x720"
+   }
+  ],
+  "errors": []
+ },
+ {
+  "device": "laptop",
+  "quality": "high",
+  "game": "zoo",
+  "loadMs": 2948,
+  "compilesAtLoad": 20,
+  "avg": {
+   "msPerFrame": 1697.7,
+   "jsAvg": 11.2,
+   "callsPerFrame": 613.3,
+   "trisPerFrame": 1984119.4
+  },
+  "canvasEnd": "1280x720",
+  "spots": [
+   {
+    "at": [
+     0.7,
+     9.7
+    ],
+    "frames": 4,
+    "msPerFrame": 1095.2,
+    "jsAvg": 8.4,
+    "jsP90": 10.4,
+    "callsPerFrame": 747,
+    "trisPerFrame": 2228432,
+    "compiles": 0,
+    "canvas": "1280x720"
+   },
+   {
+    "at": [
+     -30,
+     9.7
+    ],
+    "frames": 2,
+    "msPerFrame": 2938.7,
+    "jsAvg": 7.15,
+    "jsP90": 8.7,
+    "callsPerFrame": 682,
+    "trisPerFrame": 2062762,
+    "compiles": 0,
+    "canvas": "1280x720"
+   },
+   {
+    "at": [
+     0,
+     9.7
+    ],
+    "frames": 3,
+    "msPerFrame": 1623.8,
+    "jsAvg": 13.17,
+    "jsP90": 15.2,
+    "callsPerFrame": 652,
+    "trisPerFrame": 2050506,
+    "compiles": 0,
+    "canvas": "1280x720"
+   },
+   {
+    "at": [
+     30,
+     9.7
+    ],
+    "frames": 3,
+    "msPerFrame": 1442,
+    "jsAvg": 8.63,
+    "jsP90": 9.7,
+    "callsPerFrame": 642,
+    "trisPerFrame": 2173382,
+    "compiles": 0,
+    "canvas": "1280x720"
+   },
+   {
+    "at": [
+     70,
+     9.7
+    ],
+    "frames": 2,
+    "msPerFrame": 2966.1,
+    "jsAvg": 19.65,
+    "jsP90": 32.8,
+    "callsPerFrame": 558,
+    "trisPerFrame": 1871062,
+    "compiles": 0,
+    "canvas": "1280x720"
+   },
+   {
+    "at": [
+     120,
+     9.7
+    ],
+    "frames": 2,
+    "msPerFrame": 330.1,
+    "jsAvg": 7.75,
+    "jsP90": 10.8,
+    "callsPerFrame": 512,
+    "trisPerFrame": 1755104,
+    "compiles": 0,
+    "canvas": "1280x720"
+   },
+   {
+    "at": [
+     160,
+     9.7
+    ],
+    "frames": 3,
+    "msPerFrame": 1488.3,
+    "jsAvg": 13.73,
+    "jsP90": 33,
+    "callsPerFrame": 500,
+    "trisPerFrame": 1747588,
+    "compiles": 0,
+    "canvas": "1280x720"
+   }
+  ],
+  "errors": []
+ }
+]
