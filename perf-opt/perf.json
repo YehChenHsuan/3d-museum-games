@@ -1,0 +1,2112 @@
+[
+ {
+  "device": "phone",
+  "quality": "auto",
+  "game": "grass",
+  "loadMs": 3172,
+  "compilesAtLoad": 17,
+  "avg": {
+   "msPerFrame": 406.3,
+   "jsAvg": 19,
+   "callsPerFrame": 186,
+   "trisPerFrame": 443878.4
+  },
+  "canvasEnd": "222x464",
+  "spots": [
+   {
+    "at": [
+     0,
+     13.6
+    ],
+    "frames": 6,
+    "msPerFrame": 883.7,
+    "jsAvg": 5.62,
+    "jsP90": 8.9,
+    "callsPerFrame": 265,
+    "trisPerFrame": 763636,
+    "compiles": 0,
+    "canvas": "370x774",
+    "breakdown": {
+     "total": 1033990,
+     "byTop": [
+      "5:Group(57) 182446",
+      "67:Group(70) 179422",
+      "42:Mesh(0) 62320",
+      "43:Mesh(0) 61040",
+      "44:Mesh(0) 56720",
+      "88:Group(2) 53208",
+      "87:Group(4) 28568",
+      "26:Mesh(0) 21600",
+      "86:Group(11) 21560",
+      "31:Mesh(0) 20544",
+      "23:Mesh(0) 20064",
+      "52:Group(2) 19218",
+      "27:Mesh(0) 17664",
+      "22:Mesh(0) 17376"
+     ],
+     "byGeo": [
+      "BufferGeometry 710528",
+      "SphereGeometry{\"radius\":1,\"widthSegments\":32,\"heightSegments\":22,\"phiStart 131712",
+      "IcosahedronGeometry{\"radius\":1,\"detail\":1} x779 62320",
+      "IcosahedronGeometry{\"radius\":1,\"detail\":1} x763 61040",
+      "IcosahedronGeometry{\"radius\":1,\"detail\":1} x709 56720",
+      "SphereGeometry{\"radius\":1,\"widthSegments\":40,\"heightSegments\":24,\"phiStart 7520",
+      "SphereGeometry{\"radius\":1,\"widthSegments\":13,\"heightSegments\":9,\"phiStart\" 2912",
+      "SphereGeometry{\"radius\":45,\"widthSegments\":32,\"heightSegments\":16,\"phiStar 960",
+      "RingGeometry{\"innerRadius\":0.02,\"outerRadius\":0.06,\"thetaSegments\":16,\"p 192",
+      "ShapeGeometry{\"shapes\":{\"metadata\":{\"version\":4.7,\"type\":\"Curve\",\"generat 68",
+      "PlaneGeometry{\"width\":1.2,\"height\":2.15,\"widthSegments\":1,\"heightSegments 12",
+      "PlaneGeometry{\"width\":1.4,\"height\":1.6,\"widthSegments\":1,\"heightSegments\" 4",
+      "PlaneGeometry{\"width\":1.55,\"height\":3,\"widthSegments\":1,\"heightSegments\": 2"
+     ]
+    }
+   },
+   {
+    "at": [
+     2.6,
+     4.2
+    ],
+    "frames": 13,
+    "msPerFrame": 449.7,
+    "jsAvg": 4.9,
+    "jsP90": 6.6,
+    "callsPerFrame": 293,
+    "trisPerFrame": 686717,
+    "compiles": 0,
+    "canvas": "370x774",
+    "breakdown": {
+     "total": 1042750,
+     "byTop": [
+      "5:Group(57) 182446",
+      "67:Group(70) 179422",
+      "42:Mesh(0) 62320",
+      "43:Mesh(0) 61040",
+      "44:Mesh(0) 56720",
+      "88:Group(2) 53208",
+      "87:Group(4) 28568",
+      "26:Mesh(0) 21600",
+      "86:Group(11) 21560",
+      "31:Mesh(0) 20544",
+      "23:Mesh(0) 20064",
+      "52:Group(2) 19218",
+      "27:Mesh(0) 17664",
+      "22:Mesh(0) 17376"
+     ],
+     "byGeo": [
+      "BufferGeometry 718040",
+      "SphereGeometry{\"radius\":1,\"widthSegments\":32,\"heightSegments\":22,\"phiStart 131712",
+      "IcosahedronGeometry{\"radius\":1,\"detail\":1} x779 62320",
+      "IcosahedronGeometry{\"radius\":1,\"detail\":1} x763 61040",
+      "IcosahedronGeometry{\"radius\":1,\"detail\":1} x709 56720",
+      "SphereGeometry{\"radius\":1,\"widthSegments\":40,\"heightSegments\":24,\"phiStart 7520",
+      "SphereGeometry{\"radius\":1,\"widthSegments\":13,\"heightSegments\":9,\"phiStart\" 4160",
+      "SphereGeometry{\"radius\":45,\"widthSegments\":32,\"heightSegments\":16,\"phiStar 960",
+      "RingGeometry{\"innerRadius\":0.02,\"outerRadius\":0.06,\"thetaSegments\":16,\"p 192",
+      "ShapeGeometry{\"shapes\":{\"metadata\":{\"version\":4.7,\"type\":\"Curve\",\"generat 68",
+      "PlaneGeometry{\"width\":1.2,\"height\":2.15,\"widthSegments\":1,\"heightSegments 12",
+      "PlaneGeometry{\"width\":1.4,\"height\":1.6,\"widthSegments\":1,\"heightSegments\" 4",
+      "PlaneGeometry{\"width\":1.55,\"height\":3,\"widthSegments\":1,\"heightSegments\": 2"
+     ]
+    }
+   },
+   {
+    "at": [
+     -2.5,
+     -3.5
+    ],
+    "frames": 11,
+    "msPerFrame": 517.1,
+    "jsAvg": 53.65,
+    "jsP90": 9.4,
+    "callsPerFrame": 236,
+    "trisPerFrame": 640397,
+    "compiles": 0,
+    "canvas": "315x657",
+    "breakdown": {
+     "total": 1048574,
+     "byTop": [
+      "5:Group(57) 182446",
+      "67:Group(70) 179422",
+      "42:Mesh(0) 62320",
+      "43:Mesh(0) 61040",
+      "44:Mesh(0) 56720",
+      "88:Group(2) 53208",
+      "87:Group(4) 28568",
+      "26:Mesh(0) 21600",
+      "86:Group(11) 21560",
+      "31:Mesh(0) 20544",
+      "23:Mesh(0) 20064",
+      "52:Group(2) 19218",
+      "27:Mesh(0) 17664",
+      "22:Mesh(0) 17376"
+     ],
+     "byGeo": [
+      "BufferGeometry 723864",
+      "SphereGeometry{\"radius\":1,\"widthSegments\":32,\"heightSegments\":22,\"phiStart 131712",
+      "IcosahedronGeometry{\"radius\":1,\"detail\":1} x779 62320",
+      "IcosahedronGeometry{\"radius\":1,\"detail\":1} x763 61040",
+      "IcosahedronGeometry{\"radius\":1,\"detail\":1} x709 56720",
+      "SphereGeometry{\"radius\":1,\"widthSegments\":40,\"heightSegments\":24,\"phiStart 7520",
+      "SphereGeometry{\"radius\":1,\"widthSegments\":13,\"heightSegments\":9,\"phiStart\" 4160",
+      "SphereGeometry{\"radius\":45,\"widthSegments\":32,\"heightSegments\":16,\"phiStar 960",
+      "RingGeometry{\"innerRadius\":0.02,\"outerRadius\":0.06,\"thetaSegments\":16,\"p 192",
+      "ShapeGeometry{\"shapes\":{\"metadata\":{\"version\":4.7,\"type\":\"Curve\",\"generat 68",
+      "PlaneGeometry{\"width\":1.2,\"height\":2.15,\"widthSegments\":1,\"heightSegments 12",
+      "PlaneGeometry{\"width\":1.4,\"height\":1.6,\"widthSegments\":1,\"heightSegments\" 4",
+      "PlaneGeometry{\"width\":1.55,\"height\":3,\"widthSegments\":1,\"heightSegments\": 2"
+     ]
+    }
+   },
+   {
+    "at": [
+     1.3,
+     -19
+    ],
+    "frames": 9,
+    "msPerFrame": 570.6,
+    "jsAvg": 5.74,
+    "jsP90": 9.4,
+    "callsPerFrame": 194,
+    "trisPerFrame": 528338,
+    "compiles": 0,
+    "canvas": "315x657",
+    "breakdown": {
+     "total": 1040062,
+     "byTop": [
+      "5:Group(57) 182446",
+      "67:Group(70) 179422",
+      "42:Mesh(0) 62320",
+      "43:Mesh(0) 61040",
+      "44:Mesh(0) 56720",
+      "88:Group(2) 53208",
+      "87:Group(4) 28568",
+      "26:Mesh(0) 21600",
+      "86:Group(11) 21560",
+      "31:Mesh(0) 20544",
+      "23:Mesh(0) 20064",
+      "52:Group(2) 19218",
+      "27:Mesh(0) 17664",
+      "22:Mesh(0) 17376"
+     ],
+     "byGeo": [
+      "BufferGeometry 715352",
+      "SphereGeometry{\"radius\":1,\"widthSegments\":32,\"heightSegments\":22,\"phiStart 131712",
+      "IcosahedronGeometry{\"radius\":1,\"detail\":1} x779 62320",
+      "IcosahedronGeometry{\"radius\":1,\"detail\":1} x763 61040",
+      "IcosahedronGeometry{\"radius\":1,\"detail\":1} x709 56720",
+      "SphereGeometry{\"radius\":1,\"widthSegments\":40,\"heightSegments\":24,\"phiStart 7520",
+      "SphereGeometry{\"radius\":1,\"widthSegments\":13,\"heightSegments\":9,\"phiStart\" 4160",
+      "SphereGeometry{\"radius\":45,\"widthSegments\":32,\"heightSegments\":16,\"phiStar 960",
+      "RingGeometry{\"innerRadius\":0.02,\"outerRadius\":0.06,\"thetaSegments\":16,\"p 192",
+      "ShapeGeometry{\"shapes\":{\"metadata\":{\"version\":4.7,\"type\":\"Curve\",\"generat 68",
+      "PlaneGeometry{\"width\":1.2,\"height\":2.15,\"widthSegments\":1,\"heightSegments 12",
+      "PlaneGeometry{\"width\":1.4,\"height\":1.6,\"widthSegments\":1,\"heightSegments\" 4",
+      "PlaneGeometry{\"width\":1.55,\"height\":3,\"widthSegments\":1,\"heightSegments\": 2"
+     ]
+    }
+   },
+   {
+    "at": [
+     0,
+     -40
+    ],
+    "frames": 22,
+    "msPerFrame": 267.2,
+    "jsAvg": 55.16,
+    "jsP90": 9,
+    "callsPerFrame": 136,
+    "trisPerFrame": 271316,
+    "compiles": 2,
+    "canvas": "315x657",
+    "breakdown": {
+     "total": 1043436,
+     "byTop": [
+      "5:Group(57) 182446",
+      "67:Group(70) 179422",
+      "42:Mesh(0) 62320",
+      "43:Mesh(0) 61040",
+      "44:Mesh(0) 56720",
+      "88:Group(2) 53208",
+      "87:Group(4) 28568",
+      "26:Mesh(0) 21600",
+      "86:Group(11) 21560",
+      "31:Mesh(0) 20544",
+      "23:Mesh(0) 20064",
+      "52:Group(2) 19218",
+      "27:Mesh(0) 17664",
+      "22:Mesh(0) 17376"
+     ],
+     "byGeo": [
+      "BufferGeometry 722886",
+      "SphereGeometry{\"radius\":1,\"widthSegments\":32,\"heightSegments\":22,\"phiStart 131712",
+      "IcosahedronGeometry{\"radius\":1,\"detail\":1} x779 62320",
+      "IcosahedronGeometry{\"radius\":1,\"detail\":1} x763 61040",
+      "IcosahedronGeometry{\"radius\":1,\"detail\":1} x709 56720",
+      "SphereGeometry{\"radius\":1,\"widthSegments\":40,\"heightSegments\":24,\"phiStart 7520",
+      "SphereGeometry{\"radius\":45,\"widthSegments\":32,\"heightSegments\":16,\"phiStar 960",
+      "RingGeometry{\"innerRadius\":0.02,\"outerRadius\":0.06,\"thetaSegments\":16,\"p 192",
+      "ShapeGeometry{\"shapes\":{\"metadata\":{\"version\":4.7,\"type\":\"Curve\",\"generat 68",
+      "PlaneGeometry{\"width\":1.2,\"height\":2.15,\"widthSegments\":1,\"heightSegments 12",
+      "PlaneGeometry{\"width\":1.4,\"height\":1.6,\"widthSegments\":1,\"heightSegments\" 4",
+      "PlaneGeometry{\"width\":1.55,\"height\":3,\"widthSegments\":1,\"heightSegments\": 2"
+     ]
+    }
+   },
+   {
+    "at": [
+     0,
+     -58
+    ],
+    "frames": 54,
+    "msPerFrame": 112.4,
+    "jsAvg": 6.46,
+    "jsP90": 4.9,
+    "callsPerFrame": 136,
+    "trisPerFrame": 155187,
+    "compiles": 0,
+    "canvas": "222x464",
+    "breakdown": {
+     "total": 1050939,
+     "byTop": [
+      "5:Group(57) 182446",
+      "67:Group(70) 179422",
+      "42:Mesh(0) 62320",
+      "43:Mesh(0) 61040",
+      "44:Mesh(0) 56720",
+      "88:Group(2) 53208",
+      "87:Group(4) 28568",
+      "26:Mesh(0) 21600",
+      "86:Group(11) 21560",
+      "31:Mesh(0) 20544",
+      "23:Mesh(0) 20064",
+      "52:Group(2) 19218",
+      "27:Mesh(0) 17664",
+      "22:Mesh(0) 17376"
+     ],
+     "byGeo": [
+      "BufferGeometry 730389",
+      "SphereGeometry{\"radius\":1,\"widthSegments\":32,\"heightSegments\":22,\"phiStart 131712",
+      "IcosahedronGeometry{\"radius\":1,\"detail\":1} x779 62320",
+      "IcosahedronGeometry{\"radius\":1,\"detail\":1} x763 61040",
+      "IcosahedronGeometry{\"radius\":1,\"detail\":1} x709 56720",
+      "SphereGeometry{\"radius\":1,\"widthSegments\":40,\"heightSegments\":24,\"phiStart 7520",
+      "SphereGeometry{\"radius\":45,\"widthSegments\":32,\"heightSegments\":16,\"phiStar 960",
+      "RingGeometry{\"innerRadius\":0.02,\"outerRadius\":0.06,\"thetaSegments\":16,\"p 192",
+      "ShapeGeometry{\"shapes\":{\"metadata\":{\"version\":4.7,\"type\":\"Curve\",\"generat 68",
+      "PlaneGeometry{\"width\":1.2,\"height\":2.15,\"widthSegments\":1,\"heightSegments 12",
+      "PlaneGeometry{\"width\":1.4,\"height\":1.6,\"widthSegments\":1,\"heightSegments\" 4",
+      "PlaneGeometry{\"width\":1.55,\"height\":3,\"widthSegments\":1,\"heightSegments\": 2"
+     ]
+    }
+   },
+   {
+    "at": [
+     0,
+     -70
+    ],
+    "frames": 137,
+    "msPerFrame": 43.7,
+    "jsAvg": 1.24,
+    "jsP90": 1.6,
+    "callsPerFrame": 42,
+    "trisPerFrame": 61558,
+    "compiles": 0,
+    "canvas": "222x464",
+    "breakdown": {
+     "total": 1045317,
+     "byTop": [
+      "5:Group(57) 182446",
+      "67:Group(70) 179422",
+      "42:Mesh(0) 62320",
+      "43:Mesh(0) 61040",
+      "44:Mesh(0) 56720",
+      "88:Group(2) 53208",
+      "87:Group(4) 28568",
+      "26:Mesh(0) 21600",
+      "86:Group(11) 21560",
+      "31:Mesh(0) 20544",
+      "23:Mesh(0) 20064",
+      "52:Group(2) 19218",
+      "27:Mesh(0) 17664",
+      "22:Mesh(0) 17376"
+     ],
+     "byGeo": [
+      "BufferGeometry 724767",
+      "SphereGeometry{\"radius\":1,\"widthSegments\":32,\"heightSegments\":22,\"phiStart 131712",
+      "IcosahedronGeometry{\"radius\":1,\"detail\":1} x779 62320",
+      "IcosahedronGeometry{\"radius\":1,\"detail\":1} x763 61040",
+      "IcosahedronGeometry{\"radius\":1,\"detail\":1} x709 56720",
+      "SphereGeometry{\"radius\":1,\"widthSegments\":40,\"heightSegments\":24,\"phiStart 7520",
+      "SphereGeometry{\"radius\":45,\"widthSegments\":32,\"heightSegments\":16,\"phiStar 960",
+      "RingGeometry{\"innerRadius\":0.02,\"outerRadius\":0.06,\"thetaSegments\":16,\"p 192",
+      "ShapeGeometry{\"shapes\":{\"metadata\":{\"version\":4.7,\"type\":\"Curve\",\"generat 68",
+      "PlaneGeometry{\"width\":1.2,\"height\":2.15,\"widthSegments\":1,\"heightSegments 12",
+      "PlaneGeometry{\"width\":1.4,\"height\":1.6,\"widthSegments\":1,\"heightSegments\" 4",
+      "PlaneGeometry{\"width\":1.55,\"height\":3,\"widthSegments\":1,\"heightSegments\": 2"
+     ]
+    }
+   }
+  ],
+  "errors": []
+ },
+ {
+  "device": "phone",
+  "quality": "auto",
+  "game": "zoo",
+  "loadMs": 2075,
+  "compilesAtLoad": 10,
+  "avg": {
+   "msPerFrame": 200.7,
+   "jsAvg": 4.7,
+   "callsPerFrame": 104.7,
+   "trisPerFrame": 162617.4
+  },
+  "canvasEnd": "222x464",
+  "spots": [
+   {
+    "at": [
+     0.7,
+     9.7
+    ],
+    "frames": 15,
+    "msPerFrame": 427.2,
+    "jsAvg": 3.81,
+    "jsP90": 6.5,
+    "callsPerFrame": 144,
+    "trisPerFrame": 221586,
+    "compiles": 0,
+    "canvas": "370x774",
+    "breakdown": {
+     "total": 916864,
+     "byTop": [
+      "8:Group(197) 239624",
+      "63:Group(127) 160404",
+      "46:Group(100) 138408",
+      "33:Mesh(0) 44800",
+      "39:Group(2) 26322",
+      "40:Group(2) 26322",
+      "41:Group(2) 26322",
+      "42:Group(2) 26322",
+      "34:Group(2) 23422",
+      "35:Group(2) 23422",
+      "36:Group(2) 23422",
+      "37:Group(2) 23422",
+      "38:Group(2) 23422",
+      "43:Group(2) 22598"
+     ],
+     "byGeo": [
+      "BufferGeometry 863564",
+      "BufferGeometry x6400 44800",
+      "SphereGeometry{\"radius\":1,\"widthSegments\":40,\"heightSegments\":25,\"phiStart 1920",
+      "SphereGeometry{\"radius\":390,\"widthSegments\":40,\"heightSegments\":24,\"phiSta 1840",
+      "TorusGeometry{\"radius\":0.36915448432788256,\"tube\":0.014,\"radialSegments\": 224",
+      "TorusGeometry{\"radius\":0.481586619403679,\"tube\":0.014,\"radialSegments\":4, 224",
+      "TorusGeometry{\"radius\":0.5196236268943176,\"tube\":0.014,\"radialSegments\":4 224",
+      "TorusGeometry{\"radius\":0.27066003060666843,\"tube\":0.014,\"radialSegments\": 224",
+      "TorusGeometry{\"radius\":0.2617269366327673,\"tube\":0.014,\"radialSegments\":4 224",
+      "TorusGeometry{\"radius\":0.30599162720376627,\"tube\":0.014,\"radialSegments\": 224",
+      "TorusGeometry{\"radius\":0.5291026235418395,\"tube\":0.014,\"radialSegments\":4 224",
+      "TorusGeometry{\"radius\":0.336214450346306,\"tube\":0.014,\"radialSegments\":4, 224",
+      "TorusGeometry{\"radius\":0.5357986013987102,\"tube\":0.014,\"radialSegments\":4 224",
+      "TorusGeometry{\"radius\":0.3216620262386277,\"tube\":0.014,\"radialSegments\":4 224"
+     ]
+    }
+   },
+   {
+    "at": [
+     -30,
+     9.7
+    ],
+    "frames": 21,
+    "msPerFrame": 281.5,
+    "jsAvg": 3.96,
+    "jsP90": 6.1,
+    "callsPerFrame": 168,
+    "trisPerFrame": 236465,
+    "compiles": 0,
+    "canvas": "315x657",
+    "breakdown": {
+     "total": 881064,
+     "byTop": [
+      "8:Group(197) 239624",
+      "63:Group(127) 160404",
+      "46:Group(100) 138408",
+      "33:Mesh(0) 44800",
+      "39:Group(2) 26322",
+      "40:Group(2) 26322",
+      "41:Group(2) 26322",
+      "42:Group(2) 26322",
+      "34:Group(2) 23422",
+      "35:Group(2) 23422",
+      "36:Group(2) 23422",
+      "37:Group(2) 23422",
+      "38:Group(2) 23422",
+      "43:Group(2) 22598"
+     ],
+     "byGeo": [
+      "BufferGeometry 829684",
+      "BufferGeometry x6400 44800",
+      "SphereGeometry{\"radius\":390,\"widthSegments\":40,\"heightSegments\":24,\"phiSta 1840",
+      "TorusGeometry{\"radius\":0.36915448432788256,\"tube\":0.014,\"radialSegments\": 224",
+      "TorusGeometry{\"radius\":0.481586619403679,\"tube\":0.014,\"radialSegments\":4, 224",
+      "TorusGeometry{\"radius\":0.5196236268943176,\"tube\":0.014,\"radialSegments\":4 224",
+      "TorusGeometry{\"radius\":0.27066003060666843,\"tube\":0.014,\"radialSegments\": 224",
+      "TorusGeometry{\"radius\":0.2617269366327673,\"tube\":0.014,\"radialSegments\":4 224",
+      "TorusGeometry{\"radius\":0.30599162720376627,\"tube\":0.014,\"radialSegments\": 224",
+      "TorusGeometry{\"radius\":0.5291026235418395,\"tube\":0.014,\"radialSegments\":4 224",
+      "TorusGeometry{\"radius\":0.336214450346306,\"tube\":0.014,\"radialSegments\":4, 224",
+      "TorusGeometry{\"radius\":0.5357986013987102,\"tube\":0.014,\"radialSegments\":4 224",
+      "TorusGeometry{\"radius\":0.3216620262386277,\"tube\":0.014,\"radialSegments\":4 224",
+      "TorusGeometry{\"radius\":0.25246840024134143,\"tube\":0.014,\"radialSegments\": 224"
+     ]
+    }
+   },
+   {
+    "at": [
+     0,
+     9.7
+    ],
+    "frames": 33,
+    "msPerFrame": 181.7,
+    "jsAvg": 15.64,
+    "jsP90": 7.4,
+    "callsPerFrame": 143,
+    "trisPerFrame": 199330,
+    "compiles": 0,
+    "canvas": "222x464",
+    "breakdown": {
+     "total": 881064,
+     "byTop": [
+      "8:Group(197) 239624",
+      "63:Group(127) 160404",
+      "46:Group(100) 138408",
+      "33:Mesh(0) 44800",
+      "39:Group(2) 26322",
+      "40:Group(2) 26322",
+      "41:Group(2) 26322",
+      "42:Group(2) 26322",
+      "34:Group(2) 23422",
+      "35:Group(2) 23422",
+      "36:Group(2) 23422",
+      "37:Group(2) 23422",
+      "38:Group(2) 23422",
+      "43:Group(2) 22598"
+     ],
+     "byGeo": [
+      "BufferGeometry 829684",
+      "BufferGeometry x6400 44800",
+      "SphereGeometry{\"radius\":390,\"widthSegments\":40,\"heightSegments\":24,\"phiSta 1840",
+      "TorusGeometry{\"radius\":0.36915448432788256,\"tube\":0.014,\"radialSegments\": 224",
+      "TorusGeometry{\"radius\":0.481586619403679,\"tube\":0.014,\"radialSegments\":4, 224",
+      "TorusGeometry{\"radius\":0.5196236268943176,\"tube\":0.014,\"radialSegments\":4 224",
+      "TorusGeometry{\"radius\":0.27066003060666843,\"tube\":0.014,\"radialSegments\": 224",
+      "TorusGeometry{\"radius\":0.2617269366327673,\"tube\":0.014,\"radialSegments\":4 224",
+      "TorusGeometry{\"radius\":0.30599162720376627,\"tube\":0.014,\"radialSegments\": 224",
+      "TorusGeometry{\"radius\":0.5291026235418395,\"tube\":0.014,\"radialSegments\":4 224",
+      "TorusGeometry{\"radius\":0.336214450346306,\"tube\":0.014,\"radialSegments\":4, 224",
+      "TorusGeometry{\"radius\":0.5357986013987102,\"tube\":0.014,\"radialSegments\":4 224",
+      "TorusGeometry{\"radius\":0.3216620262386277,\"tube\":0.014,\"radialSegments\":4 224",
+      "TorusGeometry{\"radius\":0.25246840024134143,\"tube\":0.014,\"radialSegments\": 224"
+     ]
+    }
+   },
+   {
+    "at": [
+     30,
+     9.7
+    ],
+    "frames": 34,
+    "msPerFrame": 174.1,
+    "jsAvg": 3.6,
+    "jsP90": 5.1,
+    "callsPerFrame": 127,
+    "trisPerFrame": 213919,
+    "compiles": 0,
+    "canvas": "222x464",
+    "breakdown": {
+     "total": 939984,
+     "byTop": [
+      "8:Group(197) 239624",
+      "63:Group(127) 160404",
+      "46:Group(100) 138408",
+      "33:Mesh(0) 44800",
+      "39:Group(2) 26322",
+      "40:Group(2) 26322",
+      "41:Group(2) 26322",
+      "42:Group(2) 26322",
+      "34:Group(2) 23422",
+      "35:Group(2) 23422",
+      "36:Group(2) 23422",
+      "37:Group(2) 23422",
+      "38:Group(2) 23422",
+      "43:Group(2) 22598"
+     ],
+     "byGeo": [
+      "BufferGeometry 888604",
+      "BufferGeometry x6400 44800",
+      "SphereGeometry{\"radius\":390,\"widthSegments\":40,\"heightSegments\":24,\"phiSta 1840",
+      "TorusGeometry{\"radius\":0.36915448432788256,\"tube\":0.014,\"radialSegments\": 224",
+      "TorusGeometry{\"radius\":0.481586619403679,\"tube\":0.014,\"radialSegments\":4, 224",
+      "TorusGeometry{\"radius\":0.5196236268943176,\"tube\":0.014,\"radialSegments\":4 224",
+      "TorusGeometry{\"radius\":0.27066003060666843,\"tube\":0.014,\"radialSegments\": 224",
+      "TorusGeometry{\"radius\":0.2617269366327673,\"tube\":0.014,\"radialSegments\":4 224",
+      "TorusGeometry{\"radius\":0.30599162720376627,\"tube\":0.014,\"radialSegments\": 224",
+      "TorusGeometry{\"radius\":0.5291026235418395,\"tube\":0.014,\"radialSegments\":4 224",
+      "TorusGeometry{\"radius\":0.336214450346306,\"tube\":0.014,\"radialSegments\":4, 224",
+      "TorusGeometry{\"radius\":0.5357986013987102,\"tube\":0.014,\"radialSegments\":4 224",
+      "TorusGeometry{\"radius\":0.3216620262386277,\"tube\":0.014,\"radialSegments\":4 224",
+      "TorusGeometry{\"radius\":0.25246840024134143,\"tube\":0.014,\"radialSegments\": 224"
+     ]
+    }
+   },
+   {
+    "at": [
+     70,
+     9.7
+    ],
+    "frames": 31,
+    "msPerFrame": 191.5,
+    "jsAvg": 2.42,
+    "jsP90": 3.9,
+    "callsPerFrame": 80,
+    "trisPerFrame": 158430,
+    "compiles": 0,
+    "canvas": "222x464",
+    "breakdown": {
+     "total": 1060024,
+     "byTop": [
+      "8:Group(197) 239624",
+      "63:Group(127) 160404",
+      "46:Group(100) 138408",
+      "33:Mesh(0) 44800",
+      "39:Group(2) 26322",
+      "40:Group(2) 26322",
+      "41:Group(2) 26322",
+      "42:Group(2) 26322",
+      "73:Group(1) 25760",
+      "34:Group(2) 23422",
+      "35:Group(2) 23422",
+      "36:Group(2) 23422",
+      "37:Group(2) 23422",
+      "38:Group(2) 23422"
+     ],
+     "byGeo": [
+      "BufferGeometry 1008644",
+      "BufferGeometry x6400 44800",
+      "SphereGeometry{\"radius\":390,\"widthSegments\":40,\"heightSegments\":24,\"phiSta 1840",
+      "TorusGeometry{\"radius\":0.36915448432788256,\"tube\":0.014,\"radialSegments\": 224",
+      "TorusGeometry{\"radius\":0.481586619403679,\"tube\":0.014,\"radialSegments\":4, 224",
+      "TorusGeometry{\"radius\":0.5196236268943176,\"tube\":0.014,\"radialSegments\":4 224",
+      "TorusGeometry{\"radius\":0.27066003060666843,\"tube\":0.014,\"radialSegments\": 224",
+      "TorusGeometry{\"radius\":0.2617269366327673,\"tube\":0.014,\"radialSegments\":4 224",
+      "TorusGeometry{\"radius\":0.30599162720376627,\"tube\":0.014,\"radialSegments\": 224",
+      "TorusGeometry{\"radius\":0.5291026235418395,\"tube\":0.014,\"radialSegments\":4 224",
+      "TorusGeometry{\"radius\":0.336214450346306,\"tube\":0.014,\"radialSegments\":4, 224",
+      "TorusGeometry{\"radius\":0.5357986013987102,\"tube\":0.014,\"radialSegments\":4 224",
+      "TorusGeometry{\"radius\":0.3216620262386277,\"tube\":0.014,\"radialSegments\":4 224",
+      "TorusGeometry{\"radius\":0.25246840024134143,\"tube\":0.014,\"radialSegments\": 224"
+     ]
+    }
+   },
+   {
+    "at": [
+     120,
+     9.7
+    ],
+    "frames": 60,
+    "msPerFrame": 99.7,
+    "jsAvg": 2.14,
+    "jsP90": 4.2,
+    "callsPerFrame": 45,
+    "trisPerFrame": 63886,
+    "compiles": 0,
+    "canvas": "222x464",
+    "breakdown": {
+     "total": 1121764,
+     "byTop": [
+      "8:Group(197) 239624",
+      "63:Group(127) 160404",
+      "46:Group(100) 138408",
+      "33:Mesh(0) 44800",
+      "78:Group(1) 39440",
+      "39:Group(2) 26322",
+      "40:Group(2) 26322",
+      "41:Group(2) 26322",
+      "42:Group(2) 26322",
+      "73:Group(1) 25760",
+      "34:Group(2) 23422",
+      "35:Group(2) 23422",
+      "36:Group(2) 23422",
+      "37:Group(2) 23422"
+     ],
+     "byGeo": [
+      "BufferGeometry 1070384",
+      "BufferGeometry x6400 44800",
+      "SphereGeometry{\"radius\":390,\"widthSegments\":40,\"heightSegments\":24,\"phiSta 1840",
+      "TorusGeometry{\"radius\":0.36915448432788256,\"tube\":0.014,\"radialSegments\": 224",
+      "TorusGeometry{\"radius\":0.481586619403679,\"tube\":0.014,\"radialSegments\":4, 224",
+      "TorusGeometry{\"radius\":0.5196236268943176,\"tube\":0.014,\"radialSegments\":4 224",
+      "TorusGeometry{\"radius\":0.27066003060666843,\"tube\":0.014,\"radialSegments\": 224",
+      "TorusGeometry{\"radius\":0.2617269366327673,\"tube\":0.014,\"radialSegments\":4 224",
+      "TorusGeometry{\"radius\":0.30599162720376627,\"tube\":0.014,\"radialSegments\": 224",
+      "TorusGeometry{\"radius\":0.5291026235418395,\"tube\":0.014,\"radialSegments\":4 224",
+      "TorusGeometry{\"radius\":0.336214450346306,\"tube\":0.014,\"radialSegments\":4, 224",
+      "TorusGeometry{\"radius\":0.5357986013987102,\"tube\":0.014,\"radialSegments\":4 224",
+      "TorusGeometry{\"radius\":0.3216620262386277,\"tube\":0.014,\"radialSegments\":4 224",
+      "TorusGeometry{\"radius\":0.25246840024134143,\"tube\":0.014,\"radialSegments\": 224"
+     ]
+    }
+   },
+   {
+    "at": [
+     160,
+     9.7
+    ],
+    "frames": 122,
+    "msPerFrame": 49,
+    "jsAvg": 1.46,
+    "jsP90": 1.9,
+    "callsPerFrame": 26,
+    "trisPerFrame": 44706,
+    "compiles": 0,
+    "canvas": "222x464",
+    "breakdown": {
+     "total": 1152584,
+     "byTop": [
+      "8:Group(197) 239624",
+      "63:Group(127) 160404",
+      "46:Group(100) 138408",
+      "87:Group(1) 50640",
+      "33:Mesh(0) 44800",
+      "78:Group(1) 39440",
+      "85:Group(1) 33012",
+      "39:Group(2) 26322",
+      "40:Group(2) 26322",
+      "41:Group(2) 26322",
+      "42:Group(2) 26322",
+      "34:Group(2) 23422",
+      "35:Group(2) 23422",
+      "36:Group(2) 23422"
+     ],
+     "byGeo": [
+      "BufferGeometry 1101204",
+      "BufferGeometry x6400 44800",
+      "SphereGeometry{\"radius\":390,\"widthSegments\":40,\"heightSegments\":24,\"phiSta 1840",
+      "TorusGeometry{\"radius\":0.36915448432788256,\"tube\":0.014,\"radialSegments\": 224",
+      "TorusGeometry{\"radius\":0.481586619403679,\"tube\":0.014,\"radialSegments\":4, 224",
+      "TorusGeometry{\"radius\":0.5196236268943176,\"tube\":0.014,\"radialSegments\":4 224",
+      "TorusGeometry{\"radius\":0.27066003060666843,\"tube\":0.014,\"radialSegments\": 224",
+      "TorusGeometry{\"radius\":0.2617269366327673,\"tube\":0.014,\"radialSegments\":4 224",
+      "TorusGeometry{\"radius\":0.30599162720376627,\"tube\":0.014,\"radialSegments\": 224",
+      "TorusGeometry{\"radius\":0.5291026235418395,\"tube\":0.014,\"radialSegments\":4 224",
+      "TorusGeometry{\"radius\":0.336214450346306,\"tube\":0.014,\"radialSegments\":4, 224",
+      "TorusGeometry{\"radius\":0.5357986013987102,\"tube\":0.014,\"radialSegments\":4 224",
+      "TorusGeometry{\"radius\":0.3216620262386277,\"tube\":0.014,\"radialSegments\":4 224",
+      "TorusGeometry{\"radius\":0.25246840024134143,\"tube\":0.014,\"radialSegments\": 224"
+     ]
+    }
+   }
+  ],
+  "errors": []
+ },
+ {
+  "device": "phone",
+  "quality": "low",
+  "game": "grass",
+  "loadMs": 1696,
+  "compilesAtLoad": 17,
+  "avg": {
+   "msPerFrame": 356.8,
+   "jsAvg": 4.6,
+   "callsPerFrame": 192.1,
+   "trisPerFrame": 450504
+  },
+  "canvasEnd": "370x774",
+  "spots": [
+   {
+    "at": [
+     0,
+     13.6
+    ],
+    "frames": 8,
+    "msPerFrame": 632.3,
+    "jsAvg": 5.08,
+    "jsP90": 8.8,
+    "callsPerFrame": 264,
+    "trisPerFrame": 763420,
+    "compiles": 0,
+    "canvas": "370x774",
+    "breakdown": {
+     "total": 1033990,
+     "byTop": [
+      "5:Group(57) 182446",
+      "67:Group(70) 179422",
+      "42:Mesh(0) 62320",
+      "43:Mesh(0) 61040",
+      "44:Mesh(0) 56720",
+      "88:Group(2) 53208",
+      "87:Group(4) 28568",
+      "26:Mesh(0) 21600",
+      "86:Group(11) 21560",
+      "31:Mesh(0) 20544",
+      "23:Mesh(0) 20064",
+      "52:Group(2) 19218",
+      "27:Mesh(0) 17664",
+      "22:Mesh(0) 17376"
+     ],
+     "byGeo": [
+      "BufferGeometry 710528",
+      "SphereGeometry{\"radius\":1,\"widthSegments\":32,\"heightSegments\":22,\"phiStart 131712",
+      "IcosahedronGeometry{\"radius\":1,\"detail\":1} x779 62320",
+      "IcosahedronGeometry{\"radius\":1,\"detail\":1} x763 61040",
+      "IcosahedronGeometry{\"radius\":1,\"detail\":1} x709 56720",
+      "SphereGeometry{\"radius\":1,\"widthSegments\":40,\"heightSegments\":24,\"phiStart 7520",
+      "SphereGeometry{\"radius\":1,\"widthSegments\":13,\"heightSegments\":9,\"phiStart\" 2912",
+      "SphereGeometry{\"radius\":45,\"widthSegments\":32,\"heightSegments\":16,\"phiStar 960",
+      "RingGeometry{\"innerRadius\":0.02,\"outerRadius\":0.06,\"thetaSegments\":16,\"p 192",
+      "ShapeGeometry{\"shapes\":{\"metadata\":{\"version\":4.7,\"type\":\"Curve\",\"generat 68",
+      "PlaneGeometry{\"width\":1.2,\"height\":2.15,\"widthSegments\":1,\"heightSegments 12",
+      "PlaneGeometry{\"width\":1.4,\"height\":1.6,\"widthSegments\":1,\"heightSegments\" 4",
+      "PlaneGeometry{\"width\":1.55,\"height\":3,\"widthSegments\":1,\"heightSegments\": 2"
+     ]
+    }
+   },
+   {
+    "at": [
+     2.6,
+     4.2
+    ],
+    "frames": 14,
+    "msPerFrame": 409,
+    "jsAvg": 5.46,
+    "jsP90": 9.7,
+    "callsPerFrame": 293,
+    "trisPerFrame": 689247,
+    "compiles": 0,
+    "canvas": "370x774",
+    "breakdown": {
+     "total": 1042750,
+     "byTop": [
+      "5:Group(57) 182446",
+      "67:Group(70) 179422",
+      "42:Mesh(0) 62320",
+      "43:Mesh(0) 61040",
+      "44:Mesh(0) 56720",
+      "88:Group(2) 53208",
+      "87:Group(4) 28568",
+      "26:Mesh(0) 21600",
+      "86:Group(11) 21560",
+      "31:Mesh(0) 20544",
+      "23:Mesh(0) 20064",
+      "52:Group(2) 19218",
+      "27:Mesh(0) 17664",
+      "22:Mesh(0) 17376"
+     ],
+     "byGeo": [
+      "BufferGeometry 718040",
+      "SphereGeometry{\"radius\":1,\"widthSegments\":32,\"heightSegments\":22,\"phiStart 131712",
+      "IcosahedronGeometry{\"radius\":1,\"detail\":1} x779 62320",
+      "IcosahedronGeometry{\"radius\":1,\"detail\":1} x763 61040",
+      "IcosahedronGeometry{\"radius\":1,\"detail\":1} x709 56720",
+      "SphereGeometry{\"radius\":1,\"widthSegments\":40,\"heightSegments\":24,\"phiStart 7520",
+      "SphereGeometry{\"radius\":1,\"widthSegments\":13,\"heightSegments\":9,\"phiStart\" 4160",
+      "SphereGeometry{\"radius\":45,\"widthSegments\":32,\"heightSegments\":16,\"phiStar 960",
+      "RingGeometry{\"innerRadius\":0.02,\"outerRadius\":0.06,\"thetaSegments\":16,\"p 192",
+      "ShapeGeometry{\"shapes\":{\"metadata\":{\"version\":4.7,\"type\":\"Curve\",\"generat 68",
+      "PlaneGeometry{\"width\":1.2,\"height\":2.15,\"widthSegments\":1,\"heightSegments 12",
+      "PlaneGeometry{\"width\":1.4,\"height\":1.6,\"widthSegments\":1,\"heightSegments\" 4",
+      "PlaneGeometry{\"width\":1.55,\"height\":3,\"widthSegments\":1,\"heightSegments\": 2"
+     ]
+    }
+   },
+   {
+    "at": [
+     -2.5,
+     -3.5
+    ],
+    "frames": 17,
+    "msPerFrame": 360.1,
+    "jsAvg": 6.26,
+    "jsP90": 10.5,
+    "callsPerFrame": 234,
+    "trisPerFrame": 638198,
+    "compiles": 0,
+    "canvas": "370x774",
+    "breakdown": {
+     "total": 1048574,
+     "byTop": [
+      "5:Group(57) 182446",
+      "67:Group(70) 179422",
+      "42:Mesh(0) 62320",
+      "43:Mesh(0) 61040",
+      "44:Mesh(0) 56720",
+      "88:Group(2) 53208",
+      "87:Group(4) 28568",
+      "26:Mesh(0) 21600",
+      "86:Group(11) 21560",
+      "31:Mesh(0) 20544",
+      "23:Mesh(0) 20064",
+      "52:Group(2) 19218",
+      "27:Mesh(0) 17664",
+      "22:Mesh(0) 17376"
+     ],
+     "byGeo": [
+      "BufferGeometry 723864",
+      "SphereGeometry{\"radius\":1,\"widthSegments\":32,\"heightSegments\":22,\"phiStart 131712",
+      "IcosahedronGeometry{\"radius\":1,\"detail\":1} x779 62320",
+      "IcosahedronGeometry{\"radius\":1,\"detail\":1} x763 61040",
+      "IcosahedronGeometry{\"radius\":1,\"detail\":1} x709 56720",
+      "SphereGeometry{\"radius\":1,\"widthSegments\":40,\"heightSegments\":24,\"phiStart 7520",
+      "SphereGeometry{\"radius\":1,\"widthSegments\":13,\"heightSegments\":9,\"phiStart\" 4160",
+      "SphereGeometry{\"radius\":45,\"widthSegments\":32,\"heightSegments\":16,\"phiStar 960",
+      "RingGeometry{\"innerRadius\":0.02,\"outerRadius\":0.06,\"thetaSegments\":16,\"p 192",
+      "ShapeGeometry{\"shapes\":{\"metadata\":{\"version\":4.7,\"type\":\"Curve\",\"generat 68",
+      "PlaneGeometry{\"width\":1.2,\"height\":2.15,\"widthSegments\":1,\"heightSegments 12",
+      "PlaneGeometry{\"width\":1.4,\"height\":1.6,\"widthSegments\":1,\"heightSegments\" 4",
+      "PlaneGeometry{\"width\":1.55,\"height\":3,\"widthSegments\":1,\"heightSegments\": 2"
+     ]
+    }
+   },
+   {
+    "at": [
+     1.3,
+     -19
+    ],
+    "frames": 12,
+    "msPerFrame": 489.3,
+    "jsAvg": 5.24,
+    "jsP90": 7.3,
+    "callsPerFrame": 194,
+    "trisPerFrame": 528338,
+    "compiles": 0,
+    "canvas": "370x774",
+    "breakdown": {
+     "total": 1040062,
+     "byTop": [
+      "5:Group(57) 182446",
+      "67:Group(70) 179422",
+      "42:Mesh(0) 62320",
+      "43:Mesh(0) 61040",
+      "44:Mesh(0) 56720",
+      "88:Group(2) 53208",
+      "87:Group(4) 28568",
+      "26:Mesh(0) 21600",
+      "86:Group(11) 21560",
+      "31:Mesh(0) 20544",
+      "23:Mesh(0) 20064",
+      "52:Group(2) 19218",
+      "27:Mesh(0) 17664",
+      "22:Mesh(0) 17376"
+     ],
+     "byGeo": [
+      "BufferGeometry 715352",
+      "SphereGeometry{\"radius\":1,\"widthSegments\":32,\"heightSegments\":22,\"phiStart 131712",
+      "IcosahedronGeometry{\"radius\":1,\"detail\":1} x779 62320",
+      "IcosahedronGeometry{\"radius\":1,\"detail\":1} x763 61040",
+      "IcosahedronGeometry{\"radius\":1,\"detail\":1} x709 56720",
+      "SphereGeometry{\"radius\":1,\"widthSegments\":40,\"heightSegments\":24,\"phiStart 7520",
+      "SphereGeometry{\"radius\":1,\"widthSegments\":13,\"heightSegments\":9,\"phiStart\" 4160",
+      "SphereGeometry{\"radius\":45,\"widthSegments\":32,\"heightSegments\":16,\"phiStar 960",
+      "RingGeometry{\"innerRadius\":0.02,\"outerRadius\":0.06,\"thetaSegments\":16,\"p 192",
+      "ShapeGeometry{\"shapes\":{\"metadata\":{\"version\":4.7,\"type\":\"Curve\",\"generat 68",
+      "PlaneGeometry{\"width\":1.2,\"height\":2.15,\"widthSegments\":1,\"heightSegments 12",
+      "PlaneGeometry{\"width\":1.4,\"height\":1.6,\"widthSegments\":1,\"heightSegments\" 4",
+      "PlaneGeometry{\"width\":1.55,\"height\":3,\"widthSegments\":1,\"heightSegments\": 2"
+     ]
+    }
+   },
+   {
+    "at": [
+     0,
+     -40
+    ],
+    "frames": 19,
+    "msPerFrame": 301.4,
+    "jsAvg": 4.93,
+    "jsP90": 8,
+    "callsPerFrame": 174,
+    "trisPerFrame": 315919,
+    "compiles": 0,
+    "canvas": "370x774",
+    "breakdown": {
+     "total": 1043436,
+     "byTop": [
+      "5:Group(57) 182446",
+      "67:Group(70) 179422",
+      "42:Mesh(0) 62320",
+      "43:Mesh(0) 61040",
+      "44:Mesh(0) 56720",
+      "88:Group(2) 53208",
+      "87:Group(4) 28568",
+      "26:Mesh(0) 21600",
+      "86:Group(11) 21560",
+      "31:Mesh(0) 20544",
+      "23:Mesh(0) 20064",
+      "52:Group(2) 19218",
+      "27:Mesh(0) 17664",
+      "22:Mesh(0) 17376"
+     ],
+     "byGeo": [
+      "BufferGeometry 722886",
+      "SphereGeometry{\"radius\":1,\"widthSegments\":32,\"heightSegments\":22,\"phiStart 131712",
+      "IcosahedronGeometry{\"radius\":1,\"detail\":1} x779 62320",
+      "IcosahedronGeometry{\"radius\":1,\"detail\":1} x763 61040",
+      "IcosahedronGeometry{\"radius\":1,\"detail\":1} x709 56720",
+      "SphereGeometry{\"radius\":1,\"widthSegments\":40,\"heightSegments\":24,\"phiStart 7520",
+      "SphereGeometry{\"radius\":45,\"widthSegments\":32,\"heightSegments\":16,\"phiStar 960",
+      "RingGeometry{\"innerRadius\":0.02,\"outerRadius\":0.06,\"thetaSegments\":16,\"p 192",
+      "ShapeGeometry{\"shapes\":{\"metadata\":{\"version\":4.7,\"type\":\"Curve\",\"generat 68",
+      "PlaneGeometry{\"width\":1.2,\"height\":2.15,\"widthSegments\":1,\"heightSegments 12",
+      "PlaneGeometry{\"width\":1.4,\"height\":1.6,\"widthSegments\":1,\"heightSegments\" 4",
+      "PlaneGeometry{\"width\":1.55,\"height\":3,\"widthSegments\":1,\"heightSegments\": 2"
+     ]
+    }
+   },
+   {
+    "at": [
+     0,
+     -58
+    ],
+    "frames": 28,
+    "msPerFrame": 212.8,
+    "jsAvg": 3.5,
+    "jsP90": 6.5,
+    "callsPerFrame": 142,
+    "trisPerFrame": 156163,
+    "compiles": 0,
+    "canvas": "370x774",
+    "breakdown": {
+     "total": 1050939,
+     "byTop": [
+      "5:Group(57) 182446",
+      "67:Group(70) 179422",
+      "42:Mesh(0) 62320",
+      "43:Mesh(0) 61040",
+      "44:Mesh(0) 56720",
+      "88:Group(2) 53208",
+      "87:Group(4) 28568",
+      "26:Mesh(0) 21600",
+      "86:Group(11) 21560",
+      "31:Mesh(0) 20544",
+      "23:Mesh(0) 20064",
+      "52:Group(2) 19218",
+      "27:Mesh(0) 17664",
+      "22:Mesh(0) 17376"
+     ],
+     "byGeo": [
+      "BufferGeometry 730389",
+      "SphereGeometry{\"radius\":1,\"widthSegments\":32,\"heightSegments\":22,\"phiStart 131712",
+      "IcosahedronGeometry{\"radius\":1,\"detail\":1} x779 62320",
+      "IcosahedronGeometry{\"radius\":1,\"detail\":1} x763 61040",
+      "IcosahedronGeometry{\"radius\":1,\"detail\":1} x709 56720",
+      "SphereGeometry{\"radius\":1,\"widthSegments\":40,\"heightSegments\":24,\"phiStart 7520",
+      "SphereGeometry{\"radius\":45,\"widthSegments\":32,\"heightSegments\":16,\"phiStar 960",
+      "RingGeometry{\"innerRadius\":0.02,\"outerRadius\":0.06,\"thetaSegments\":16,\"p 192",
+      "ShapeGeometry{\"shapes\":{\"metadata\":{\"version\":4.7,\"type\":\"Curve\",\"generat 68",
+      "PlaneGeometry{\"width\":1.2,\"height\":2.15,\"widthSegments\":1,\"heightSegments 12",
+      "PlaneGeometry{\"width\":1.4,\"height\":1.6,\"widthSegments\":1,\"heightSegments\" 4",
+      "PlaneGeometry{\"width\":1.55,\"height\":3,\"widthSegments\":1,\"heightSegments\": 2"
+     ]
+    }
+   },
+   {
+    "at": [
+     0,
+     -70
+    ],
+    "frames": 65,
+    "msPerFrame": 92.8,
+    "jsAvg": 1.65,
+    "jsP90": 2.1,
+    "callsPerFrame": 44,
+    "trisPerFrame": 62243,
+    "compiles": 0,
+    "canvas": "370x774",
+    "breakdown": {
+     "total": 1045317,
+     "byTop": [
+      "5:Group(57) 182446",
+      "67:Group(70) 179422",
+      "42:Mesh(0) 62320",
+      "43:Mesh(0) 61040",
+      "44:Mesh(0) 56720",
+      "88:Group(2) 53208",
+      "87:Group(4) 28568",
+      "26:Mesh(0) 21600",
+      "86:Group(11) 21560",
+      "31:Mesh(0) 20544",
+      "23:Mesh(0) 20064",
+      "52:Group(2) 19218",
+      "27:Mesh(0) 17664",
+      "22:Mesh(0) 17376"
+     ],
+     "byGeo": [
+      "BufferGeometry 724767",
+      "SphereGeometry{\"radius\":1,\"widthSegments\":32,\"heightSegments\":22,\"phiStart 131712",
+      "IcosahedronGeometry{\"radius\":1,\"detail\":1} x779 62320",
+      "IcosahedronGeometry{\"radius\":1,\"detail\":1} x763 61040",
+      "IcosahedronGeometry{\"radius\":1,\"detail\":1} x709 56720",
+      "SphereGeometry{\"radius\":1,\"widthSegments\":40,\"heightSegments\":24,\"phiStart 7520",
+      "SphereGeometry{\"radius\":45,\"widthSegments\":32,\"heightSegments\":16,\"phiStar 960",
+      "RingGeometry{\"innerRadius\":0.02,\"outerRadius\":0.06,\"thetaSegments\":16,\"p 192",
+      "ShapeGeometry{\"shapes\":{\"metadata\":{\"version\":4.7,\"type\":\"Curve\",\"generat 68",
+      "PlaneGeometry{\"width\":1.2,\"height\":2.15,\"widthSegments\":1,\"heightSegments 12",
+      "PlaneGeometry{\"width\":1.4,\"height\":1.6,\"widthSegments\":1,\"heightSegments\" 4",
+      "PlaneGeometry{\"width\":1.55,\"height\":3,\"widthSegments\":1,\"heightSegments\": 2"
+     ]
+    }
+   }
+  ],
+  "errors": []
+ },
+ {
+  "device": "phone",
+  "quality": "low",
+  "game": "zoo",
+  "loadMs": 2052,
+  "compilesAtLoad": 10,
+  "avg": {
+   "msPerFrame": 255.2,
+   "jsAvg": 2.9,
+   "callsPerFrame": 104.6,
+   "trisPerFrame": 161686.1
+  },
+  "canvasEnd": "370x774",
+  "spots": [
+   {
+    "at": [
+     0.7,
+     9.7
+    ],
+    "frames": 20,
+    "msPerFrame": 285.7,
+    "jsAvg": 3.77,
+    "jsP90": 5.7,
+    "callsPerFrame": 144,
+    "trisPerFrame": 221630,
+    "compiles": 0,
+    "canvas": "370x774",
+    "breakdown": {
+     "total": 916864,
+     "byTop": [
+      "8:Group(197) 239624",
+      "63:Group(127) 160404",
+      "46:Group(100) 138408",
+      "33:Mesh(0) 44800",
+      "39:Group(2) 26322",
+      "40:Group(2) 26322",
+      "41:Group(2) 26322",
+      "42:Group(2) 26322",
+      "34:Group(2) 23422",
+      "35:Group(2) 23422",
+      "36:Group(2) 23422",
+      "37:Group(2) 23422",
+      "38:Group(2) 23422",
+      "43:Group(2) 22598"
+     ],
+     "byGeo": [
+      "BufferGeometry 863564",
+      "BufferGeometry x6400 44800",
+      "SphereGeometry{\"radius\":1,\"widthSegments\":40,\"heightSegments\":25,\"phiStart 1920",
+      "SphereGeometry{\"radius\":390,\"widthSegments\":40,\"heightSegments\":24,\"phiSta 1840",
+      "TorusGeometry{\"radius\":0.36915448432788256,\"tube\":0.014,\"radialSegments\": 224",
+      "TorusGeometry{\"radius\":0.481586619403679,\"tube\":0.014,\"radialSegments\":4, 224",
+      "TorusGeometry{\"radius\":0.5196236268943176,\"tube\":0.014,\"radialSegments\":4 224",
+      "TorusGeometry{\"radius\":0.27066003060666843,\"tube\":0.014,\"radialSegments\": 224",
+      "TorusGeometry{\"radius\":0.2617269366327673,\"tube\":0.014,\"radialSegments\":4 224",
+      "TorusGeometry{\"radius\":0.30599162720376627,\"tube\":0.014,\"radialSegments\": 224",
+      "TorusGeometry{\"radius\":0.5291026235418395,\"tube\":0.014,\"radialSegments\":4 224",
+      "TorusGeometry{\"radius\":0.336214450346306,\"tube\":0.014,\"radialSegments\":4, 224",
+      "TorusGeometry{\"radius\":0.5357986013987102,\"tube\":0.014,\"radialSegments\":4 224",
+      "TorusGeometry{\"radius\":0.3216620262386277,\"tube\":0.014,\"radialSegments\":4 224"
+     ]
+    }
+   },
+   {
+    "at": [
+     -30,
+     9.7
+    ],
+    "frames": 24,
+    "msPerFrame": 253.3,
+    "jsAvg": 3.94,
+    "jsP90": 5.5,
+    "callsPerFrame": 172,
+    "trisPerFrame": 236874,
+    "compiles": 0,
+    "canvas": "370x774",
+    "breakdown": {
+     "total": 881064,
+     "byTop": [
+      "8:Group(197) 239624",
+      "63:Group(127) 160404",
+      "46:Group(100) 138408",
+      "33:Mesh(0) 44800",
+      "39:Group(2) 26322",
+      "40:Group(2) 26322",
+      "41:Group(2) 26322",
+      "42:Group(2) 26322",
+      "34:Group(2) 23422",
+      "35:Group(2) 23422",
+      "36:Group(2) 23422",
+      "37:Group(2) 23422",
+      "38:Group(2) 23422",
+      "43:Group(2) 22598"
+     ],
+     "byGeo": [
+      "BufferGeometry 829684",
+      "BufferGeometry x6400 44800",
+      "SphereGeometry{\"radius\":390,\"widthSegments\":40,\"heightSegments\":24,\"phiSta 1840",
+      "TorusGeometry{\"radius\":0.36915448432788256,\"tube\":0.014,\"radialSegments\": 224",
+      "TorusGeometry{\"radius\":0.481586619403679,\"tube\":0.014,\"radialSegments\":4, 224",
+      "TorusGeometry{\"radius\":0.5196236268943176,\"tube\":0.014,\"radialSegments\":4 224",
+      "TorusGeometry{\"radius\":0.27066003060666843,\"tube\":0.014,\"radialSegments\": 224",
+      "TorusGeometry{\"radius\":0.2617269366327673,\"tube\":0.014,\"radialSegments\":4 224",
+      "TorusGeometry{\"radius\":0.30599162720376627,\"tube\":0.014,\"radialSegments\": 224",
+      "TorusGeometry{\"radius\":0.5291026235418395,\"tube\":0.014,\"radialSegments\":4 224",
+      "TorusGeometry{\"radius\":0.336214450346306,\"tube\":0.014,\"radialSegments\":4, 224",
+      "TorusGeometry{\"radius\":0.5357986013987102,\"tube\":0.014,\"radialSegments\":4 224",
+      "TorusGeometry{\"radius\":0.3216620262386277,\"tube\":0.014,\"radialSegments\":4 224",
+      "TorusGeometry{\"radius\":0.25246840024134143,\"tube\":0.014,\"radialSegments\": 224"
+     ]
+    }
+   },
+   {
+    "at": [
+     0,
+     9.7
+    ],
+    "frames": 25,
+    "msPerFrame": 240.2,
+    "jsAvg": 3.94,
+    "jsP90": 6.8,
+    "callsPerFrame": 148,
+    "trisPerFrame": 205451,
+    "compiles": 0,
+    "canvas": "370x774",
+    "breakdown": {
+     "total": 881064,
+     "byTop": [
+      "8:Group(197) 239624",
+      "63:Group(127) 160404",
+      "46:Group(100) 138408",
+      "33:Mesh(0) 44800",
+      "39:Group(2) 26322",
+      "40:Group(2) 26322",
+      "41:Group(2) 26322",
+      "42:Group(2) 26322",
+      "34:Group(2) 23422",
+      "35:Group(2) 23422",
+      "36:Group(2) 23422",
+      "37:Group(2) 23422",
+      "38:Group(2) 23422",
+      "43:Group(2) 22598"
+     ],
+     "byGeo": [
+      "BufferGeometry 829684",
+      "BufferGeometry x6400 44800",
+      "SphereGeometry{\"radius\":390,\"widthSegments\":40,\"heightSegments\":24,\"phiSta 1840",
+      "TorusGeometry{\"radius\":0.36915448432788256,\"tube\":0.014,\"radialSegments\": 224",
+      "TorusGeometry{\"radius\":0.481586619403679,\"tube\":0.014,\"radialSegments\":4, 224",
+      "TorusGeometry{\"radius\":0.5196236268943176,\"tube\":0.014,\"radialSegments\":4 224",
+      "TorusGeometry{\"radius\":0.27066003060666843,\"tube\":0.014,\"radialSegments\": 224",
+      "TorusGeometry{\"radius\":0.2617269366327673,\"tube\":0.014,\"radialSegments\":4 224",
+      "TorusGeometry{\"radius\":0.30599162720376627,\"tube\":0.014,\"radialSegments\": 224",
+      "TorusGeometry{\"radius\":0.5291026235418395,\"tube\":0.014,\"radialSegments\":4 224",
+      "TorusGeometry{\"radius\":0.336214450346306,\"tube\":0.014,\"radialSegments\":4, 224",
+      "TorusGeometry{\"radius\":0.5357986013987102,\"tube\":0.014,\"radialSegments\":4 224",
+      "TorusGeometry{\"radius\":0.3216620262386277,\"tube\":0.014,\"radialSegments\":4 224",
+      "TorusGeometry{\"radius\":0.25246840024134143,\"tube\":0.014,\"radialSegments\": 224"
+     ]
+    }
+   },
+   {
+    "at": [
+     30,
+     9.7
+    ],
+    "frames": 27,
+    "msPerFrame": 224,
+    "jsAvg": 2.94,
+    "jsP90": 5,
+    "callsPerFrame": 116,
+    "trisPerFrame": 200038,
+    "compiles": 0,
+    "canvas": "370x774",
+    "breakdown": {
+     "total": 939984,
+     "byTop": [
+      "8:Group(197) 239624",
+      "63:Group(127) 160404",
+      "46:Group(100) 138408",
+      "33:Mesh(0) 44800",
+      "39:Group(2) 26322",
+      "40:Group(2) 26322",
+      "41:Group(2) 26322",
+      "42:Group(2) 26322",
+      "34:Group(2) 23422",
+      "35:Group(2) 23422",
+      "36:Group(2) 23422",
+      "37:Group(2) 23422",
+      "38:Group(2) 23422",
+      "43:Group(2) 22598"
+     ],
+     "byGeo": [
+      "BufferGeometry 888604",
+      "BufferGeometry x6400 44800",
+      "SphereGeometry{\"radius\":390,\"widthSegments\":40,\"heightSegments\":24,\"phiSta 1840",
+      "TorusGeometry{\"radius\":0.36915448432788256,\"tube\":0.014,\"radialSegments\": 224",
+      "TorusGeometry{\"radius\":0.481586619403679,\"tube\":0.014,\"radialSegments\":4, 224",
+      "TorusGeometry{\"radius\":0.5196236268943176,\"tube\":0.014,\"radialSegments\":4 224",
+      "TorusGeometry{\"radius\":0.27066003060666843,\"tube\":0.014,\"radialSegments\": 224",
+      "TorusGeometry{\"radius\":0.2617269366327673,\"tube\":0.014,\"radialSegments\":4 224",
+      "TorusGeometry{\"radius\":0.30599162720376627,\"tube\":0.014,\"radialSegments\": 224",
+      "TorusGeometry{\"radius\":0.5291026235418395,\"tube\":0.014,\"radialSegments\":4 224",
+      "TorusGeometry{\"radius\":0.336214450346306,\"tube\":0.014,\"radialSegments\":4, 224",
+      "TorusGeometry{\"radius\":0.5357986013987102,\"tube\":0.014,\"radialSegments\":4 224",
+      "TorusGeometry{\"radius\":0.3216620262386277,\"tube\":0.014,\"radialSegments\":4 224",
+      "TorusGeometry{\"radius\":0.25246840024134143,\"tube\":0.014,\"radialSegments\": 224"
+     ]
+    }
+   },
+   {
+    "at": [
+     70,
+     9.7
+    ],
+    "frames": 22,
+    "msPerFrame": 278.2,
+    "jsAvg": 2.2,
+    "jsP90": 2.8,
+    "callsPerFrame": 80,
+    "trisPerFrame": 158250,
+    "compiles": 0,
+    "canvas": "370x774",
+    "breakdown": {
+     "total": 1060024,
+     "byTop": [
+      "8:Group(197) 239624",
+      "63:Group(127) 160404",
+      "46:Group(100) 138408",
+      "33:Mesh(0) 44800",
+      "39:Group(2) 26322",
+      "40:Group(2) 26322",
+      "41:Group(2) 26322",
+      "42:Group(2) 26322",
+      "73:Group(1) 25760",
+      "34:Group(2) 23422",
+      "35:Group(2) 23422",
+      "36:Group(2) 23422",
+      "37:Group(2) 23422",
+      "38:Group(2) 23422"
+     ],
+     "byGeo": [
+      "BufferGeometry 1008644",
+      "BufferGeometry x6400 44800",
+      "SphereGeometry{\"radius\":390,\"widthSegments\":40,\"heightSegments\":24,\"phiSta 1840",
+      "TorusGeometry{\"radius\":0.36915448432788256,\"tube\":0.014,\"radialSegments\": 224",
+      "TorusGeometry{\"radius\":0.481586619403679,\"tube\":0.014,\"radialSegments\":4, 224",
+      "TorusGeometry{\"radius\":0.5196236268943176,\"tube\":0.014,\"radialSegments\":4 224",
+      "TorusGeometry{\"radius\":0.27066003060666843,\"tube\":0.014,\"radialSegments\": 224",
+      "TorusGeometry{\"radius\":0.2617269366327673,\"tube\":0.014,\"radialSegments\":4 224",
+      "TorusGeometry{\"radius\":0.30599162720376627,\"tube\":0.014,\"radialSegments\": 224",
+      "TorusGeometry{\"radius\":0.5291026235418395,\"tube\":0.014,\"radialSegments\":4 224",
+      "TorusGeometry{\"radius\":0.336214450346306,\"tube\":0.014,\"radialSegments\":4, 224",
+      "TorusGeometry{\"radius\":0.5357986013987102,\"tube\":0.014,\"radialSegments\":4 224",
+      "TorusGeometry{\"radius\":0.3216620262386277,\"tube\":0.014,\"radialSegments\":4 224",
+      "TorusGeometry{\"radius\":0.25246840024134143,\"tube\":0.014,\"radialSegments\": 224"
+     ]
+    }
+   },
+   {
+    "at": [
+     120,
+     9.7
+    ],
+    "frames": 15,
+    "msPerFrame": 388.3,
+    "jsAvg": 1.86,
+    "jsP90": 2.3,
+    "callsPerFrame": 45,
+    "trisPerFrame": 63886,
+    "compiles": 0,
+    "canvas": "370x774",
+    "breakdown": {
+     "total": 1121764,
+     "byTop": [
+      "8:Group(197) 239624",
+      "63:Group(127) 160404",
+      "46:Group(100) 138408",
+      "33:Mesh(0) 44800",
+      "78:Group(1) 39440",
+      "39:Group(2) 26322",
+      "40:Group(2) 26322",
+      "41:Group(2) 26322",
+      "42:Group(2) 26322",
+      "73:Group(1) 25760",
+      "34:Group(2) 23422",
+      "35:Group(2) 23422",
+      "36:Group(2) 23422",
+      "37:Group(2) 23422"
+     ],
+     "byGeo": [
+      "BufferGeometry 1070384",
+      "BufferGeometry x6400 44800",
+      "SphereGeometry{\"radius\":390,\"widthSegments\":40,\"heightSegments\":24,\"phiSta 1840",
+      "TorusGeometry{\"radius\":0.36915448432788256,\"tube\":0.014,\"radialSegments\": 224",
+      "TorusGeometry{\"radius\":0.481586619403679,\"tube\":0.014,\"radialSegments\":4, 224",
+      "TorusGeometry{\"radius\":0.5196236268943176,\"tube\":0.014,\"radialSegments\":4 224",
+      "TorusGeometry{\"radius\":0.27066003060666843,\"tube\":0.014,\"radialSegments\": 224",
+      "TorusGeometry{\"radius\":0.2617269366327673,\"tube\":0.014,\"radialSegments\":4 224",
+      "TorusGeometry{\"radius\":0.30599162720376627,\"tube\":0.014,\"radialSegments\": 224",
+      "TorusGeometry{\"radius\":0.5291026235418395,\"tube\":0.014,\"radialSegments\":4 224",
+      "TorusGeometry{\"radius\":0.336214450346306,\"tube\":0.014,\"radialSegments\":4, 224",
+      "TorusGeometry{\"radius\":0.5357986013987102,\"tube\":0.014,\"radialSegments\":4 224",
+      "TorusGeometry{\"radius\":0.3216620262386277,\"tube\":0.014,\"radialSegments\":4 224",
+      "TorusGeometry{\"radius\":0.25246840024134143,\"tube\":0.014,\"radialSegments\": 224"
+     ]
+    }
+   },
+   {
+    "at": [
+     160,
+     9.7
+    ],
+    "frames": 50,
+    "msPerFrame": 116.8,
+    "jsAvg": 2,
+    "jsP90": 3.4,
+    "callsPerFrame": 27,
+    "trisPerFrame": 45674,
+    "compiles": 0,
+    "canvas": "370x774",
+    "breakdown": {
+     "total": 1152584,
+     "byTop": [
+      "8:Group(197) 239624",
+      "63:Group(127) 160404",
+      "46:Group(100) 138408",
+      "87:Group(1) 50640",
+      "33:Mesh(0) 44800",
+      "78:Group(1) 39440",
+      "85:Group(1) 33012",
+      "39:Group(2) 26322",
+      "40:Group(2) 26322",
+      "41:Group(2) 26322",
+      "42:Group(2) 26322",
+      "34:Group(2) 23422",
+      "35:Group(2) 23422",
+      "36:Group(2) 23422"
+     ],
+     "byGeo": [
+      "BufferGeometry 1101204",
+      "BufferGeometry x6400 44800",
+      "SphereGeometry{\"radius\":390,\"widthSegments\":40,\"heightSegments\":24,\"phiSta 1840",
+      "TorusGeometry{\"radius\":0.36915448432788256,\"tube\":0.014,\"radialSegments\": 224",
+      "TorusGeometry{\"radius\":0.481586619403679,\"tube\":0.014,\"radialSegments\":4, 224",
+      "TorusGeometry{\"radius\":0.5196236268943176,\"tube\":0.014,\"radialSegments\":4 224",
+      "TorusGeometry{\"radius\":0.27066003060666843,\"tube\":0.014,\"radialSegments\": 224",
+      "TorusGeometry{\"radius\":0.2617269366327673,\"tube\":0.014,\"radialSegments\":4 224",
+      "TorusGeometry{\"radius\":0.30599162720376627,\"tube\":0.014,\"radialSegments\": 224",
+      "TorusGeometry{\"radius\":0.5291026235418395,\"tube\":0.014,\"radialSegments\":4 224",
+      "TorusGeometry{\"radius\":0.336214450346306,\"tube\":0.014,\"radialSegments\":4, 224",
+      "TorusGeometry{\"radius\":0.5357986013987102,\"tube\":0.014,\"radialSegments\":4 224",
+      "TorusGeometry{\"radius\":0.3216620262386277,\"tube\":0.014,\"radialSegments\":4 224",
+      "TorusGeometry{\"radius\":0.25246840024134143,\"tube\":0.014,\"radialSegments\": 224"
+     ]
+    }
+   }
+  ],
+  "errors": []
+ },
+ {
+  "device": "laptop",
+  "quality": "auto",
+  "game": "grass",
+  "loadMs": 1888,
+  "compilesAtLoad": 19,
+  "avg": {
+   "msPerFrame": 1210.9,
+   "jsAvg": 6.6,
+   "callsPerFrame": 241,
+   "trisPerFrame": 497295.9
+  },
+  "canvasEnd": "1152x648",
+  "spots": [
+   {
+    "at": [
+     0,
+     13.6
+    ],
+    "frames": 7,
+    "msPerFrame": 924.2,
+    "jsAvg": 4.66,
+    "jsP90": 7,
+    "callsPerFrame": 370,
+    "trisPerFrame": 822088,
+    "compiles": 0,
+    "canvas": "1152x648"
+   },
+   {
+    "at": [
+     2.6,
+     4.2
+    ],
+    "frames": 4,
+    "msPerFrame": 1648.5,
+    "jsAvg": 9.88,
+    "jsP90": 15.4,
+    "callsPerFrame": 338,
+    "trisPerFrame": 783589,
+    "compiles": 0,
+    "canvas": "1152x648"
+   },
+   {
+    "at": [
+     -2.5,
+     -3.5
+    ],
+    "frames": 5,
+    "msPerFrame": 1248.6,
+    "jsAvg": 9.72,
+    "jsP90": 11.4,
+    "callsPerFrame": 265,
+    "trisPerFrame": 683065,
+    "compiles": 0,
+    "canvas": "1152x648"
+   },
+   {
+    "at": [
+     1.3,
+     -19
+    ],
+    "frames": 7,
+    "msPerFrame": 831.1,
+    "jsAvg": 7.03,
+    "jsP90": 15,
+    "callsPerFrame": 218,
+    "trisPerFrame": 558407,
+    "compiles": 0,
+    "canvas": "1152x648"
+   },
+   {
+    "at": [
+     0,
+     -40
+    ],
+    "frames": 4,
+    "msPerFrame": 1524.7,
+    "jsAvg": 8.73,
+    "jsP90": 10.3,
+    "callsPerFrame": 248,
+    "trisPerFrame": 385341,
+    "compiles": 0,
+    "canvas": "1152x648"
+   },
+   {
+    "at": [
+     0,
+     -58
+    ],
+    "frames": 5,
+    "msPerFrame": 1018.3,
+    "jsAvg": 3.58,
+    "jsP90": 5.8,
+    "callsPerFrame": 178,
+    "trisPerFrame": 168003,
+    "compiles": 0,
+    "canvas": "1152x648"
+   },
+   {
+    "at": [
+     0,
+     -70
+    ],
+    "frames": 4,
+    "msPerFrame": 1281.1,
+    "jsAvg": 2.75,
+    "jsP90": 4.5,
+    "callsPerFrame": 70,
+    "trisPerFrame": 80578,
+    "compiles": 0,
+    "canvas": "1152x648"
+   }
+  ],
+  "errors": []
+ },
+ {
+  "device": "laptop",
+  "quality": "auto",
+  "game": "zoo",
+  "loadMs": 1706,
+  "compilesAtLoad": 10,
+  "avg": {
+   "msPerFrame": 578.2,
+   "jsAvg": 11.5,
+   "callsPerFrame": 221.4,
+   "trisPerFrame": 288588.9
+  },
+  "canvasEnd": "979x550",
+  "spots": [
+   {
+    "at": [
+     0.7,
+     9.7
+    ],
+    "frames": 8,
+    "msPerFrame": 690,
+    "jsAvg": 5.24,
+    "jsP90": 6.9,
+    "callsPerFrame": 352,
+    "trisPerFrame": 384550,
+    "compiles": 0,
+    "canvas": "1152x648"
+   },
+   {
+    "at": [
+     -30,
+     9.7
+    ],
+    "frames": 12,
+    "msPerFrame": 477.8,
+    "jsAvg": 5.44,
+    "jsP90": 8.4,
+    "callsPerFrame": 313,
+    "trisPerFrame": 348356,
+    "compiles": 0,
+    "canvas": "1152x648"
+   },
+   {
+    "at": [
+     0,
+     9.7
+    ],
+    "frames": 10,
+    "msPerFrame": 567.3,
+    "jsAvg": 4.43,
+    "jsP90": 7,
+    "callsPerFrame": 312,
+    "trisPerFrame": 374892,
+    "compiles": 0,
+    "canvas": "1152x648"
+   },
+   {
+    "at": [
+     30,
+     9.7
+    ],
+    "frames": 10,
+    "msPerFrame": 625.7,
+    "jsAvg": 5.3,
+    "jsP90": 8.8,
+    "callsPerFrame": 237,
+    "trisPerFrame": 330870,
+    "compiles": 0,
+    "canvas": "1152x648"
+   },
+   {
+    "at": [
+     70,
+     9.7
+    ],
+    "frames": 19,
+    "msPerFrame": 282,
+    "jsAvg": 54.17,
+    "jsP90": 6.8,
+    "callsPerFrame": 151,
+    "trisPerFrame": 268294,
+    "compiles": 0,
+    "canvas": "979x550"
+   },
+   {
+    "at": [
+     120,
+     9.7
+    ],
+    "frames": 8,
+    "msPerFrame": 605.9,
+    "jsAvg": 3.3,
+    "jsP90": 6.9,
+    "callsPerFrame": 119,
+    "trisPerFrame": 216606,
+    "compiles": 0,
+    "canvas": "979x550"
+   },
+   {
+    "at": [
+     160,
+     9.7
+    ],
+    "frames": 8,
+    "msPerFrame": 798.8,
+    "jsAvg": 2.69,
+    "jsP90": 4.6,
+    "callsPerFrame": 66,
+    "trisPerFrame": 96554,
+    "compiles": 0,
+    "canvas": "979x550"
+   }
+  ],
+  "errors": []
+ },
+ {
+  "device": "laptop",
+  "quality": "medium",
+  "game": "grass",
+  "loadMs": 4107,
+  "compilesAtLoad": 24,
+  "avg": {
+   "msPerFrame": 1524.3,
+   "jsAvg": 1086.4,
+   "callsPerFrame": 471.3,
+   "trisPerFrame": 1009488.7
+  },
+  "canvasEnd": "1280x720",
+  "spots": [
+   {
+    "at": [
+     0,
+     13.6
+    ],
+    "frames": 3,
+    "msPerFrame": 2089.3,
+    "jsAvg": 8.27,
+    "jsP90": 14.4,
+    "callsPerFrame": 577,
+    "trisPerFrame": 1335241,
+    "compiles": 0,
+    "canvas": "1280x720"
+   },
+   {
+    "at": [
+     2.6,
+     4.2
+    ],
+    "frames": 4,
+    "msPerFrame": 1741.3,
+    "jsAvg": 9.28,
+    "jsP90": 12.4,
+    "callsPerFrame": 593,
+    "trisPerFrame": 1355396,
+    "compiles": 0,
+    "canvas": "1280x720"
+   },
+   {
+    "at": [
+     -2.5,
+     -3.5
+    ],
+    "frames": 2,
+    "msPerFrame": 1918.1,
+    "jsAvg": 6.75,
+    "jsP90": 8.4,
+    "callsPerFrame": 515,
+    "trisPerFrame": 1239717,
+    "compiles": 0,
+    "canvas": "1280x720"
+   },
+   {
+    "at": [
+     1.3,
+     -19
+    ],
+    "frames": 2,
+    "msPerFrame": 1945,
+    "jsAvg": 9.1,
+    "jsP90": 9.6,
+    "callsPerFrame": 424,
+    "trisPerFrame": 999365,
+    "compiles": 0,
+    "canvas": "1280x720"
+   },
+   {
+    "at": [
+     0,
+     -40
+    ],
+    "frames": 1,
+    "msPerFrame": null,
+    "jsAvg": 7557.5,
+    "jsP90": 7557.5,
+    "callsPerFrame": 560,
+    "trisPerFrame": 1070569,
+    "compiles": 2,
+    "canvas": "1280x720"
+   },
+   {
+    "at": [
+     0,
+     -58
+    ],
+    "frames": 3,
+    "msPerFrame": 1857.9,
+    "jsAvg": 8.77,
+    "jsP90": 16.1,
+    "callsPerFrame": 369,
+    "trisPerFrame": 576779,
+    "compiles": 0,
+    "canvas": "1280x720"
+   },
+   {
+    "at": [
+     0,
+     -70
+    ],
+    "frames": 3,
+    "msPerFrame": 1118.3,
+    "jsAvg": 5.13,
+    "jsP90": 8.7,
+    "callsPerFrame": 261,
+    "trisPerFrame": 489354,
+    "compiles": 0,
+    "canvas": "1280x720"
+   }
+  ],
+  "errors": []
+ },
+ {
+  "device": "laptop",
+  "quality": "medium",
+  "game": "zoo",
+  "loadMs": 2380,
+  "compilesAtLoad": 11,
+  "avg": {
+   "msPerFrame": 804.8,
+   "jsAvg": 6.6,
+   "callsPerFrame": 573.9,
+   "trisPerFrame": 662517.3
+  },
+  "canvasEnd": "1280x720",
+  "spots": [
+   {
+    "at": [
+     0.7,
+     9.7
+    ],
+    "frames": 10,
+    "msPerFrame": 610.4,
+    "jsAvg": 9.31,
+    "jsP90": 22.5,
+    "callsPerFrame": 695,
+    "trisPerFrame": 751014,
+    "compiles": 0,
+    "canvas": "1280x720"
+   },
+   {
+    "at": [
+     -30,
+     9.7
+    ],
+    "frames": 5,
+    "msPerFrame": 888.8,
+    "jsAvg": 6.72,
+    "jsP90": 12.7,
+    "callsPerFrame": 708,
+    "trisPerFrame": 766633,
+    "compiles": 0,
+    "canvas": "1280x720"
+   },
+   {
+    "at": [
+     0,
+     9.7
+    ],
+    "frames": 6,
+    "msPerFrame": 1094,
+    "jsAvg": 8.07,
+    "jsP90": 11.3,
+    "callsPerFrame": 642,
+    "trisPerFrame": 723456,
+    "compiles": 0,
+    "canvas": "1280x720"
+   },
+   {
+    "at": [
+     30,
+     9.7
+    ],
+    "frames": 9,
+    "msPerFrame": 650.4,
+    "jsAvg": 7.2,
+    "jsP90": 14.3,
+    "callsPerFrame": 624,
+    "trisPerFrame": 744052,
+    "compiles": 0,
+    "canvas": "1280x720"
+   },
+   {
+    "at": [
+     70,
+     9.7
+    ],
+    "frames": 8,
+    "msPerFrame": 796.2,
+    "jsAvg": 5.41,
+    "jsP90": 8.4,
+    "callsPerFrame": 503,
+    "trisPerFrame": 642178,
+    "compiles": 0,
+    "canvas": "1280x720"
+   },
+   {
+    "at": [
+     120,
+     9.7
+    ],
+    "frames": 8,
+    "msPerFrame": 506.2,
+    "jsAvg": 4.24,
+    "jsP90": 6.7,
+    "callsPerFrame": 449,
+    "trisPerFrame": 565170,
+    "compiles": 0,
+    "canvas": "1280x720"
+   },
+   {
+    "at": [
+     160,
+     9.7
+    ],
+    "frames": 6,
+    "msPerFrame": 1087.8,
+    "jsAvg": 4.92,
+    "jsP90": 9.3,
+    "callsPerFrame": 396,
+    "trisPerFrame": 445118,
+    "compiles": 0,
+    "canvas": "1280x720"
+   }
+  ],
+  "errors": []
+ },
+ {
+  "device": "laptop",
+  "quality": "high",
+  "game": "grass",
+  "loadMs": 3970,
+  "compilesAtLoad": 33,
+  "avg": {
+   "msPerFrame": 427.3,
+   "jsAvg": 1296.1,
+   "callsPerFrame": 643,
+   "trisPerFrame": 1263427
+  },
+  "canvasEnd": "1280x720",
+  "spots": [
+   {
+    "at": [
+     0,
+     13.6
+    ],
+    "frames": 11,
+    "msPerFrame": 188.4,
+    "jsAvg": 7.05,
+    "jsP90": 11.3,
+    "callsPerFrame": 849,
+    "trisPerFrame": 1754251,
+    "compiles": 0,
+    "canvas": "1280x720"
+   },
+   {
+    "at": [
+     2.6,
+     4.2
+    ],
+    "frames": 2,
+    "msPerFrame": 257.7,
+    "jsAvg": 8.85,
+    "jsP90": 10.1,
+    "callsPerFrame": 831,
+    "trisPerFrame": 1665544,
+    "compiles": 0,
+    "canvas": "1280x720"
+   },
+   {
+    "at": [
+     -2.5,
+     -3.5
+    ],
+    "frames": 1,
+    "msPerFrame": null,
+    "jsAvg": 10.8,
+    "jsP90": 10.8,
+    "callsPerFrame": 757,
+    "trisPerFrame": 1561641,
+    "compiles": 0,
+    "canvas": "1280x720"
+   },
+   {
+    "at": [
+     1.3,
+     -19
+    ],
+    "frames": 1,
+    "msPerFrame": null,
+    "jsAvg": 14.1,
+    "jsP90": 14.1,
+    "callsPerFrame": 642,
+    "trisPerFrame": 1317033,
+    "compiles": 0,
+    "canvas": "1280x720"
+   },
+   {
+    "at": [
+     0,
+     -40
+    ],
+    "frames": 1,
+    "msPerFrame": null,
+    "jsAvg": 9020,
+    "jsP90": 9020,
+    "callsPerFrame": 574,
+    "trisPerFrame": 1070583,
+    "compiles": 2,
+    "canvas": "1280x720"
+   },
+   {
+    "at": [
+     0,
+     -58
+    ],
+    "frames": 5,
+    "msPerFrame": 1422.1,
+    "jsAvg": 7.78,
+    "jsP90": 18.9,
+    "callsPerFrame": 478,
+    "trisPerFrame": 781181,
+    "compiles": 0,
+    "canvas": "1280x720"
+   },
+   {
+    "at": [
+     0,
+     -70
+    ],
+    "frames": 5,
+    "msPerFrame": 1123.1,
+    "jsAvg": 4.02,
+    "jsP90": 6.4,
+    "callsPerFrame": 370,
+    "trisPerFrame": 693756,
+    "compiles": 0,
+    "canvas": "1280x720"
+   }
+  ],
+  "errors": []
+ },
+ {
+  "device": "laptop",
+  "quality": "high",
+  "game": "zoo",
+  "loadMs": 2488,
+  "compilesAtLoad": 20,
+  "avg": {
+   "msPerFrame": 1026.6,
+   "jsAvg": 6.8,
+   "callsPerFrame": 907.9,
+   "trisPerFrame": 1001989.1
+  },
+  "canvasEnd": "1280x720",
+  "spots": [
+   {
+    "at": [
+     0.7,
+     9.7
+    ],
+    "frames": 5,
+    "msPerFrame": 1105.5,
+    "jsAvg": 7.8,
+    "jsP90": 11.3,
+    "callsPerFrame": 1051,
+    "trisPerFrame": 1117492,
+    "compiles": 0,
+    "canvas": "1280x720"
+   },
+   {
+    "at": [
+     -30,
+     9.7
+    ],
+    "frames": 6,
+    "msPerFrame": 815.2,
+    "jsAvg": 7.63,
+    "jsP90": 11.2,
+    "callsPerFrame": 986,
+    "trisPerFrame": 1045498,
+    "compiles": 0,
+    "canvas": "1280x720"
+   },
+   {
+    "at": [
+     0,
+     9.7
+    ],
+    "frames": 5,
+    "msPerFrame": 1342.9,
+    "jsAvg": 6.86,
+    "jsP90": 11.5,
+    "callsPerFrame": 985,
+    "trisPerFrame": 1072034,
+    "compiles": 0,
+    "canvas": "1280x720"
+   },
+   {
+    "at": [
+     30,
+     9.7
+    ],
+    "frames": 8,
+    "msPerFrame": 810.6,
+    "jsAvg": 7.36,
+    "jsP90": 10.6,
+    "callsPerFrame": 945,
+    "trisPerFrame": 1068778,
+    "compiles": 0,
+    "canvas": "1280x720"
+   },
+   {
+    "at": [
+     70,
+     9.7
+    ],
+    "frames": 6,
+    "msPerFrame": 1079.1,
+    "jsAvg": 5.27,
+    "jsP90": 6.5,
+    "callsPerFrame": 857,
+    "trisPerFrame": 1002678,
+    "compiles": 0,
+    "canvas": "1280x720"
+   },
+   {
+    "at": [
+     120,
+     9.7
+    ],
+    "frames": 4,
+    "msPerFrame": 1345.9,
+    "jsAvg": 8.55,
+    "jsP90": 20.6,
+    "callsPerFrame": 792,
+    "trisPerFrame": 913748,
+    "compiles": 0,
+    "canvas": "1280x720"
+   },
+   {
+    "at": [
+     160,
+     9.7
+    ],
+    "frames": 6,
+    "msPerFrame": 686.7,
+    "jsAvg": 4.37,
+    "jsP90": 4.9,
+    "callsPerFrame": 739,
+    "trisPerFrame": 793696,
+    "compiles": 0,
+    "canvas": "1280x720"
+   }
+  ],
+  "errors": []
+ }
+]
