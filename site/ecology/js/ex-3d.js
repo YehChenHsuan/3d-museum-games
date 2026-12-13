@@ -11,7 +11,7 @@ const Eco3D = {
   lib: null, loading: null, renderer: null, failed: false,
   preload() {
     if (this.lib || this.loading || this.failed) return this.loading;
-    this.loading = import('../vendor/three/three.module.min.js').then(m => (this.lib = m)).catch(e => { this.failed = true; this.loading = null; throw e; });
+    this.loading = import(new URL('../vendor/three/three.module.min.js', document.baseURI).href).then(m => (this.lib = m)).catch(e => { this.failed = true; this.loading = null; throw e; });
     return this.loading;
   },
   supportsGL() {

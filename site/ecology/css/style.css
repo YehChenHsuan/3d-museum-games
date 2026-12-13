@@ -200,7 +200,7 @@ button { font-family: inherit; color: inherit; cursor: pointer; }
 .chain { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: space-evenly; padding: 30px 12px 12px; background: linear-gradient(#e8f8ff, #e9f8df); }
 .chain-title { font-size: clamp(20px, 3vw, 30px); font-weight: 900; color: var(--d); }
 .chain-row { display: flex; align-items: center; gap: clamp(2px, 1vw, 10px); flex-wrap: nowrap; }
-.chain-slot { width: clamp(62px, 11vw, 120px); aspect-ratio: 1; border-radius: 20px; border: 4px dashed var(--c); display: flex; flex-direction: column; align-items: center; justify-content: center; background: #fff8; color: var(--c); font-size: 22px; }
+.chain-slot { width: clamp(44px, 13vw, 120px); flex: 0 1 auto; aspect-ratio: 1; border-radius: 20px; border: 4px dashed var(--c); display: flex; flex-direction: column; align-items: center; justify-content: center; background: #fff8; color: var(--c); font-size: 22px; }
 .chain-slot.fill { border-style: solid; background: #fff; animation: pop .35s; }
 .chain-arrow { font-size: clamp(18px, 3vw, 32px); color: var(--c); font-weight: 900; }
 .chain-row.flow .chain-arrow { animation: flow 1s ease-in-out infinite; color: #f0902c; }
