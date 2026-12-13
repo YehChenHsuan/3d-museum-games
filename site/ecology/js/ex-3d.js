@@ -61,7 +61,12 @@ const Eco3D = {
       const w = host.clientWidth || 1, h = host.clientHeight || 1;
       R.setSize(w, h, false); camera.aspect = w / h;
       // 直式畫面比較窄：鏡頭拉遠一點，整個場景才看得到
-      camera.fov = (opt.fov || 40) * (w / h < 1 ? Math.min(1.6, 1.15 / (w / h) ** 0.6) : 1);
+      const a = w / h, f0 = opt.fov || 40;
+      if (opt.fitWidth && a < 1.25) {
+        // 橫向排開的場景（輸送帶、山和海）：直式時保持左右看得到的寬度
+        const hh = Math.tan(f0 * Math.PI / 360) * 1.25;
+        camera.fov = Math.min(95, 2 * Math.atan(hh / a) * 180 / Math.PI);
+      } else camera.fov = f0 * (a < 1 ? Math.min(1.6, 1.15 / a ** 0.6) : 1);
       camera.updateProjectionMatrix();
     };
     const ro = new ResizeObserver(resize); ro.observe(host); resize();
@@ -280,7 +285,7 @@ defineExhibit({
   learn: '水會蒸發、變成雲、下雨、流回大海，一直循環',
   async start(ctx) {
     ctx.controls([]);
-    const E = await with3D(ctx, { sky: '#cfeeff', fogFar: 90, orbit: { dist: 24, yaw: 0, pitch: 0.38, auto: 0, yawRange: [-0.7, 0.7], minPitch: 0.2, maxPitch: 0.8, target: [0, 2.5, 0] } });
+    const E = await with3D(ctx, { sky: '#cfeeff', fogFar: 90, fitWidth: true, orbit: { dist: 24, yaw: 0, pitch: 0.38, auto: 0, yawRange: [-0.7, 0.7], minPitch: 0.2, maxPitch: 0.8, target: [0, 2.5, 0] } });
     if (!E) return;
     const { THREE, scene } = E;
     const sea = E.mesh(new THREE.BoxGeometry(10, 1, 9), '#3d9be9'); sea.position.set(-5, -0.5, 0); scene.add(sea);
@@ -371,7 +376,7 @@ defineExhibit({
   learn: '紙類、塑膠、鐵鋁罐、廚餘分開丟，資源才能再利用',
   async start(ctx) {
     ctx.controls([]);
-    const E = await with3D(ctx, { sky: '#ffe9cf', fogFar: 80, orbit: { dist: 17, yaw: 0, pitch: 0.5, auto: 0, yawRange: [-0.5, 0.5], minPitch: 0.3, maxPitch: 0.9, target: [0, 1, 0.5] } });
+    const E = await with3D(ctx, { sky: '#ffe9cf', fogFar: 80, fitWidth: true, orbit: { dist: 17, yaw: 0, pitch: 0.5, auto: 0, yawRange: [-0.5, 0.5], minPitch: 0.3, maxPitch: 0.9, target: [0, 1, 0.5] } });
     if (!E) return;
     const { THREE, scene } = E;
     const floor = E.mesh(new THREE.BoxGeometry(30, 0.4, 16), '#e9d8b8'); floor.position.y = -0.2; scene.add(floor);
