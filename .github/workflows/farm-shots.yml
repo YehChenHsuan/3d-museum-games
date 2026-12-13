@@ -1,0 +1,54 @@
+name: Food farm hall check
+
+# 用五種螢幕尺寸打開食農教育館的 12 個展品，截圖放到 farm-shots 分支。
+on:
+  push:
+    branches: ['farm-*', '!farm-shots']
+  workflow_dispatch:
+    inputs:
+      only:
+        description: "只測這些展品（用逗號分開，留空就全部測）"
+        default: ""
+
+permissions:
+  contents: write
+
+jobs:
+  shots:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Assemble the site (halls only, 3D games are not needed here)
+        run: |
+          mkdir -p root/3d-museum-games
+          cp -r site/. root/3d-museum-games/
+          for f in site/food-farm/js/*.js tools/farm-shots.mjs; do node --check "$f"; done
+      - name: Install browser
+        timeout-minutes: 12
+        run: |
+          npm i --no-save playwright@1
+          npx playwright install --with-deps chromium
+      - name: Play every exhibit and take screenshots
+        timeout-minutes: 28
+        env:
+          FARM_ONLY: ${{ inputs.only }}
+        run: |
+          (cd root && python3 -m http.server 8080 >/dev/null 2>&1 &)
+          sleep 2
+          mkdir -p shots
+          set -o pipefail
+          node tools/farm-shots.mjs http://127.0.0.1:8080/3d-museum-games/ shots 2>&1 | tee shots/log.txt
+      - name: Publish to the farm-shots branch
+        if: always()
+        run: |
+          mkdir -p /tmp/s && cp shots/* /tmp/s/ || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout --orphan farm-shots
+          git rm -rf . >/dev/null
+          cp /tmp/s/* . || true
+          git add *.png log.txt && git commit -m "Food farm hall screenshots" && git push -f origin farm-shots
