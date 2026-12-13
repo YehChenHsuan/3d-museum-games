@@ -270,3 +270,12 @@ button { font-family: var(--font); color: inherit; -webkit-tap-highlight-color: 
 .shake { animation: shake .4s; }
 @keyframes shake { 20% { transform: translateX(-8px); } 40% { transform: translateX(8px); } 60% { transform: translateX(-5px); } 80% { transform: translateX(5px); } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; } }
+
+/* 手機上按鈕不要太小（整頁會縮小，所以設計尺寸要放大一點） */
+.title-row .btn { min-height: 60px; font-size: 24px; padding: 0 24px; }
+.museum-back.btn-small { min-height: 56px; font-size: 22px; }
+.port .pager-arrow { width: 62px; }
+/* 直式畫面：工具按鈕排成四欄，避免超出畫面 */
+.port .controls.grid2, .port .controls.grid3 { grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.port .ctl.tool { min-height: 80px; font-size: 18px; }
+.port .ctl.tool .ctl-icon { font-size: 34px; }
