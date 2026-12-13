@@ -53,6 +53,17 @@ for(const [dev,quality] of runs){
         const js=s.js.slice().sort((a,b)=>a-b);
         return {frames:s.frames.length,msPerFrame:+span.toFixed(1),jsAvg:+(js.reduce((a,b)=>a+b,0)/Math.max(1,js.length)).toFixed(2),jsP90:+(js[Math.floor(js.length*.9)]||0).toFixed(2),
           callsPerFrame:Math.round(s.calls/Math.max(1,s.frames.length)),trisPerFrame:Math.round(s.tris/Math.max(1,s.frames.length)),compiles:s.compiles-s.c0,canvas:c.width+'x'+c.height};});
+      if(process.env.BREAKDOWN!=='0'&&dev==='phone')r.breakdown=await page.evaluate(()=>{
+        const M=window.__museum;if(!M)return null;const {scene,camera}=M;camera.updateMatrixWorld();
+        const tris=o=>{const g=o.geometry;if(!g)return 0;const n=(g.index?g.index.count:g.attributes.position?.count||0)/3;return n*(o.isInstancedMesh?o.count:1);};
+        const byTop=new Map(),byGeo=new Map();let total=0;
+        scene.children.forEach((top,i)=>{top.traverseVisible(o=>{if(!o.isMesh)return;const t=tris(o);total+=t;
+          const k=i+':'+(top.name||top.type)+'('+top.children.length+')';byTop.set(k,(byTop.get(k)||0)+t);
+          const g=o.geometry,gk=g.type+(g.parameters?JSON.stringify(g.parameters).slice(0,60):'')+(o.isInstancedMesh?' x'+o.count:'');byGeo.set(gk,(byGeo.get(gk)||0)+t);});});
+        const top=(m)=>[...m].sort((a,b)=>b[1]-a[1]).slice(0,14).map(([k,v])=>k+' '+Math.round(v));
+        return {total:Math.round(total),byTop:top(byTop),byGeo:top(byGeo)};
+      });
+      if(process.env.SHOTS!=='0'&&((dev==='phone'&&quality==='low')||(dev==='laptop'&&quality==='high')))await page.screenshot({path:`${out}/${g.key}-${dev}-${quality}-${spots.length}.jpg`,type:'jpeg',quality:70});
       spots.push({at:[x,z],...r});
     }
     const avg=k=>+(spots.reduce((a,s)=>a+(s[k]||0),0)/spots.length).toFixed(1);

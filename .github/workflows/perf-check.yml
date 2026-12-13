@@ -34,7 +34,7 @@ jobs:
         run: |
           (cd _site && python3 -m http.server 8080 >/dev/null 2>&1 &)
           sleep 2
-          node tools/perf-check.mjs http://127.0.0.1:8080/ perf
+          RUNS=phone:low,laptop:high BREAKDOWN=0 node tools/perf-check.mjs http://127.0.0.1:8080/ perf
       - name: Publish results to the perf-results branch
         if: always()
         run: |
