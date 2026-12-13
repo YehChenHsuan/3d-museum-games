@@ -1,6 +1,7 @@
 /* 食農教育館 — 外觀
  * 整個館用固定的設計尺寸（橫式 1280×720 上下、直式 720×1000 以上）再整體縮放，
  * 所以任何螢幕都是一整頁，換畫面用分頁切換，不需要捲動。 */
+[hidden] { display: none !important; }
 :root {
   --font: "Huninn", "jf-openhuninn", "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", system-ui, sans-serif;
   --ink: #4a3320; --muted: #8a6f55; --paper: #fffdf6; --cream: #fff7e6;
