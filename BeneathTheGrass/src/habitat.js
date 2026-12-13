@@ -38,7 +38,7 @@ function makeSky(scene){
 function blades(scene,mat,solids){
   // 依位置分成幾塊，鏡頭看不到的那幾塊就不畫
   const chunks=new Map();let pos,uv,idx,colors;
-  const pick=(x,z)=>{const k=Math.floor(x/16)+','+Math.floor(z/12);if(!chunks.has(k))chunks.set(k,{pos:[],uv:[],idx:[],colors:[]});({pos,uv,idx,colors}=chunks.get(k));};
+  const pick=(x,z)=>{const k=Math.floor(x/24)+','+Math.floor(z/22);if(!chunks.has(k))chunks.set(k,{pos:[],uv:[],idx:[],colors:[]});({pos,uv,idx,colors}=chunks.get(k));};
   function blade(x,z,y,len,wide,ang,lean,hue,bow=0){
     pick(x,z);const off=pos.length/3,ca=Math.cos(ang),sa=Math.sin(ang),tw=between(-.6,.6),sway=between(-.17,.17);
     const col=new T.Color().setHSL(hue,.25+ rng()*.12,.58+rng()*.16);
@@ -86,18 +86,22 @@ export function makeHabitat(scene){
   leafmat.onBeforeCompile=s=>{s.uniforms.grassClock=wind;s.vertexShader='uniform float grassClock;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\ntransformed.x+=uv.y*uv.y*.19*sin(position.z*.39+grassClock*.74); transformed.z+=uv.y*uv.y*.11*cos(position.x*.51+grassClock*.63);');};
   const solids=[],staticWorld=joint(scene);
   {
-    // 地面切成 8×5 塊，只畫看得到的
-    const nx=130,nz=232,cols=[],shade=[];
-    for(let iz=0;iz<=nz;iz++)for(let ix=0;ix<=nx;ix++){const x=-38+76*ix/nx,z=-98+128*iz/nz;shade.push(.65+.24*Math.sin(x*.83+z*.38)*Math.sin(z*.65)+rng()*.13);}
-    for(let z0=0;z0<nz;z0+=29)for(let x0=0;x0<nx;x0+=26){
-      const z1=Math.min(nz,z0+29),x1=Math.min(nx,x0+26),w=x1-x0+1,pos=[],uv=[],idx=[],colors=[];
-      for(let iz=z0;iz<=z1;iz++)for(let ix=x0;ix<=x1;ix++){
-        const x=-38+76*ix/nx,z=-98+128*iz/nz;pos.push(x,height(x,z),z);uv.push(x/3.1,z/3.1);
-        const path=1-smooth(.5,3.8,Math.abs(x-center(z))),n=shade[iz*(nx+1)+ix];
-        colors.push(n+.34*path,n*.83+.29*path,n*.65+.22*path);
-        if(ix>x0&&iz>z0){const d=(iz-z0)*w+(ix-x0),b=d-w;idx.push(b-1,d-1,b,b,d-1,d);}
-      }put(scene,geometry(pos,uv,idx,colors),groundmat);
+    // 地面先整片算好（法線才連續、接縫看不出來），再切成 4×4 塊，只畫看得到的
+    const pos=[],uv=[],idx=[],colors=[],nx=130,nz=232,w=nx+1;
+    for(let iz=0;iz<=nz;iz++)for(let ix=0;ix<=nx;ix++){
+      const x=-38+76*ix/nx,z=-98+128*iz/nz;pos.push(x,height(x,z),z);uv.push(x/3.1,z/3.1);
+      const path=1-smooth(.5,3.8,Math.abs(x-center(z))),n=.65+.24*Math.sin(x*.83+z*.38)*Math.sin(z*.65)+rng()*.13;
+      colors.push(n+.34*path,n*.83+.29*path,n*.65+.22*path);
+      if(ix&&iz){const d=iz*w+ix,b=d-w;idx.push(b-1,d-1,b,b,d-1,d);}
     }
+    const whole=geometry(pos,uv,idx,colors),attrs=['position','normal','uv','color'].map(k=>[k,whole.getAttribute(k)]);
+    for(let z0=0;z0<nz;z0+=58)for(let x0=0;x0<nx;x0+=33){
+      const z1=Math.min(nz,z0+58),x1=Math.min(nx,x0+33),cw=x1-x0+1,part=new T.BufferGeometry(),ci=[];
+      for(const [k,a] of attrs){const out=[];for(let iz=z0;iz<=z1;iz++)for(let ix=x0;ix<=x1;ix++){const v=iz*w+ix;for(let c=0;c<a.itemSize;c++)out.push(a.array[v*a.itemSize+c]);}part.setAttribute(k,new T.Float32BufferAttribute(out,a.itemSize));}
+      for(let iz=z0+1;iz<=z1;iz++)for(let ix=x0+1;ix<=x1;ix++){const d=(iz-z0)*cw+(ix-x0),b=d-cw;ci.push(b-1,d-1,b,b,d-1,d);}
+      part.setIndex(ci);put(scene,part,groundmat);
+    }
+    whole.dispose();
   }
   blades(scene,leafmat,solids);
   const rockMat=new T.MeshStandardMaterial({map:soil,bumpMap:soil,bumpScale:.08,color:'#c1c0a8',roughness:.86}),stone=new T.IcosahedronGeometry(1,1);
@@ -110,7 +114,7 @@ export function makeHabitat(scene){
     grains.push({z,matrix:dummy.matrix.clone(),color:new T.Color(['#695241','#7c6751','#594939','#ac9977','#443c34'][i%5])});
   }
   const pebbles=[];
-  for(let z0=-35;z0<18;z0+=9){const set=grains.filter(g=>g.z>=z0&&g.z<z0+9);if(!set.length)continue;
+  for(let z0=-35;z0<18;z0+=18){const set=grains.filter(g=>g.z>=z0&&g.z<z0+18);if(!set.length)continue;
     const peb=new T.InstancedMesh(pebFine,pebMat,set.length);set.forEach((g,i)=>{peb.setMatrixAt(i,g.matrix);peb.setColorAt(i,g.color);});
     peb.computeBoundingSphere();peb.receiveShadow=true;scene.add(peb);pebbles.push(peb);}
   const wet=new T.MeshStandardMaterial({color:'#6d9c8a',roughness:.11,metalness:.35,envMapIntensity:1.05});
@@ -185,7 +189,7 @@ export function makeHabitat(scene){
       }
     }
   }
-  mergeStatic(staticWorld,14);
+  mergeStatic(staticWorld,22);
   return {solids,update:(t,cam)=>{wind.value=t;if(cam)sky.position.copy(cam.position);},
     detail:level=>{for(const p of pebbles)p.geometry=level==='low'?pebPlain:pebFine;}};
 }

@@ -140,16 +140,18 @@ export function newNeighbors(scene){
   if(id==='bee'||id==='butterfly')flower(scene,s);
   // Batch only static children; moving wing covers and joints stay independent.
   if(id!=='cricket'&&id!=='hopper')mergeStatic(body);
-  const position=V(0,0,0);
-  return (t,targets)=>{
+  const position=V(0,0,0);let placed=false;
+  return (t,targets,viewer)=>{
+   // 離太遠（被霧遮住、也點不到）就不畫、不算動作
+   if(viewer){root.visible=Math.hypot(s.x-viewer.x,s.z-viewer.z)<22;if(!root.visible&&placed){targets[id]=position;return;}}
    const a=t*(id==='slug'?.16:flying?.86:.55);
    const x=s.x+Math.sin(a)*.25,z=s.z+Math.cos(a)*.24;
    let y=height(x,z);
    if(flying)y=(id==='dragonfly'?.81:height(s.x,s.z)+1.34)+.16*Math.sin(t*1.71);
    if(jumping){const phase=t*(id==='hopper'?.54:.69)%1;y+=phase<.30?Math.sin(Math.PI*phase/.30)*(id==='hopper'?.62:id==='springtail'?.47:.34):0;}
    root.position.set(x,y+.018,z);root.rotation.y=Math.atan2(Math.cos(a)*.25,-Math.sin(a)*.24);
-   pose(t);targets[id]=position.set(x,y+(flying?.26:id==='millipede'?.13:.20),z);
+   pose(t);targets[id]=position.set(x,y+(flying?.26:id==='millipede'?.13:.20),z);placed=true;
   };
  });
- return (t,targets)=>{for(const update of tracks)update(t,targets);};
+ return (t,targets,viewer)=>{for(const update of tracks)update(t,targets,viewer);};
 }

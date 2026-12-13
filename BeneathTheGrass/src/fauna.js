@@ -105,7 +105,7 @@ function worm(scene){
   const m=put(scene,g,new T.MeshPhysicalMaterial({vertexColors:true,roughness:.44,clearcoat:.28,clearcoatRoughness:.34,side:T.DoubleSide}));
   m.frustumCulled=false;
   const circle=Array.from({length:sides+1},(_,j)=>[Math.cos(j/sides*Math.PI*2),Math.sin(j/sides*Math.PI*2)]);
-  return t=>{
+  const step=t=>{
     let target;
     for(let i=0;i<=count;i++){
       const u=i/count,p=wormPoint(t,u),q=wormPoint(t,u+.003),dx=q.x-p.x,dz=q.z-p.z,mag=Math.hypot(dx,dz),r=rings[i]*(1+.085*Math.sin(12*u-t*2.35));
@@ -114,17 +114,21 @@ function worm(scene){
       if(i===count/2)target=V(p.x,y,p.z);
     }verts.needsUpdate=true;g.computeVertexNormals();return target;
   };
+  step.mesh=m;return step;
 }
 export function creatures(scene){
   const ants=Array.from({length:6},(_,i)=>ant(scene,i)),lady=beetle(scene),gastropod=snail(scene),annelid=worm(scene);
-  let tracked=0;
+  let tracked=0,wormAt=null;
   return (t,visitor,holdAnt)=>{
+    // 蚯蚓每格都要重算整條身體的形狀，離很遠時就沿用上一格
+    const wormNear=!wormAt||Math.hypot(wormAt.x-visitor.x,wormAt.z-visitor.z)<26;
     const colony=ants.map(f=>f(t));
     if(!holdAnt){
       let closest=Infinity;
       colony.forEach((a,i)=>{const d=Math.hypot(a.x-visitor.x,a.z-visitor.z);if(d<closest){closest=d;tracked=i;}});
     }
-    return {ant:colony[tracked],beetle:lady(t),snail:gastropod(t),worm:annelid(t)};
+    annelid.mesh.visible=wormNear;if(wormNear)wormAt=annelid(t);
+    return {ant:colony[tracked],beetle:lady(t),snail:gastropod(t),worm:wormAt};
   };
 }
 

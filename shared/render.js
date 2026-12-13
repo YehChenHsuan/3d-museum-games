@@ -1,6 +1,6 @@
 // 畫面管線：依「畫面品質」切換解析度、陰影與柔光後製。
 // 預設「自動」：先依顯示卡猜一個等級，遊戲中持續量測每格時間，
-// 太慢就自動降低解析度，仍然太慢再關掉陰影；有餘裕時再慢慢把解析度調回來。
+// 太慢就先降畫質等級（關陰影、昂貴材質），仍然太慢再降解析度；有餘裕時再慢慢把解析度調回來。
 import * as T from 'three';
 import {EffectComposer} from 'three/addons/postprocessing/EffectComposer.js';
 import {RenderPass} from 'three/addons/postprocessing/RenderPass.js';
@@ -68,9 +68,11 @@ export function createPipeline(renderer,scene,camera,settings,{bloom=.32,thresho
   function adapt(){
     const now=performance.now(),dt=now-last;last=now;if(dt>250||document.hidden)return;acc+=dt;n++;
     if(acc<1500)return;const avg=acc/n;acc=0;n=0;
+    // 太慢時先降一級畫質（關陰影與昂貴材質，對三角形很多的場景最有效），已經是最低一級才再降解析度
     if(avg>26){good=0;
-      if(scale>.6){scale=Math.max(.6,scale-.15);build();}
-      else{const i=LEVELS.indexOf(autoLevel);if(i>0){autoLevel=LEVELS[i-1];scale=1;build();}}
+      const i=LEVELS.indexOf(autoLevel);
+      if(i>0){autoLevel=LEVELS[i-1];build();}
+      else if(scale>.6){scale=Math.max(.6,scale-.15);build();}
     }else if(avg<18.5){if(++good>=3&&scale<1){good=0;scale=Math.min(1,scale+.1);build();}}
     else good=0;
   }

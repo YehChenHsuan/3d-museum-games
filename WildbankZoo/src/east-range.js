@@ -156,5 +156,5 @@ export function eastRange(scene){
  }
  for(const x of [50,73,96,119,142,165]){const region=regions[Math.round((x-50)/23)],c=document.createElement('canvas');c.width=512;c.height=112;const ctx=c.getContext('2d');ctx.fillStyle='#304735';ctx.fillRect(0,0,512,112);ctx.fillStyle='#f0e4c6';ctx.font='bold 48px Microsoft JhengHei';ctx.fillText(region,24,73);const map=new T.CanvasTexture(c);map.colorSpace=T.SRGBColorSpace;
   const sign=piece(gallery,new T.BoxGeometry(1.65,.41,.07),new T.MeshStandardMaterial({map}),x,1.42,6.82);line(gallery,'#7f7054',[x,0,6.82],[x,1.4,6.82],.051,.046);}
- batch(gallery);return {targets,update(t,p){for(const f of actors)f(t,p);}};
+ batch(gallery,40);return {targets,update(t,p){for(const f of actors)f(t,p);}};
 }

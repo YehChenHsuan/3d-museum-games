@@ -50,7 +50,9 @@ async function launch(){
   const beyond=meadow(scene);
   shell.progress(.8,'新生物登場：熊蟬、水黽、吉丁蟲…');await nextFrame();
   const extra=bonus(scene);
-  const pipeline=createPipeline(renderer,scene,camera,shell.settings,{bloom:.28,threshold:.9,onLevel:l=>world.detail(l)});
+  const pipeline=createPipeline(renderer,scene,camera,shell.settings,{bloom:.28,threshold:.9,onLevel:l=>{world.detail(l);
+    // 「流暢」時看得近一點：60 公尺外本來就幾乎被霧蓋住，不畫可以省下大量三角形
+    camera.far=l==='low'?60:80;camera.updateProjectionMatrix();}});
   const p={...start},keys=new Set();let yaw=0,pitch=.055,mode='menu',begun=false,focus=null,drag=null,savedAngles=null;
   let t=0,last=performance.now(),gait=0,stepAt=0,updates=0,targets={},closeSite=null,auto=null;
   let found;

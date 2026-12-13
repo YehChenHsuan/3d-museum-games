@@ -126,7 +126,7 @@ function scenery(scene){
   blade(p,bladeMat,[[x-.19,y,z],[x+.19,y,z],[x+.27+bend*.2,y+h*.56,z+.20],[x+bend,y+h,z+.70],[x-.20+bend*.20,y+h*.56,z+.15]]);
  }
  for(const s of meadowSites.filter(s=>['lacewing','hoverfly','hawkmoth'].includes(s.id))){const x=s.x+.32,z=s.z-.15,y=height(x,z);line(p,'#81975c',[[x,y,z],[x,y+1.02,z]],[.045,.024]);for(let i=0;i<8;i++){const a=i*.785;const petal=oval(p,i%2?'#dbb3bf':'#e5cbd1',x+.18*Math.sin(a),y+1.04,z+.18*Math.cos(a),.096,.039,.18);petal.rotation.y=a;}oval(p,'#cfaa53',x,y+1.07,z,.11,.09,.11);}
- mergeStatic(p,12);
+ mergeStatic(p,22);
 }
 export function meadow(scene){
  scenery(scene);

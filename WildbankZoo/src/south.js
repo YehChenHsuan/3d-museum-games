@@ -178,5 +178,5 @@ export function southRange(scene){
    });
   }
  }
- batch(land);return {targets,update(t,viewer,yaw){for(const f of tracks)f(t,viewer,yaw);}};
+ batch(land,40);return {targets,update(t,viewer,yaw){for(const f of tracks)f(t,viewer,yaw);}};
 }
