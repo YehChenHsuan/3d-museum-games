@@ -15,6 +15,9 @@ export function joint(p,x=0,y=0,z=0){const g=new T.Group();g.position.set(x,y,z)
 export function put(p,g,m,x=0,y=0,z=0){const mesh=new T.Mesh(g,typeof m==='string'?paint(m):m);mesh.position.set(x,y,z);mesh.castShadow=true;mesh.receiveShadow=true;p.add(mesh);return mesh;}
 const sphere=new T.SphereGeometry(1,32,22);
 export function oval(p,m,x,y,z,a,b,c){const s=put(p,sphere,m,x,y,z);s.scale.set(a,b,c);return s;}
+// 小石子、草籽這類小東西用面數少的球就夠了（遠看一樣圓），整片場景省下大量三角形
+const pebble=new T.SphereGeometry(1,12,8);
+export function grain(p,m,x,y,z,a,b,c){const s=put(p,pebble,m,x,y,z);s.scale.set(a,b,c);return s;}
 export function taper(p,m,pts,radii,sides=9){
   const centers=pts.map(pt=>Array.isArray(pt)?V(...pt):pt);const pos=[],uv=[],ix=[];
   for(let i=0;i<centers.length;i++){
@@ -32,11 +35,17 @@ export function geometry(pos,uv,ix,colors){
   const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(pos,3));g.setAttribute('uv',new T.Float32BufferAttribute(uv,2));
   if(colors)g.setAttribute('color',new T.Float32BufferAttribute(colors,3));g.setIndex(ix);g.computeVertexNormals();return g;
 }
-export function mergeStatic(parent){
+// 把靜態零件合併成少數幾個網格以減少繪製次數。
+// chunk>0 時再依位置切成一格一格（chunk 公尺見方），走到哪裡只畫看得到的那幾格，遠處和背後的就不畫。
+const mid=new T.Vector3();
+export function mergeStatic(parent,chunk=0){
   const mats=new Map();for(const m of [...parent.children]){if(!m.isMesh)continue;
     m.updateMatrix();const g=m.geometry.index?m.geometry.toNonIndexed():m.geometry.clone();g.applyMatrix4(m.matrix);
-    const list=mats.get(m.material)??[];list.push(g);mats.set(m.material,list);parent.remove(m);
-  }for(const [mat,geos] of mats){put(parent,mergeGeometries(geos),mat);geos.forEach(g=>g.dispose());}
+    let key=m.material;
+    if(chunk){g.computeBoundingBox();g.boundingBox.getCenter(mid);key=[m.material,Math.floor(mid.x/chunk),Math.floor(mid.z/chunk)];}
+    const id=chunk?key.map(k=>typeof k==='object'?k.uuid:k).join():key;
+    const e=mats.get(id)??{mat:m.material,geos:[]};e.geos.push(g);mats.set(id,e);parent.remove(m);
+  }for(const {mat,geos} of mats.values()){put(parent,mergeGeometries(geos),mat);geos.forEach(g=>g.dispose());}
 }
 function noiseMap(seed,n){
   const rng=random(seed),data=Array.from({length:n*n},()=>rng());

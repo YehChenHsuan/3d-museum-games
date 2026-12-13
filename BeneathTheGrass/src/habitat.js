@@ -1,5 +1,5 @@
 import * as T from 'three';
-import {V,joint,put,oval,paint,taper,geometry,mergeStatic,textured} from './art.js';
+import {V,joint,put,oval,grain,paint,taper,geometry,mergeStatic,textured} from './art.js';
 import {random,height,center,pond,rocks,leafPoint,clamp,smooth} from './world.js';
 const rng=random(19827),between=(a,b)=>a+(b-a)*rng();
 function arch(z,a){
@@ -24,7 +24,7 @@ function roofLeaf(p,mat,vein,length,width,point){
     const t=i/11;const pts=[sample(t,0),sample(t+.034,side*.51),sample(t+.063,side*.90)].map(q=>[q.x,q.y+.021,q.z]);taper(p,vein,pts,[.025,.018,.004],5);
   }
 }
-function sky(scene){
+function makeSky(scene){
   const m=new T.ShaderMaterial({side:T.BackSide,depthWrite:false,
     vertexShader:'varying vec3 d;void main(){d=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
     fragmentShader:`varying vec3 d;void main(){vec3 n=normalize(d);float h=smoothstep(-.05,.8,n.y);
@@ -32,12 +32,15 @@ function sky(scene){
       float s=max(dot(n,normalize(vec3(-.48,.63,-.44))),0.);
       c+=vec3(.18,.12,.055)*pow(s,11.)+vec3(.32,.25,.17)*smoothstep(.995,.999,s);
       gl_FragColor=vec4(c,1.);}`});
-  scene.add(new T.Mesh(new T.SphereGeometry(120,32,16),m));
+  // 天空跟著鏡頭走，半徑小一點，鏡頭的可視距離就能縮短（遠處本來就被霧遮住）
+  const sky=new T.Mesh(new T.SphereGeometry(70,32,16),m);sky.frustumCulled=false;sky.renderOrder=-1;scene.add(sky);return sky;
 }
 function blades(scene,mat,solids){
-  const pos=[],uv=[],idx=[],colors=[];
+  // 依位置分成幾塊，鏡頭看不到的那幾塊就不畫
+  const chunks=new Map();let pos,uv,idx,colors;
+  const pick=(x,z)=>{const k=Math.floor(x/16)+','+Math.floor(z/12);if(!chunks.has(k))chunks.set(k,{pos:[],uv:[],idx:[],colors:[]});({pos,uv,idx,colors}=chunks.get(k));};
   function blade(x,z,y,len,wide,ang,lean,hue,bow=0){
-    const off=pos.length/3,ca=Math.cos(ang),sa=Math.sin(ang),tw=between(-.6,.6),sway=between(-.17,.17);
+    pick(x,z);const off=pos.length/3,ca=Math.cos(ang),sa=Math.sin(ang),tw=between(-.6,.6),sway=between(-.17,.17);
     const col=new T.Color().setHSL(hue,.25+ rng()*.12,.58+rng()*.16);
     for(let i=0;i<=12;i++){
       const t=i/12,r=wide*(1-t**1.48)*(.71+.29*Math.sin(t*Math.PI))+.004,phi=ang+tw*t;
@@ -68,10 +71,13 @@ function blades(scene,mat,solids){
     blade(x,z,height(x,z),len,.52,angle,lean,.225,len*.41);
     solids.push({x,z,r:.3});
   }
-  const m=put(scene,geometry(pos,uv,idx,colors),mat);m.frustumCulled=false;
+  for(const c of chunks.values()){
+    const g=geometry(c.pos,c.uv,c.idx,c.colors);g.computeBoundingSphere();g.boundingSphere.radius+=.6;// 風吹擺動的空間
+    put(scene,g,mat);
+  }
 }
 export function makeHabitat(scene){
-  sky(scene);
+  const sky=makeSky(scene);
   const soil=textured('earth'),wood=textured('bark'),green=textured('leaf');
   const groundmat=new T.MeshStandardMaterial({map:soil,bumpMap:soil,bumpScale:.085,roughness:.96,vertexColors:true});
   const bark=new T.MeshStandardMaterial({map:wood,bumpMap:wood,bumpScale:.065,roughness:.85,side:T.DoubleSide});
@@ -80,23 +86,33 @@ export function makeHabitat(scene){
   leafmat.onBeforeCompile=s=>{s.uniforms.grassClock=wind;s.vertexShader='uniform float grassClock;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\ntransformed.x+=uv.y*uv.y*.19*sin(position.z*.39+grassClock*.74); transformed.z+=uv.y*uv.y*.11*cos(position.x*.51+grassClock*.63);');};
   const solids=[],staticWorld=joint(scene);
   {
-    const pos=[],uv=[],idx=[],colors=[],nx=130,nz=232;
-    for(let iz=0;iz<=nz;iz++)for(let ix=0;ix<=nx;ix++){
-      const x=-38+76*ix/nx,z=-98+128*iz/nz;pos.push(x,height(x,z),z);uv.push(x/3.1,z/3.1);
-      const path=1-smooth(.5,3.8,Math.abs(x-center(z))),n=.65+.24*Math.sin(x*.83+z*.38)*Math.sin(z*.65)+rng()*.13;
-      colors.push(n+.34*path,n*.83+.29*path,n*.65+.22*path);
-      if(ix&&iz){const d=iz*(nx+1)+ix,b=d-nx-1;idx.push(b-1,d-1,b,b,d-1,d);}
-    }put(scene,geometry(pos,uv,idx,colors),groundmat);
+    // 地面切成 8×5 塊，只畫看得到的
+    const nx=130,nz=232,cols=[],shade=[];
+    for(let iz=0;iz<=nz;iz++)for(let ix=0;ix<=nx;ix++){const x=-38+76*ix/nx,z=-98+128*iz/nz;shade.push(.65+.24*Math.sin(x*.83+z*.38)*Math.sin(z*.65)+rng()*.13);}
+    for(let z0=0;z0<nz;z0+=29)for(let x0=0;x0<nx;x0+=26){
+      const z1=Math.min(nz,z0+29),x1=Math.min(nx,x0+26),w=x1-x0+1,pos=[],uv=[],idx=[],colors=[];
+      for(let iz=z0;iz<=z1;iz++)for(let ix=x0;ix<=x1;ix++){
+        const x=-38+76*ix/nx,z=-98+128*iz/nz;pos.push(x,height(x,z),z);uv.push(x/3.1,z/3.1);
+        const path=1-smooth(.5,3.8,Math.abs(x-center(z))),n=shade[iz*(nx+1)+ix];
+        colors.push(n+.34*path,n*.83+.29*path,n*.65+.22*path);
+        if(ix>x0&&iz>z0){const d=(iz-z0)*w+(ix-x0),b=d-w;idx.push(b-1,d-1,b,b,d-1,d);}
+      }put(scene,geometry(pos,uv,idx,colors),groundmat);
+    }
   }
   blades(scene,leafmat,solids);
   const rockMat=new T.MeshStandardMaterial({map:soil,bumpMap:soil,bumpScale:.08,color:'#c1c0a8',roughness:.86}),stone=new T.IcosahedronGeometry(1,1);
   for(const r of rocks){const m=put(staticWorld,stone,rockMat,r.x,height(r.x,r.z)+r.r*.22,r.z);m.scale.set(r.r,r.r*.76,r.r*.88);m.rotation.y=between(0,3.3);}
   // Mineral grains and fragments provide parallax right at the visitor's feet.
-  const peb=new T.InstancedMesh(new T.IcosahedronGeometry(1,1),new T.MeshStandardMaterial({roughness:.88,bumpMap:soil,bumpScale:.018}),4500),dummy=new T.Object3D();
-  for(let i=0;i<4500;i++){const x=between(-13,13),z=between(-35,18),r=between(.022,.132);
+  // 依位置分成幾群，看不到的那群不畫；畫質「流暢」時改用面數較少的石子
+  const pebFine=new T.IcosahedronGeometry(1,1),pebPlain=new T.IcosahedronGeometry(1,0),pebMat=new T.MeshStandardMaterial({roughness:.88,bumpMap:soil,bumpScale:.018}),dummy=new T.Object3D();
+  const grains=[];for(let i=0;i<4500;i++){const x=between(-13,13),z=between(-35,18),r=between(.022,.132);
     dummy.position.set(x,height(x,z)+r*.19,z);dummy.rotation.set(rng(),rng()*6,rng());dummy.scale.set(r*between(.75,1.6),r*between(.35,.77),r);dummy.updateMatrix();
-    peb.setMatrixAt(i,dummy.matrix);peb.setColorAt(i,new T.Color(['#695241','#7c6751','#594939','#ac9977','#443c34'][i%5]));
-  }peb.receiveShadow=true;scene.add(peb);
+    grains.push({z,matrix:dummy.matrix.clone(),color:new T.Color(['#695241','#7c6751','#594939','#ac9977','#443c34'][i%5])});
+  }
+  const pebbles=[];
+  for(let z0=-35;z0<18;z0+=9){const set=grains.filter(g=>g.z>=z0&&g.z<z0+9);if(!set.length)continue;
+    const peb=new T.InstancedMesh(pebFine,pebMat,set.length);set.forEach((g,i)=>{peb.setMatrixAt(i,g.matrix);peb.setColorAt(i,g.color);});
+    peb.computeBoundingSphere();peb.receiveShadow=true;scene.add(peb);pebbles.push(peb);}
   const wet=new T.MeshStandardMaterial({color:'#6d9c8a',roughness:.11,metalness:.35,envMapIntensity:1.05});
   oval(staticWorld,wet,pond.x,-.108,pond.z,pond.rx,.025,pond.rz);
   const drop=new T.MeshPhysicalMaterial({color:'#d7eedb',metalness:.14,roughness:.045,clearcoat:1,transparent:true,opacity:.77,envMapIntensity:1.5});
@@ -139,12 +155,12 @@ export function makeHabitat(scene){
   for(let i=0;i<62;i++){
     const z=between(-28.0,-13.5),side=i%2===0?1:-1,x=center(z)+side*between(2.68,3.48),y=height(x,z),h=between(.18,.58);
     taper(staticWorld,'#c5b799',[[x,y,z],[x+.035,y+h,z]],[.035,.025],7);
-    oval(staticWorld,'#c7ab83',x+.035,y+h,z,.13,.072,.13);
+    grain(staticWorld,'#c7ab83',x+.035,y+h,z,.13,.072,.13);
   }
   // Sparse seed husks mark the walk towards the roots.
   for(let i=0;i<43;i++){
     const z=14-i*1.05,x=(i%2?1:-1)*between(.88,1.25);
-    const m=oval(staticWorld,'#b79e6f',x,height(x,z)+.035,z,.035,.035,.108);m.rotation.y=between(-.8,.8);
+    const m=grain(staticWorld,'#b79e6f',x,height(x,z)+.035,z,.035,.035,.108);m.rotation.y=between(-.8,.8);
   }
   // Fine plant fibres, tiny scraps and moss soften the boundary of the exposed soil.
   const scrapMat=new T.MeshStandardMaterial({map:wood,side:T.DoubleSide,color:'#d5b27d',roughness:.90});
@@ -169,7 +185,8 @@ export function makeHabitat(scene){
       }
     }
   }
-  mergeStatic(staticWorld);
-  return {solids,update:t=>{wind.value=t;}};
+  mergeStatic(staticWorld,14);
+  return {solids,update:(t,cam)=>{wind.value=t;if(cam)sky.position.copy(cam.position);},
+    detail:level=>{for(const p of pebbles)p.geometry=level==='low'?pebPlain:pebFine;}};
 }
 

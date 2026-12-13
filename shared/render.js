@@ -7,6 +7,20 @@ import {RenderPass} from 'three/addons/postprocessing/RenderPass.js';
 import {UnrealBloomPass} from 'three/addons/postprocessing/UnrealBloomPass.js';
 import {OutputPass} from 'three/addons/postprocessing/OutputPass.js';
 const LEVELS=['low','medium','high'];
+// 建立渲染器前先判斷是不是較弱的設備：手機平板、記憶體或核心少的電腦不開反鋸齒（很吃顯示卡）
+export function likelyWeak(){
+  try{return matchMedia('(pointer:coarse)').matches||(navigator.deviceMemory||8)<=4||(navigator.hardwareConcurrency||8)<=4;}catch{return false;}
+}
+export function rendererOptions(){return {antialias:!likelyWeak()&&(devicePixelRatio||1)<2,powerPreference:'high-performance'};}
+// 「流暢」畫質時把很吃效能的材質效果（清漆、絨光、彩虹光、透光）暫時關掉，換回標準材質的算法；回到較高畫質時再恢復
+const RICH=['clearcoat','sheen','iridescence','transmission'];
+function lighten(scene,on){
+  scene.traverse(o=>{if(!o.material)return;for(const m of [].concat(o.material)){
+    if(!m.isMeshPhysicalMaterial)continue;
+    if(on){if(m.userData.rich)continue;m.userData.rich={};for(const k of RICH){m.userData.rich[k]=m[k];m[k]=0;}}
+    else if(m.userData.rich){for(const k of RICH)m[k]=m.userData.rich[k];delete m.userData.rich;}
+  }});
+}
 function guessLevel(renderer){
   try{
     const gl=renderer.getContext(),ext=gl.getExtension('WEBGL_debug_renderer_info');
@@ -17,15 +31,17 @@ function guessLevel(renderer){
   if((navigator.deviceMemory||8)<=4||matchMedia('(pointer:coarse)').matches)return 'low';
   return 'medium';
 }
-export function createPipeline(renderer,scene,camera,settings,{bloom=.32,threshold=.86}={}){
-  let composer=null,bloomPass=null,applied=null,level=null,scale=1,frames=0;
+export function createPipeline(renderer,scene,camera,settings,{bloom=.32,threshold=.86,onLevel=null}={}){
+  let composer=null,bloomPass=null,applied=null,level=null,shown=null,scale=1,frames=0;
   const auto=()=>settings.quality==='auto'||!LEVELS.includes(settings.quality);
   let autoLevel=guessLevel(renderer);
+  globalThis.__museum={renderer,scene,camera};// 給效能量測工具讀取
   const lights=[];scene.traverse(o=>{if(o.isDirectionalLight&&o.castShadow)lights.push(o);});
   function build(){
     applied=settings.quality;level=auto()?autoLevel:settings.quality;
     const max=level==='high'?2:level==='medium'?1.25:.9;
     renderer.setPixelRatio(Math.min(devicePixelRatio||1,max)*(auto()?scale:1));
+    if(level!==shown){shown=level;lighten(scene,level==='low');onLevel?.(level);}
     const shadows=level!=='low';
     renderer.shadowMap.type=level==='high'?T.PCFSoftShadowMap:T.PCFShadowMap;
     for(const l of lights){const want=level==='high'?2048:1024;if(l.shadow.mapSize.x!==want){l.shadow.mapSize.set(want,want);l.shadow.map?.dispose();l.shadow.map=null;}}
