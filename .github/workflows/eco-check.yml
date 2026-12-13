@@ -33,9 +33,7 @@ jobs:
       - name: Play every exhibit and take screenshots
         timeout-minutes: 25
         run: |
-          (cd root && python3 -m http.server 8080 >/dev/null 2>&1 &)
-          sleep 2
-          node tools/eco-shots.mjs http://127.0.0.1:8080/3d-museum-games/ shots
+          node tools/eco-shots.mjs https://yehchenhsuan.github.io/3d-museum-games/ shots
       - name: Publish to the eco-shots branch
         if: always()
         run: |
