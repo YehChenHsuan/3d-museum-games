@@ -225,6 +225,16 @@ defineExhibit({
       });
     });
     const meter = H('div', { class: 'house-meter', html: '<span>🌏 地球開心度</span><b><i></i></b>' }, house);
+    // 依房間大小排物件、決定圖示大小，手機字體放大也不會擠出房間
+    const fit = () => grid.querySelectorAll('.things').forEach(t => {
+      const n = t.children.length, w = t.clientWidth - 8, h = t.clientHeight - 24;
+      if (w <= 0 || h <= 0) return;
+      let best = 0, bc = 1;
+      for (let c = 1; c <= n; c++) { const cell = Math.min(w / c, h / Math.ceil(n / c)); if (cell > best) { best = cell; bc = c; } }
+      t.style.gridTemplateColumns = `repeat(${bc}, 1fr)`;
+      t.style.setProperty('--ts', Math.max(18, Math.min(60, best * 0.58)) + 'px');
+    });
+    const ro = new ResizeObserver(fit); ro.observe(grid); fit(); ctx.onLeave(() => ro.disconnect());
     ctx.controls([]);
     ctx.auto = async () => { for (const el of wasteEls) { el.click(); await sleep(300); } };
     ctx.dots(total, 0);

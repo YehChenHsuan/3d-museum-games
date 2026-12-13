@@ -239,20 +239,21 @@ button { font-family: inherit; color: inherit; cursor: pointer; }
 @media (orientation: portrait) { .pack { grid-template-columns: 1fr; grid-template-rows: auto 1fr 1fr; } }
 
 /* ---------- 節能小偵探 ---------- */
-.house { position: absolute; inset: 0; display: flex; flex-direction: column; padding: 30px clamp(10px, 3vw, 40px) 46px; background: linear-gradient(#bfe9ff, #e9f8df); }
+.house { position: absolute; inset: 0; display: flex; flex-direction: column; padding: 30px clamp(10px, 3vw, 40px) 10px; background: linear-gradient(#bfe9ff, #e9f8df); }
 .roof { flex: none; height: 52px; clip-path: polygon(8% 100%, 50% 0, 92% 100%); background: #c9573f; display: flex; align-items: flex-end; justify-content: center; color: #fff; font-weight: 900; padding-bottom: 6px; }
-.rooms { flex: 1; min-height: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 8px; background: #fff3d6; border-radius: 0 0 16px 16px; }
+.rooms { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; padding: 8px; background: #fff3d6; border-radius: 0 0 16px 16px; }
 .room { position: relative; min-height: 0; border-radius: 14px; background: #fffdf5; border: 3px solid #f0dcb0; display: flex; flex-direction: column; }
 .rn { position: absolute; top: 4px; left: 8px; font-size: 13px; font-weight: 900; color: var(--muted); }
-.things { flex: 1; display: flex; align-items: center; justify-content: space-evenly; flex-wrap: wrap; padding: 18px 4px 4px; }
-.thing { position: relative; border: 0; background: none; font-size: clamp(34px, 6.5vh, 60px); line-height: 1; padding: 4px; border-radius: 16px; }
+.things { flex: 1; min-height: 0; overflow: hidden; display: grid; place-items: center; padding: 20px 4px 4px; }
+.thing { position: relative; border: 0; background: none; font-size: var(--ts, 40px); line-height: 1; padding: 4px; border-radius: 16px; }
 .thing.waste.tap::after { content: '💧'; position: absolute; left: 40%; bottom: -10px; font-size: .4em; animation: drip .8s linear infinite; }
 .thing.waste.ac::after { content: '🪟'; position: absolute; right: -14px; top: -6px; font-size: .45em; }
 .thing.waste:not(.fixed) span { animation: wiggle 2.4s ease-in-out infinite; display: inline-block; }
 @keyframes wiggle { 0%, 80%, 100% { transform: none; } 85% { transform: rotate(-8deg); } 95% { transform: rotate(8deg); } }
 @keyframes drip { from { transform: translateY(0); opacity: 1; } to { transform: translateY(16px); opacity: 0; } }
 .thing.fixed { background: #e3f9da; } .thing.fixed::after { display: none; } .thing .ok { position: absolute; right: -4px; top: -6px; font-size: 18px; font-style: normal; color: #fff; background: #3fae4a; border-radius: 50%; width: 24px; height: 24px; display: grid; place-items: center; }
-.house-meter { left: 50%; transform: translateX(-50%); bottom: 8px; }
+/* 開心度放在房子下面自己一行，不蓋住房間裡的東西 */
+.house .house-meter { position: relative; left: auto; bottom: auto; flex: none; align-self: center; margin-top: 8px; white-space: nowrap; }
 
 /* ---------- 卡片 ---------- */
 .overlay { position: absolute; inset: 0; z-index: 10; display: flex; align-items: center; justify-content: center; padding: 16px; background: #0005; animation: fade .2s; }

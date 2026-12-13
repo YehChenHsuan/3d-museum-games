@@ -376,13 +376,14 @@ defineExhibit({
   learn: '紙類、塑膠、鐵鋁罐、廚餘分開丟，資源才能再利用',
   async start(ctx) {
     ctx.controls([]);
-    const E = await with3D(ctx, { sky: '#ffe9cf', fogFar: 80, fitWidth: true, orbit: { dist: 17, yaw: 0, pitch: 0.5, auto: 0, yawRange: [-0.5, 0.5], minPitch: 0.3, maxPitch: 0.9, target: [0, 1, 0.5] } });
+    const E = await with3D(ctx, { sky: '#ffe9cf', fogFar: 80, fitWidth: true, orbit: { dist: 17, yaw: 0, pitch: 0.55, auto: 0, yawRange: [-0.5, 0.5], minPitch: 0.35, maxPitch: 0.9, target: [0, 1.2, 0] } });
     if (!E) return;
     const { THREE, scene } = E;
     const floor = E.mesh(new THREE.BoxGeometry(30, 0.4, 16), '#e9d8b8'); floor.position.y = -0.2; scene.add(floor);
-    const belt = E.mesh(new THREE.BoxGeometry(16, 0.6, 2.2), '#4a4f5a'); belt.position.set(0, 1.2, -3); scene.add(belt);
-    const legs = [-7, -2.5, 2.5, 7].map(x => { const l = E.mesh(new THREE.BoxGeometry(0.4, 1, 0.4), '#7a808c'); l.position.set(x, 0.5, -3); scene.add(l); return l; });
-    const stripes = []; for (let i = 0; i < 12; i++) { const s = E.mesh(new THREE.BoxGeometry(0.2, 0.62, 2.22), '#5d6370'); s.position.set(-8 + i * 1.4, 1.2, -3); scene.add(s); stripes.push(s); }
+    // 輸送帶在前面（靠近小朋友），回收桶在後面
+    const belt = E.mesh(new THREE.BoxGeometry(16, 0.5, 2.2), '#4a4f5a'); belt.position.set(0, 0.75, 2.6); scene.add(belt);
+    const legs = [-7, -2.5, 2.5, 7].map(x => { const l = E.mesh(new THREE.BoxGeometry(0.4, 0.5, 0.4), '#7a808c'); l.position.set(x, 0.25, 2.6); scene.add(l); return l; });
+    const stripes = []; for (let i = 0; i < 12; i++) { const s = E.mesh(new THREE.BoxGeometry(0.2, 0.52, 2.22), '#5d6370'); s.position.set(-8 + i * 1.4, 0.75, 2.6); scene.add(s); stripes.push(s); }
     const bins = [
       { k: 'paper', n: '紙類', e: '📄', c: '#2f7fe0', x: -5.1 },
       { k: 'plastic', n: '塑膠', e: '🧴', c: '#f2c230', x: -1.7 },
@@ -394,7 +395,7 @@ defineExhibit({
       const bottom = E.mesh(new THREE.CircleGeometry(1.05, 12), b.c); bottom.rotation.x = -Math.PI / 2; bottom.position.y = 0.05; g.add(bottom);
       const rim = E.mesh(new THREE.TorusGeometry(1.25, 0.12, 6, 16), '#ffffff'); rim.rotation.x = Math.PI / 2; rim.position.y = 2.6; g.add(rim);
       const ic = E.emoji(b.e, 1.3); ic.position.set(0, 1.4, 1.3); g.add(ic);
-      g.add(E.blob(1.5)); g.position.set(b.x, 0, 2.2); scene.add(g);
+      g.add(E.blob(1.5)); g.position.set(b.x, 0, -2); scene.add(g);
       g.userData = b; E.tag(g, `<b style="background:${b.c}">${b.n}</b>`, 'bin', 3.2);
       return g;
     });
@@ -412,7 +413,7 @@ defineExhibit({
     ctx.dots(items.length, 0);
     const nextItem = () => {
       const it = items[idx];
-      cur = E.emoji(it[0], 1.8); cur.position.set(-9, 2.3, -3); cur.userData = it; scene.add(cur);
+      cur = E.emoji(it[0], 1.8); cur.position.set(-9, 1.9, 2.6); cur.userData = it; scene.add(cur);
       moving = true; const sp = cur;
       E.anim(1600, p => { sp.position.x = -9 + p * 9; }, Ease.out).then(ok => {
         if (!ok) return; moving = false;
@@ -431,7 +432,7 @@ defineExhibit({
         moving = true; Sfx.whoosh();
         if (curTag) { E.untag(curTag); curTag = null; }
         const sp = cur, x0 = sp.position.x, z0 = sp.position.z;
-        E.anim(800, p => { sp.position.set(lerp(x0, b.x, p), 2.3 + Math.sin(p * Math.PI) * 3 - p * 1.2, lerp(z0, 2.2, p)); sp.scale.setScalar(1.8 * (1 - p * 0.5)); }, Ease.linear).then(ok => {
+        E.anim(800, p => { sp.position.set(lerp(x0, b.x, p), 1.9 + Math.sin(p * Math.PI) * 3.4 + p * 0.4, lerp(z0, -2, p)); sp.scale.setScalar(1.8 * (1 - p * 0.5)); }, Ease.linear).then(ok => {
           if (!ok) return; sp.visible = false; Sfx.correct();
           E.anim(300, p => g.scale.set(1 + Math.sin(p * Math.PI) * 0.12, 1 - Math.sin(p * Math.PI) * 0.1, 1 + Math.sin(p * Math.PI) * 0.12));
           ctx.say(it[3], 'happy');

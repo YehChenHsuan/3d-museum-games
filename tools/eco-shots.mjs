@@ -33,6 +33,21 @@ const overflow = p => p.evaluate(() => {
   return r;
 });
 
+// 遮擋檢查：展品裡可以點的東西不可以被量表、進度點蓋住，也不可以跑出展示框
+const covered = p => p.evaluate(() => {
+  const r = [], stage = document.querySelector('#stage-wrap'); if (!stage) return r;
+  const sb = stage.getBoundingClientRect();
+  const covers = [...document.querySelectorAll('#stage .air-meter, #stage .river-meter, #stage .house-meter, #dots')].map(e => [e, e.getBoundingClientRect()]);
+  for (const el of document.querySelectorAll('#stage button, #stage .thing, #stage .tag')) {
+    const b = el.getBoundingClientRect(); if (!b.width || getComputedStyle(el).visibility === 'hidden') continue;
+    const nm = (el.className.baseVal ?? el.className) + ' "' + (el.textContent || '').trim().slice(0, 6) + '"';
+    if (b.left < sb.left - 2 || b.right > sb.right + 2 || b.top < sb.top - 2 || b.bottom > sb.bottom + 2) r.push('outside ' + nm);
+    for (const [c, cb] of covers) { if (c.contains(el)) continue; const ix = Math.min(b.right, cb.right) - Math.max(b.left, cb.left), iy = Math.min(b.bottom, cb.bottom) - Math.max(b.top, cb.top); if (ix > 4 && iy > 4) r.push('under ' + (c.id || c.className) + ': ' + nm); }
+    if (r.length > 5) break;
+  }
+  return r;
+});
+
 for (const [name, w, h] of sizes) {
   say(`== ${name} ${w}x${h}`);
   const p = await page(w, h);
@@ -43,12 +58,13 @@ for (const [name, w, h] of sizes) {
   await p.screenshot({ path: `${out}/${name}-1-map.png` });
   o = await overflow(p); if (o.length) { bad++; say('  OVERFLOW map', o.join(' | ')); }
   const full = name === 'desktop' || name === 'phone';
-  for (const id of (full ? ids : ['island', 'river', 'airquiz', 'greentown', 'bag'])) {
+  for (const id of (full ? ids : ['island', 'river', 'airquiz', 'greentown', 'bag', 'energy', 'recycle', 'foodchain', 'watercycle'])) {
     await p.goto(base + 'ecology/?ex=' + id); await p.waitForTimeout(500);
     await p.click('[data-a=go]');
     await p.waitForTimeout(id === 'island' || id === 'watercycle' || id === 'recycle' || id === 'greentown' ? 3500 : 1200);
     await p.screenshot({ path: `${out}/${name}-ex-${id}.png` });
     o = await overflow(p); if (o.length) { bad++; say('  OVERFLOW', id, o.join(' | ')); }
+    o = await covered(p); if (o.length) { bad++; say('  COVERED', id, o.join(' | ')); }
     if (!full) continue;
     const t0 = Date.now();
     try {
