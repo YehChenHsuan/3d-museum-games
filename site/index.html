@@ -122,6 +122,14 @@
 @keyframes qk{0%,55%,100%{transform:none}60%{transform:translate(-3px,0) rotate(-3deg)}66%{transform:translate(3px,0) rotate(3deg)}72%{transform:translate(-3px,0) rotate(-2deg)}78%{transform:translate(2px,0) rotate(2deg)}86%{transform:none}}
 @keyframes qz{0%,50%{opacity:.25}60%,80%{opacity:1}100%{opacity:.25}}
 @media (max-width:600px) and (min-height:501px){.card.quake svg.scene{top:-20px;bottom:auto;height:102px}}
+.card.farm .art{background:radial-gradient(circle at 82% 20%,#fff6c8 0 26px,#fff0 70px),linear-gradient(#bfe8ff 0%,#e9f9ff 56%,#8ed35f 56.5%,#6cbf45 100%)}
+.card.farm .info .en{background:#4cb63c}.card.farm .info h2{color:#2f8a26}
+.card.farm .meter b i{background:#4cb63c}.card.farm .meter.h b i{background:var(--sun)}
+.card.farm .sp{animation:fsp 2.6s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
+.card.farm .bz{animation:fbz 3.2s ease-in-out infinite}
+@keyframes fsp{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg) translateY(-3px)}}
+@keyframes fbz{0%,100%{transform:translate(0,0)}50%{transform:translate(14px,-8px)}}
+@media (max-width:600px) and (min-height:501px){.card.farm svg.scene{top:-20px;bottom:auto;height:102px}}
 </style>
 </head>
 <body>
@@ -171,6 +179,13 @@
       <div class="info"><span class="en">EARTHQUAKE HALL</span><h2>地震探險館</h2><p>跟著地牛哞哞玩 16 個互動展品：切開地球、追地震波、蓋防震屋，學會保護自己。</p>
         <div class="meter"><span>展品</span><b><i id="q-done"></i></b><span id="q-done-t">0/16</span></div><div class="meter h"><span>星星</span><b><i id="q-star"></i></b><span id="q-star-t">0/48</span></div></div>
     </div>
+    <div class="card farm" tabindex="0" data-game="food-farm">
+      <div class="art"></div>
+      <svg class="scene" viewBox="0 0 400 220" preserveAspectRatio="xMidYMax meet"><path d="M-800 150h2000v70H-800z" fill="#7cc84f"/><g stroke="#5aa83a" stroke-width="4" stroke-linecap="round"><path d="M-800 170h2000M-800 192h2000M-800 212h2000"/></g><g fill="#3f9a2c"><path d="M30 168q6-16 12 0zM60 168q6-16 12 0zM90 168q6-16 12 0zM300 168q6-16 12 0zM330 168q6-16 12 0zM360 168q6-16 12 0z"/></g><circle cx="44" cy="190" r="10" fill="#ff5a4a"/><circle cx="76" cy="196" r="9" fill="#ff5a4a"/><circle cx="340" cy="192" r="10" fill="#ff9f43"/><path d="M330 150v-40h44v40z" fill="#fff6e0" stroke="#8a5a2e" stroke-width="3"/><path d="M322 112l30-24 30 24z" fill="#e0533d" stroke="#8a5a2e" stroke-width="3" stroke-linejoin="round"/><g class="bz"><ellipse cx="120" cy="62" rx="12" ry="9" fill="#ffd23f" stroke="#3a2410" stroke-width="2"/><path d="M116 54v16M122 54v16" stroke="#3a2410" stroke-width="3"/><ellipse cx="114" cy="50" rx="7" ry="5" fill="#fff" opacity=".85"/><ellipse cx="124" cy="49" rx="7" ry="5" fill="#fff" opacity=".85"/></g><g class="sp"><path d="M200 172v-46" stroke="#4cb63c" stroke-width="6" stroke-linecap="round"/><path d="M200 132q-30-10-36-34q28 0 36 30z" fill="#5cc04a" stroke="#2f8a26" stroke-width="3" stroke-linejoin="round"/><path d="M200 126q28-14 40-38q-30-2-40 34z" fill="#5cc04a" stroke="#2f8a26" stroke-width="3" stroke-linejoin="round"/><ellipse cx="200" cy="176" rx="38" ry="30" fill="#f6d39a" stroke="#8a5a2e" stroke-width="3"/><path d="M160 160q40-26 80 0z" fill="#ffd23f" stroke="#c98a00" stroke-width="3" stroke-linejoin="round"/><ellipse cx="188" cy="176" rx="3.6" ry="4.6" fill="#3a2a22"/><ellipse cx="212" cy="176" rx="3.6" ry="4.6" fill="#3a2a22"/><path d="M193 186q7 6 14 0" stroke="#4a3320" stroke-width="2.4" fill="none" stroke-linecap="round"/><ellipse cx="178" cy="185" rx="5" ry="3" fill="#ff8fa8" opacity=".6"/><ellipse cx="222" cy="185" rx="5" ry="3" fill="#ff8fa8" opacity=".6"/></g></svg>
+      <span class="play">出發 ▶</span>
+      <div class="info"><span class="en">FOOD &amp; FARM HALL</span><h2>食農教育館</h2><p>跟著小芽芽種菜、看蜜蜂授粉、排出均衡餐盤、把廚餘變肥料，12 個展品裡有 4 個 3D 互動。</p>
+        <div class="meter"><span>展品</span><b><i id="f-done"></i></b><span id="f-done-t">0/12</span></div><div class="meter h"><span>星星</span><b><i id="f-star"></i></b><span id="f-star-t">0/36</span></div></div>
+    </div>
   </div>
   <div class="bar"><button class="btn" id="watch">▶ 觀看介紹影片</button><button class="btn" id="tour">旁白導覽</button><button class="btn" id="full">全螢幕</button></div>
 </section>
@@ -207,6 +222,10 @@ function progress(){
   let qk={};try{qk=JSON.parse(localStorage.getItem('quake-hall-v1')||'{}').stars||{}}catch{}
   const qv=Object.values(qk).map(Number).filter(n=>n>0),qd=Math.min(16,qv.length),qn=Math.min(48,qv.reduce((a,b)=>a+Math.min(3,b),0));
   $('q-done').style.width=qd/16*100+'%';$('q-star').style.width=qn/48*100+'%';$('q-done-t').textContent=qd+'/16';$('q-star-t').textContent=qn+'/48';
+  // 食農教育館的進度
+  let fk={};try{fk=JSON.parse(localStorage.getItem('farm-hall-v1')||'{}').stars||{}}catch{}
+  const fv=Object.values(fk).map(Number).filter(n=>n>0),fd=Math.min(12,fv.length),fn=Math.min(36,fv.reduce((a,b)=>a+Math.min(3,b),0));
+  $('f-done').style.width=fd/12*100+'%';$('f-star').style.width=fn/36*100+'%';$('f-done-t').textContent=fd+'/12';$('f-star-t').textContent=fn+'/36';
 }
 let actx;function tick(f=660){try{actx??=new AudioContext();const o=actx.createOscillator(),g=actx.createGain();o.frequency.value=f;g.gain.setValueAtTime(.05,actx.currentTime);g.gain.exponentialRampToValueAtTime(.0001,actx.currentTime+.12);o.connect(g).connect(actx.destination);o.start();o.stop(actx.currentTime+.13);}catch{}}
 function mark(i){if(sel!==i)tick(560);sel=i;cards.forEach((c,j)=>c.classList.toggle('sel',j===i));}
