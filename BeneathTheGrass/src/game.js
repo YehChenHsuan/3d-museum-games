@@ -7,7 +7,7 @@ import {bonus,bonusReact} from './bonus.js';
 import {tools,habits as habitTable} from './habits-catalog.js';
 import {sites,start,height,habitat,move,nearby,caveDepth,clamp,random} from './world.js';
 import {createShell,params,nextFrame} from '../../shared/shell.js';
-import {createPipeline} from '../../shared/render.js';
+import {createPipeline,rendererOptions} from '../../shared/render.js';
 import {createHabits} from '../../shared/habits.js';
 import {runTour} from '../../shared/tour.js';
 import {createVoice} from '../../shared/voice.js';
@@ -28,10 +28,10 @@ function failure(e){$('error').textContent='3D 場景無法顯示。請在支援
 launch().catch(failure);
 async function launch(){
   shell.progress(.05,'建立渲染器…');await nextFrame();
-  const renderer=new T.WebGLRenderer({canvas,antialias:(devicePixelRatio||1)<2,powerPreference:'high-performance'});
+  const renderer=new T.WebGLRenderer({canvas,...rendererOptions()});
   renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;
   renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.13;
-  const scene=new T.Scene(),camera=new T.PerspectiveCamera(63,1,.043,205);camera.rotation.order='YXZ';
+  const scene=new T.Scene(),camera=new T.PerspectiveCamera(63,1,.043,80);camera.rotation.order='YXZ';
   scene.fog=new T.FogExp2('#bdc69d',.032);
   const ambient=new T.HemisphereLight('#e7f2ce','#b48d71',1.38);scene.add(ambient);
   const sun=new T.DirectionalLight('#ffebbb',2.55);sun.position.set(-13,19,-13);sun.target.position.set(0,0,-3);scene.add(sun,sun.target);
@@ -50,7 +50,9 @@ async function launch(){
   const beyond=meadow(scene);
   shell.progress(.8,'新生物登場：熊蟬、水黽、吉丁蟲…');await nextFrame();
   const extra=bonus(scene);
-  const pipeline=createPipeline(renderer,scene,camera,shell.settings,{bloom:.28,threshold:.9});
+  const pipeline=createPipeline(renderer,scene,camera,shell.settings,{bloom:.28,threshold:.9,onLevel:l=>{world.detail(l);
+    // 「流暢」時看得近一點：60 公尺外本來就幾乎被霧蓋住，不畫可以省下大量三角形
+    camera.far=l==='low'?60:80;camera.updateProjectionMatrix();}});
   const p={...start},keys=new Set();let yaw=0,pitch=.055,mode='menu',begun=false,focus=null,drag=null,savedAngles=null;
   let t=0,last=performance.now(),gait=0,stepAt=0,updates=0,targets={},closeSite=null,auto=null;
   let found;
@@ -217,7 +219,7 @@ async function launch(){
     if(mode==='menu'&&!begun){yaw=.35*Math.sin(t*.07);pitch=.06+.04*Math.sin(t*.11);}
     if(lookGoal!=null&&auto&&mode==='walk')pitch+=(lookGoal-pitch)*Math.min(1,dt*1.6);
     ptr.update(dt,mode==='walk'&&!auto||(!!auto&&mode==='walk'));
-    targets=animals(t,p,mode==='observe'&&focus?.id==='ant');others(t,targets,p);beyond(t,p,targets);extra(t,targets);world.update(t);
+    targets=animals(t,p,mode==='observe'&&focus?.id==='ant');others(t,targets,p);beyond(t,p,targets);extra(t,targets);
     camera.position.set(p.x,height(p.x,p.z)+.82+fy+(fy>0?0:Math.sin(gait*5)*.015),p.z);
     const underground=caveDepth(p.z)/3.55;
     ambient.intensity=1.34-.53*underground;scene.fog.color.copy(surfaceFog).lerp(caveFog,underground*.96);scene.fog.density=.031+.018*underground;
@@ -227,7 +229,7 @@ async function launch(){
       dir.copy(tgt).sub(camera.position);const wy=Math.atan2(-dir.x,-dir.z),wp=Math.atan2(dir.y,Math.hypot(dir.x,dir.z));
       yaw+=Math.atan2(Math.sin(wy-yaw),Math.cos(wy-yaw))*Math.min(1,dt*7);pitch+=(wp-pitch)*Math.min(1,dt*7);
     }
-    camera.rotation.set(pitch,yaw,0,'YXZ');
+    camera.rotation.set(pitch,yaw,0,'YXZ');world.update(t,camera);
     let goal=63;
     if(tgt){
       const span=focus.span??{ant:2.1,beetle:2.3,snail:3.45,worm:4.75}[focus.id];

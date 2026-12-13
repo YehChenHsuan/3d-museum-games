@@ -1,12 +1,26 @@
 // 畫面管線：依「畫面品質」切換解析度、陰影與柔光後製。
 // 預設「自動」：先依顯示卡猜一個等級，遊戲中持續量測每格時間，
-// 太慢就自動降低解析度，仍然太慢再關掉陰影；有餘裕時再慢慢把解析度調回來。
+// 太慢就先降畫質等級（關陰影、昂貴材質），仍然太慢再降解析度；有餘裕時再慢慢把解析度調回來。
 import * as T from 'three';
 import {EffectComposer} from 'three/addons/postprocessing/EffectComposer.js';
 import {RenderPass} from 'three/addons/postprocessing/RenderPass.js';
 import {UnrealBloomPass} from 'three/addons/postprocessing/UnrealBloomPass.js';
 import {OutputPass} from 'three/addons/postprocessing/OutputPass.js';
 const LEVELS=['low','medium','high'];
+// 建立渲染器前先判斷是不是較弱的設備：手機平板、記憶體或核心少的電腦不開反鋸齒（很吃顯示卡）
+export function likelyWeak(){
+  try{return matchMedia('(pointer:coarse)').matches||(navigator.deviceMemory||8)<=4||(navigator.hardwareConcurrency||8)<=4;}catch{return false;}
+}
+export function rendererOptions(){return {antialias:!likelyWeak()&&(devicePixelRatio||1)<2,powerPreference:'high-performance'};}
+// 「流暢」畫質時把很吃效能的材質效果（清漆、絨光、彩虹光、透光）暫時關掉，換回標準材質的算法；回到較高畫質時再恢復
+const RICH=['clearcoat','sheen','iridescence','transmission'];
+function lighten(scene,on){
+  scene.traverse(o=>{if(!o.material)return;for(const m of [].concat(o.material)){
+    if(!m.isMeshPhysicalMaterial)continue;
+    if(on){if(m.userData.rich)continue;m.userData.rich={};for(const k of RICH){m.userData.rich[k]=m[k];m[k]=0;}}
+    else if(m.userData.rich){for(const k of RICH)m[k]=m.userData.rich[k];delete m.userData.rich;}
+  }});
+}
 function guessLevel(renderer){
   try{
     const gl=renderer.getContext(),ext=gl.getExtension('WEBGL_debug_renderer_info');
@@ -17,15 +31,17 @@ function guessLevel(renderer){
   if((navigator.deviceMemory||8)<=4||matchMedia('(pointer:coarse)').matches)return 'low';
   return 'medium';
 }
-export function createPipeline(renderer,scene,camera,settings,{bloom=.32,threshold=.86}={}){
-  let composer=null,bloomPass=null,applied=null,level=null,scale=1,frames=0;
+export function createPipeline(renderer,scene,camera,settings,{bloom=.32,threshold=.86,onLevel=null}={}){
+  let composer=null,bloomPass=null,applied=null,level=null,shown=null,scale=1,frames=0;
   const auto=()=>settings.quality==='auto'||!LEVELS.includes(settings.quality);
   let autoLevel=guessLevel(renderer);
+  globalThis.__museum={renderer,scene,camera};// 給效能量測工具讀取
   const lights=[];scene.traverse(o=>{if(o.isDirectionalLight&&o.castShadow)lights.push(o);});
   function build(){
     applied=settings.quality;level=auto()?autoLevel:settings.quality;
     const max=level==='high'?2:level==='medium'?1.25:.9;
     renderer.setPixelRatio(Math.min(devicePixelRatio||1,max)*(auto()?scale:1));
+    if(level!==shown){shown=level;lighten(scene,level==='low');onLevel?.(level);}
     const shadows=level!=='low';
     renderer.shadowMap.type=level==='high'?T.PCFSoftShadowMap:T.PCFShadowMap;
     for(const l of lights){const want=level==='high'?2048:1024;if(l.shadow.mapSize.x!==want){l.shadow.mapSize.set(want,want);l.shadow.map?.dispose();l.shadow.map=null;}}
@@ -52,9 +68,11 @@ export function createPipeline(renderer,scene,camera,settings,{bloom=.32,thresho
   function adapt(){
     const now=performance.now(),dt=now-last;last=now;if(dt>250||document.hidden)return;acc+=dt;n++;
     if(acc<1500)return;const avg=acc/n;acc=0;n=0;
+    // 太慢時先降一級畫質（關陰影與昂貴材質，對三角形很多的場景最有效），已經是最低一級才再降解析度
     if(avg>26){good=0;
-      if(scale>.6){scale=Math.max(.6,scale-.15);build();}
-      else{const i=LEVELS.indexOf(autoLevel);if(i>0){autoLevel=LEVELS[i-1];scale=1;build();}}
+      const i=LEVELS.indexOf(autoLevel);
+      if(i>0){autoLevel=LEVELS[i-1];build();}
+      else if(scale>.6){scale=Math.max(.6,scale-.15);build();}
     }else if(avg<18.5){if(++good>=3&&scale<1){good=0;scale=Math.min(1,scale+.1);build();}}
     else good=0;
   }

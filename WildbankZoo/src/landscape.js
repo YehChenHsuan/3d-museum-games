@@ -145,7 +145,7 @@ export function landscape(scene){
     const x=s.center+5.6;box(g,'#665640',x,.62,7.42,.13,1.2,.13);
     const plaque=piece(g,new T.BoxGeometry(1.9,.53,.09),new T.MeshStandardMaterial({map:texture}),x,1.29,7.42);plaque.rotation.x=-.12;
   }
-  batch(g);grasses(scene);
+  batch(g,40);grasses(scene);
   return t=>ripples.forEach((r,i)=>{r.scale.setScalar(.9+.15*Math.sin(t*1.65+i));});
 }
 

@@ -7,7 +7,7 @@ import {eastRange} from './east-range.js';
 import {eastSites,regions} from './east-catalog.js';
 import {tools,habits as habitTable} from './habits-catalog.js';
 import {createShell,params,nextFrame} from '../../shared/shell.js';
-import {createPipeline} from '../../shared/render.js';
+import {createPipeline,rendererOptions} from '../../shared/render.js';
 import {createHabits} from '../../shared/habits.js';
 import {runTour} from '../../shared/tour.js';
 import {createVoice} from '../../shared/voice.js';
@@ -30,7 +30,7 @@ function fail(e){$('error').hidden=false;$('error').textContent='無法顯示 3D
 start().catch(fail);
 async function start(){
   shell.progress(.05,'建立渲染器…');await nextFrame();
-  const renderer=new T.WebGLRenderer({canvas,antialias:(devicePixelRatio||1)<2,powerPreference:'high-performance'});
+  const renderer=new T.WebGLRenderer({canvas,...rendererOptions()});
   renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;
   renderer.outputColorSpace=T.SRGBColorSpace;renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.1;
   const scene=new T.Scene();scene.fog=new T.FogExp2('#d9c7a0',.0072);

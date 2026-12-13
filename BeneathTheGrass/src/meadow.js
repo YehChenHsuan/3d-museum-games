@@ -1,5 +1,5 @@
 import * as T from 'three';
-import {V,joint,put,paint,taper,geometry,mergeStatic,textured} from './art.js';
+import {V,joint,put,paint,taper,geometry,mergeStatic,textured,grain} from './art.js';
 import {height,random} from './world.js';
 import {meadowSites,meadowPools} from './meadow-catalog.js';
 const sp=new T.SphereGeometry(1,16,11),black='#33332b',green='#789650',bark='#766044';
@@ -116,9 +116,9 @@ function scenery(scene){
   const z=-52.1-j*.79,pts=[];for(let k=0;k<=14;k++){const a=Math.PI*k/14;pts.push([3.36*Math.cos(a),height(0,z)+.10+2.30*Math.sin(a)+.08*Math.cos(a*5+j),z]);}
   line(p,j%3?wood:'#856648',pts,pts.map(()=>.42+.043*Math.sin(j)),8);
  }
- for(let i=0;i<52;i++){const z=-34.9-i*.88,x=(i%2?1:-1)*(.86+rng()*.33);oval(p,'#b8a074',x,height(x,z)+.044,z,.042,.037,.13);}
+ for(let i=0;i<52;i++){const z=-34.9-i*.88,x=(i%2?1:-1)*(.86+rng()*.33);grain(p,'#b8a074',x,height(x,z)+.044,z,.042,.037,.13);}
  for(let i=0;i<330;i++){
-  const x=(rng()-.5)*31,z=-34.8-rng()*48,r=.06+rng()*.19;oval(p,i%3?'#77674c':'#9a8868',x,height(x,z)+.03,z,r,.52*r,r*.75);
+  const x=(rng()-.5)*31,z=-34.8-rng()*48,r=.06+rng()*.19;grain(p,i%3?'#77674c':'#9a8868',x,height(x,z)+.03,z,r,.52*r,r*.75);
  }
  const bladeMat=new T.MeshStandardMaterial({color:'#81944d',side:T.DoubleSide,roughness:.86});
  for(let k=0;k<140;k++){
@@ -126,7 +126,7 @@ function scenery(scene){
   blade(p,bladeMat,[[x-.19,y,z],[x+.19,y,z],[x+.27+bend*.2,y+h*.56,z+.20],[x+bend,y+h,z+.70],[x-.20+bend*.20,y+h*.56,z+.15]]);
  }
  for(const s of meadowSites.filter(s=>['lacewing','hoverfly','hawkmoth'].includes(s.id))){const x=s.x+.32,z=s.z-.15,y=height(x,z);line(p,'#81975c',[[x,y,z],[x,y+1.02,z]],[.045,.024]);for(let i=0;i<8;i++){const a=i*.785;const petal=oval(p,i%2?'#dbb3bf':'#e5cbd1',x+.18*Math.sin(a),y+1.04,z+.18*Math.cos(a),.096,.039,.18);petal.rotation.y=a;}oval(p,'#cfaa53',x,y+1.07,z,.11,.09,.11);}
- mergeStatic(p);
+ mergeStatic(p,22);
 }
 export function meadow(scene){
  scenery(scene);

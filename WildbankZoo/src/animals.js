@@ -12,7 +12,8 @@ export function material(color){
   }
   return palette.get(color);
 }
-const sphere=new T.SphereGeometry(1,32,24);
+// 面數適中的球：近看一樣平滑，整座動物園少畫一大半三角形
+const sphere=new T.SphereGeometry(1,22,16);
 export function piece(parent,geo,mat,x,y,z){
   const mesh=new T.Mesh(geo,typeof mat==='string'?material(mat):mat);mesh.position.set(x,y,z);
   mesh.castShadow=true;mesh.receiveShadow=true;parent.add(mesh);return mesh;
@@ -25,11 +26,13 @@ export function group(parent,x=0,y=0,z=0){
 }
 export function rod(parent,mat,a,b,r1,r2,sides=10){
   const start=new T.Vector3(...a),end=new T.Vector3(...b),line=end.clone().sub(start),mid=start.clone().lerp(end,.5);
-  const m=piece(parent,new T.CylinderGeometry(r2,r1,line.length(),Math.max(sides,14)),mat,...mid.toArray());
+  const m=piece(parent,new T.CylinderGeometry(r2,r1,line.length(),Math.max(sides,10)),mat,...mid.toArray());
   m.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),line.normalize());return m;
 }
 // Merge stationary pieces within each joint; preserve the independent joints.
-export function batch(parent){
+// chunk>0：大場景再依位置切成一格一格（chunk 公尺見方），鏡頭看不到的那幾格就不畫。
+const mid=new T.Vector3();
+export function batch(parent,chunk=0){
   const batches=new Map();
   for(const m of [...parent.children]){
     if(!m.isMesh)continue;
@@ -37,10 +40,12 @@ export function batch(parent){
     const g=m.geometry.index?m.geometry.toNonIndexed():m.geometry.clone();
     g.applyMatrix4(m.matrix);
     for(const attr of Object.keys(g.attributes))if(!['position','normal','uv'].includes(attr))g.deleteAttribute(attr);
-    if(!batches.has(m.material))batches.set(m.material,[]);
-    batches.get(m.material).push(g);parent.remove(m);
+    let key=m.material.uuid;
+    if(chunk){g.computeBoundingBox();g.boundingBox.getCenter(mid);key+=','+Math.floor(mid.x/chunk)+','+Math.floor(mid.z/chunk);}
+    if(!batches.has(key))batches.set(key,{mat:m.material,geos:[]});
+    batches.get(key).geos.push(g);parent.remove(m);
   }
-  for(const [mat,geos] of batches){
+  for(const {mat,geos} of batches.values()){
     const geo=mergeGeometries(geos);piece(parent,geo,mat,0,0,0);
     for(const g of geos)g.dispose();
   }
