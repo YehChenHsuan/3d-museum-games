@@ -117,6 +117,26 @@ h1{margin:0;font-size:18px;line-height:1.15;font-weight:900}
 .tasks li{display:flex;gap:6px;align-items:center}.tasks li.ok{color:var(--good)}
 .tasks .tx{margin:0 0 8px;padding-top:7px;border-top:1px dashed var(--line);font-size:14px;font-weight:700;line-height:1.5;color:var(--soft)}
 .ecard.rwc{background:linear-gradient(165deg,#fffdf6,#ffe0ec)}.ecard.rwc .k{color:#c2386a}
+.who{cursor:pointer}.who:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.menu{max-height:calc(100% - 64px - env(safe-area-inset-top));overflow:auto}
+@media(max-height:520px){.menu{grid-template-columns:1fr 1fr}.menu .mn{grid-column:1/-1}}
+.book{width:min(390px,100%);max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);overflow:auto;padding:16px 16px 14px;border-radius:26px;background:linear-gradient(165deg,#fffdf6,#fff1d6);border:3px solid #fff;box-shadow:inset 0 -5px 0 rgb(190 120 40 / .22),0 3px 4px rgb(60 40 25 / .2),0 26px 50px -16px rgb(40 25 10 / .6)}
+.book h2{margin:0 0 6px;font-size:21px;font-weight:900;text-align:center}.book h3{margin:12px 0 5px;font-size:15px;font-weight:900;color:#b0701a}
+.book p{margin:0 0 4px;font-size:15px;font-weight:700;line-height:1.55}.book .bd{text-align:center;font-size:16px}.book .bd b{font-size:20px;color:var(--accent)}
+.book .bs,.book .bft{font-size:13px;color:var(--soft);margin-top:4px}.book .bft{margin-top:12px;padding-top:8px;border-top:1px dashed var(--line)}
+.bst{display:flex;gap:5px;margin:8px 0 6px}.bst span{flex:1;text-align:center;font-size:24px;line-height:1.5;border-radius:12px;background:rgb(0 0 0 / .05);filter:grayscale(1);opacity:.4}
+.bst span.on{filter:none;opacity:1;background:#ffe3a8}.bst span.now{box-shadow:0 0 0 2px var(--accent)}
+.bgrid{display:grid;grid-template-columns:repeat(6,1fr);gap:5px}
+.bgrid span{position:relative;aspect-ratio:1;display:grid;place-items:center;font-size:24px;border-radius:12px;background:rgb(255 255 255 / .75)}
+.bgrid span.no{background:rgb(0 0 0 / .05);color:#b9a892;font-size:16px;font-weight:900}.bgrid span.sm{font-size:12px}.bgrid span.x{box-shadow:inset 0 0 0 2px #f0b23a}
+.bgrid i{position:absolute;right:3px;bottom:1px;font-size:10px;font-style:normal;font-weight:900;line-height:1;color:#c2386a}
+.bc{display:inline-block;margin:0 6px 0 0;white-space:nowrap}.book button{display:block;margin:12px auto 0;position:sticky;bottom:0}
+.ecard.cfc{max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);overflow:auto}.cfc .e{font-size:48px}.cfc p.t{margin-bottom:8px}
+.cfl{list-style:none;margin:0 0 8px;padding:8px 12px;border-radius:14px;background:rgb(255 255 255 / .75);text-align:left;font-size:16px;font-weight:700;line-height:1.45;display:grid;gap:2px}
+.cfn{margin:0 0 12px;font-size:13px;font-weight:700;color:var(--soft)}
+.del{display:block;margin:10px auto 0;background:#fff;border-color:#e2553d;color:#b3341f;font-size:14px}
+#pcards .dd{font-size:12px}
+@media(max-height:460px){.cfc .e{display:none}.cfl{grid-template-columns:1fr 1fr}.cfn{margin-bottom:6px}}
 /* pick + name screens */
 .pick{position:fixed;left:50%;transform:translateX(-50%);bottom:max(12px,env(safe-area-inset-bottom));width:min(760px,calc(100% - 16px));padding:14px 14px 16px;text-align:center;z-index:6}
 .pick h1{font-size:clamp(22px,4vw,30px)}
@@ -148,7 +168,7 @@ body.night .hint{color:rgb(255 255 255 / .6)}
 <p class="hint" id="hint">第 3 版・房間養成・點房間裡的東西來照顧寵物</p>
 <header class="hud" id="hud" hidden>
   <div class="stat">
-    <div class="who"><span id="face" class="face" aria-hidden="true">😊</span><h1 id="pname">小咪</h1><span class="lv" aria-label="愛心">💗<b id="loveN">0</b></span></div>
+    <div class="who" id="who" role="button" tabindex="0" aria-label="打開成長冊"><span id="face" class="face" aria-hidden="true">😊</span><h1 id="pname">小咪</h1><span class="lv" aria-label="愛心">💗<b id="loveN">0</b></span></div>
     <div class="bars" id="bars"></div>
   </div>
   <div class="tools">
@@ -160,6 +180,7 @@ body.night .hint{color:rgb(255 255 255 / .6)}
 <div id="menu" class="menu card" hidden>
   <p id="mname" class="mn"></p>
   <button id="taskB">⭐ 今日任務 <span id="taskN">0/8</span></button>
+  <button id="bookB">📖 成長冊</button>
   <button id="hintB">❓ 怎麼玩</button>
   <button id="voiceB" aria-pressed="true">🔊 語音：開</button>
   <button id="sfxB" aria-pressed="true">🎵 音效：開</button>
@@ -175,9 +196,15 @@ body.night .hint{color:rgb(255 255 255 / .6)}
 <div id="cardO" class="cardO" role="dialog" aria-labelledby="ecT" hidden>
   <div class="ecard"><p class="k">偶發事件卡</p><span id="ecE" class="e" aria-hidden="true">🎴</span><h2 id="ecT"></h2><p id="ecP" class="t"></p><button id="ecGo" class="go">看看怎麼辦</button></div>
 </div>
-<div id="tasks" class="tasks card" role="dialog" aria-label="今日照顧任務" hidden><h2>⭐ 今日照顧任務</h2><ul id="tlist"></ul><p id="tlove" class="tx"></p><p id="tstk" class="tx"></p><button id="tclose">知道了</button></div>
+<div id="tasks" class="tasks card" role="dialog" aria-label="今日照顧任務" hidden><h2>⭐ 今日照顧任務</h2><ul id="tlist"></ul><p id="tlove" class="tx"></p><p id="tstk" class="tx"></p><p class="tx">任務每天重新開始；愛心、貼紙和天數都會留著。</p><button id="tclose">知道了</button></div>
 <div id="rw" class="cardO" role="dialog" aria-labelledby="rwT" hidden>
   <div class="ecard rwc"><p id="rwK" class="k">照顧獎勵</p><span id="rwE" class="e" aria-hidden="true">🎁</span><h2 id="rwT"></h2><p id="rwP" class="t"></p><button id="rwGo" class="go">太棒了！</button></div>
+</div>
+<div id="book" class="cardO" role="dialog" aria-labelledby="bkT" hidden>
+  <div class="book"><h2 id="bkT"></h2><div id="bkIn"></div><button id="bkX" class="go">關閉</button></div>
+</div>
+<div id="cf" class="cardO" role="alertdialog" aria-labelledby="cfT" aria-describedby="cfP" hidden>
+  <div class="ecard cfc"><span class="e" aria-hidden="true">👋</span><h2 id="cfT"></h2><p id="cfP" class="t"></p><ul id="cfL" class="cfl"></ul><p id="cfN" class="cfn"></p><button id="cfNo" class="go"></button><button id="cfYes" class="del">刪掉，重新養一隻</button></div>
 </div>
 <section id="pick" class="pick card" hidden>
   <h1>選一隻寵物來照顧</h1>
@@ -1913,6 +1940,9 @@ function gameHour(){if(!P)return 9;const k=P.ck||(P.ck={w:100,h:20,e:0}),e=clamp
   return 7+13*clamp(1-e/Math.max(20,k.w),0,1)}
 /* hearts for caring (each kind of care counts five times a day), gifts for the room at these counts, one sticker for a full day */
 const LOVE_AT=[10,30,60],STK=['🌟','🐾','🎀','🌈','🍀','🎈','🏅','🌻','🍎','🦋','🌙','👑'];
+/* long-term care: how close the child and the pet have become (by hearts), and a medal for days spent together */
+const STAGE=[{at:0,e:'🌱',n:'剛認識'},{at:5,e:'🌿',n:'熟悉了'},{at:20,e:'🌸',n:'好朋友'},{at:45,e:'🌳',n:'最佳夥伴'},{at:80,e:'👑',n:'一家人'}],DAYM=[[3,'🥉'],[7,'🥈'],[14,'🥇'],[30,'🏆'],[60,'💎'],[100,'🎖️']];
+const stageOf=l=>STAGE.filter(s=>l>=s.at).length-1,stageI=()=>stageOf(P?P.love||0:0);
 const TASKS=[['feed','餵牠吃東西',2],['water','給牠喝水',1],['clean','幫牠清潔',1],['play','陪牠玩',1],['poop','清理便便',1],['pet','摸摸牠',3],['sleep','讓牠睡覺',1],['card','抽一張事件卡',1]];
 function newPet(k,name){return{name,s:{food:65,water:60,clean:80,fun:70,energy:85},poop:[],sleep:false,t:Date.now(),poopAt:Date.now()+50000,cardAt:Date.now()+12000,seen:[],days:1,day:{d:today(),c:{}}}}
 function addPoop(p){if(p.poop.length>=4)return;p.poop.push({x:(Math.random()-0.5)*0.55,z:(Math.random()-0.5)*0.5,seed:Math.floor(Math.random()*999)})}
@@ -2607,6 +2637,7 @@ function tmp(kind,x,z,y=0){
   else if(kind==='tuft'){const c=cur==='corgi'?'#e0a868':'#f6f1e8';for(let i=0;i<3;i++)add('sph',c,[rndr(-0.03,0.03),0.012,rndr(-0.03,0.03)],[rndr(0.02,0.035),0.012,rndr(0.02,0.035)],1)}
   else if(kind==='hairball')add('sph','#8a7a66',[0,0.02,0],[0.035,0.02,0.05],1);
   else if(kind==='gift'){add('box','#e9557a',[0,0.09,0],[0.22,0.18,0.22],0.7);add('box','#f6c15f',[0,0.09,0],[0.226,0.184,0.05],0.6);add('box','#f6c15f',[0,0.09,0],[0.05,0.184,0.226],0.6);add('sph','#f6c15f',[0,0.2,0],[0.05,0.03,0.05],0.6)}
+  else if(kind==='step'){add('box','#d8b48a',[0,0.05,0.07],[0.32,0.1,0.26],0.85);add('box','#d8b48a',[0,0.15,0],[0.32,0.1,0.12],0.85);add('box','#e9557a',[0,0.103,0.13],[0.28,0.006,0.12],0.95);add('box','#e9557a',[0,0.203,0],[0.28,0.006,0.1],0.95)}
   else if(kind==='post'){add('cyl','#8a6a4e',[0,0.015,0],[0.15,0.03,0.15],0.9);add('cyl','#d8c39a',[0,0.28,0],[0.045,0.5,0.045],1);add('sph','#e9557a',[0,0.56,0],[0.06,0.05,0.06],0.8)}
   else if(kind==='feather'){const m=add('sph',cur==='conure'?'#f6c15f':'#8a6a4e',[0,0.004,0],[0.012,0.003,0.04],0.9,0,false);m.rotation.y=rndr(0,3)}
   else if(kind==='snack'){add('box','#5a3620',[0,0.012,0],[0.09,0.02,0.06],0.6);add('box','#d2453a',[-0.02,0.013,0],[0.055,0.023,0.064],0.5)}
@@ -2727,6 +2758,38 @@ const EVENTS=[
     yield* quiz('小鳥掉羽毛了，怎麼辦？',[{e:'🥗',n:'給牠營養的食物，讓牠多休息',ok:1},{e:'🩹',n:'把羽毛黏回去',t:'換羽毛是正常的。舊的掉了，新的羽毛會自己長出來。'}]);
     fs.forEach(f=>fx('✨',f.position.clone(),'pop',0.7,{size:20}));fs.forEach(rmTmp);fx(PK.foods[0].e,headPos(),'drop',1.1);yield* M.fluff();
     tip('換新羽毛','鳥每年都會換羽毛。這時候牠比較累，要吃得營養、多休息。')}},
+  {id:'sofa',who:['corgi'],e:'🛋️',t:'想跳上沙發！',p:'牠在沙發前面跳呀跳，就是上不去…',*run(){
+    const sp=spotOf('sofaFront');sp[3]=Math.PI;yield* goSpot(sp);pet.spot='sofaFront';
+    const up=()=>{ctl.req='stand';ctl.wag=1;ctl.ex.still=1;ctl.nx=-0.3;lookAt(AT.sofa[0],0.7,-1.3)};
+    for(let i=0;i<2;i++){while(MV.jumping)yield;MV.jump({T:0.45,h:0.14});yield;while(MV.jumping){up();yield}yield* wait(0.4,up)}
+    voice();
+    yield* quiz('柯基想跳上沙發，怎麼辦？',[{e:'🪜',n:'幫牠放一個小台階',ok:1},{e:'🦘',n:'叫牠用力跳上去',t:'柯基的背很長、腿很短。常常跳上跳下，背和腳容易受傷。'}],up);
+    const sx=clamp(pet.pos.x+(pet.pos.x>AT.sofa[0]?-0.62:0.62),AT.sofa[0]-0.8,AT.sofa[0]+0.8);tmp('step',sx,-0.9);fx('✨',V(sx,0.3,-0.9),'pop',0.9);SFX.sparkle();
+    yield* facePt(sx,-0.9,'walk');yield* wait(0.8,()=>{hold();ctl.wag=1;lookAt(sx,0.1,-0.9)});yield* happy(2);
+    tip('有小台階了','柯基的背很長、腿很短，跳上跳下很容易傷到背。幫牠準備台階或斜坡，也不要讓牠常常爬樓梯。')}},
+  {id:'thump',who:['rabbit'],e:'🦶',t:'用力跺腳！',p:'咚！咚！兔子用後腳用力跺地板。',*run(){
+    const c=clearPt(0.2,0.35);yield* walkTo(c[0],c[1]);let n=-1;
+    const th=()=>{const q=Math.floor(F.t*1.5),k=F.t*1.5-q,b=k<0.2?Math.sin(Math.PI*k/0.2):0;if(q!==n){n=q;tone(95,0.14,'sine',0.14,0,55)}
+      ctl.req='crouch';ctl.ears=1;ctl.ex.still=1;ctl.look=null;ctl.ex.y=0.02*b;ctl.ex.p=-0.06*b};
+    yield* wait(2.2,th);
+    yield* quiz('兔子用力跺腳，牠想說什麼？',[{e:'🤫',n:'牠嚇到了，安靜地陪牠',ok:1},{e:'💃',n:'牠在跳舞，跟牠一起大聲跳',t:'兔子跺腳是在說「有危險！」或「我不高興」。大聲吵鬧會讓牠更害怕。'}],th);
+    yield* wait(1.4,()=>{ctl.req='crouch';ctl.ex.still=1;ctl.ears=0.3});yield* petting();
+    tip('安心了','兔子很少叫。牠用後腳用力跺地板，是在告訴大家「有危險」或「我不高興」。安靜地陪牠，讓牠有地方躲，牠就會放鬆下來。')}},
+  {id:'fumes',who:['conure'],e:'🍳',t:'廚房在煮飯！',p:'油煙從門口飄進來了…',*run(){
+    const D=R.objs.door,hs=[];D.s.want=1;for(let i=0;i<3;i++)hs.push(fx('💨',V(2.15-i*0.28,0.8+i*0.22,0.78),'hold',60,{size:34}));
+    yield* flyTo(AT.stand[0],STAND.top,AT.stand[2],{face:0});
+    const cf=()=>{ctl.ex.still=1;ctl.look=null;ctl.lid=0.35;ctl.nx=0.12;if(Math.random()<F.dt*1.4){tone(1300,0.07,'sawtooth',0.035,0,400);fx('💨',mouthPos(),'rise',0.7,{size:18})}};
+    yield* wait(1.8,cf);
+    yield* quiz('油煙飄進房間了，怎麼辦？',[{e:'🪟',n:'關上門，打開窗戶通風',ok:1},{e:'🍳',n:'帶牠去廚房看煮飯',t:'鳥的肺很敏感。油煙，還有鍋子燒太熱冒出來的氣體，對牠非常危險。'}],cf);
+    D.s.want=0;for(const h of hs)if(h)h.t=h.dur;E.wind=1;yield* wait(1.3,()=>{ctl.ex.still=1;ctl.look=null});yield* M.fluff();E.wind=0;yield* happy(1);
+    tip('空氣變好了','鳥的呼吸很敏感。油煙、香水、殺蟲劑，還有不沾鍋燒太熱冒出來的氣體，對牠都很危險。煮飯的時候，鸚鵡要待在離廚房遠的房間。')}},
+  {id:'dust',who:['sparrow'],e:'⏳',t:'在地上打滾！',p:'牠在地上蹭來蹭去，抖個不停…',*run(){
+    yield* flyTo(1.3,0,0.7,{face:0.6});
+    const rl=()=>{ctl.ex.still=1;ctl.look=null;ctl.ex.roll=0.16*Math.sin(F.t*30);ctl.ex.fly=0.18+0.08*Math.sin(F.t*19);ctl.nx=0.35;ctl.wag=1};
+    yield* wait(1.8,rl);
+    yield* quiz('麻雀在地上滾來滾去，牠想做什麼？',[{e:'⏳',n:'牠想洗沙浴，給牠乾淨的細沙',ok:1},{e:'🧼',n:'牠身上髒，用肥皂幫牠洗',t:'小鳥不能用肥皂洗。羽毛上有保護牠的油，洗掉了會生病。'}],rl);
+    yield* clean(1,true);
+    tip('洗沙浴','麻雀會在乾乾的細沙裡打滾，把羽毛裡的髒東西弄掉，這叫做「沙浴」。')}},
   {id:'parcel',e:'📦',t:'叮咚！有包裹',p:'門鈴響了，是誰呢？',*run(){
     const D=R.objs.door;SFX.ding();D.s.shake=0.8;
     if(PK.bird)yield* rest(1.2,()=>{lookAt(2.4,1,0.75);ctl.ex.still=1});
@@ -2808,7 +2871,7 @@ function* drawCard(){
   const now=Date.now(),dk=R.objs.deck;
   if(now<P.cardAt){const s=Math.ceil((P.cardAt-now)/1000);tip('事件卡還沒準備好',`再等 ${s} 秒就可以抽下一張。先陪陪${P.name}吧！`,'warn');return}
   const list=EVENTS.filter(e=>!e.who||e.who.includes(cur));let pool=list.filter(e=>!P.seen.includes(e.id));if(!pool.length){P.seen=[];pool=list}
-  const ev=pickOf(pool);P.seen.push(ev.id);P.cardAt=now+75000;dk.s.ready=0;CAM.focus={p:dk.at.clone(),t:1};SFX.card();
+  const ev=pickOf(pool);P.seen.push(ev.id);{const mt=P.met||(P.met=[]);if(!mt.includes(ev.id))mt.push(ev.id)}P.cardAt=now+75000;dk.s.ready=0;CAM.focus={p:dk.at.clone(),t:1};SFX.card();
   askRes=undefined;openCard(ev);while(askRes===undefined){hold();ctl.look=null;yield}
   if(askRes==null)return;
   yield* ev.run();
@@ -3142,7 +3205,7 @@ bars.onclick=e=>{const b=e.target.closest('button');if(!b||!P)return;const n=b.d
   ob.bump=1;ob.showT=4;ob.showE=STATS.find(q=>q[0]===n)[1];CAM.focus={p:ob.at.clone(),t:1.6};idleT=0};
 function drawHUD(){
   /* a tablet left on overnight: a new day starts a new list */
-  if(P&&P.day&&P.day.d!==today()){P.day={d:today(),c:{}};P.days=(P.days||1)+1;drawTasks()}
+  if(P&&P.day&&P.day.d!==today()){P.day={d:today(),c:{}};P.days=(P.days||1)+1;drawTasks();if(A)dayNote()}
   const dk=R.objs.deck;dk.s.ready=P&&!P.sleep&&Date.now()>=P.cardAt?1:0;
   if(!P)return;
   for(const [n,,l] of STATS){const v=P.s[n],el=$('b-'+n),q=Math.round(v/2)*2,c=v<30?'bar low':v<50?'bar mid':'bar';
@@ -3250,11 +3313,13 @@ function rwTick(){if(!rwQ.length||!rw.hidden||!A||!P||uiOpen()||MG||userScript)r
   const o=rwCur=rwQ.shift();$('rwK').textContent=o.k;$('rwE').textContent=o.e;$('rwT').textContent=o.t;$('rwP').textContent=o.p;rw.hidden=false;
   const c=rw.querySelector('.ecard');c.classList.remove('in');void c.offsetWidth;c.classList.add('in');SFX.yay();speak(o.t+'。'+o.p);try{$('rwGo').focus({preventScroll:true})}catch(e){}}
 $('rwGo').onclick=()=>{SFX.tap();rw.hidden=true;const o=rwCur;rwCur=null;if(o&&o.fn&&A&&P)o.fn()};
-const uiOpen=()=>!sheet.hidden||!cardO.hidden||!rw.hidden||!$('pick').hidden||!$('name').hidden;
+const book=$('book'),cf=$('cf');
+const uiOpen=()=>!sheet.hidden||!cardO.hidden||!rw.hidden||!book.hidden||!cf.hidden||!$('pick').hidden||!$('name').hidden;
 const DECO=[{e:'⭐',p:'牆上多了一串星星！'},{e:'🎈',p:'房間裡多了一顆氣球！'},{e:'🏆',p:'櫃子上多了一座獎盃！'}];
 const decoN=()=>P?LOVE_AT.filter(v=>(P.love||0)>=v).length:0;
 function drawLove(up){const el=$('loveN');if(!P)return;el.textContent=P.love||0;if(up){el.classList.remove('up');void el.offsetWidth;el.classList.add('up')}}
 function addLove(n=1){if(!P)return;const a=P.love||0,b=P.love=a+n;drawLove(true);
+  {const s1=stageOf(b);if(s1>stageOf(a)){const s=STAGE[s1];reward({e:s.e,k:'成長階段',t:`你和${P.name}變成「${s.n}」了！`,p:`${P.name}越來越信任你了。點左上角${P.name}的頭像，可以打開成長冊。`})}}
   const i=LOVE_AT.findIndex(v=>a<v&&b>=v);if(i<0)return;const d=DECO[i],k=cur;
   reward({e:'🎁',k:'愛心禮物',t:`集滿 ${LOVE_AT[i]} 顆愛心！`,p:`謝謝你用心照顧${P.name}。${d.p}`,fn:()=>{if(cur!==k)return;R.setDeco(decoN());const at=V(...R.decoAt[i]);CAM.focus={p:at.clone(),t:2.6};SFX.sparkle();
     for(let j=0;j<5;j++)setTimeout(()=>{if(A&&cur===k)fx(j%2?'✨':d.e,at.clone(),'rise',1.5,{dx:(Math.random()-0.5)*120,size:34})},j*140)}})}
@@ -3262,7 +3327,7 @@ function addLove(n=1){if(!P)return;const a=P.love||0,b=P.love=a+n;drawLove(true)
 /* ---------- today's care tasks ---------- */
 function mark(k){if(!P)return;const c=P.day.c,all=()=>TASKS.every(([t,,n])=>(c[t]||0)>=n),before=all();c[k]=(c[k]||0)+1;if(c[k]<=5)addLove(1);
   if(!before&&all()){const st=P.stk||(P.stk=[]),s=STK[(P.stkN||0)%STK.length];P.stkN=(P.stkN||0)+1;st.push(s);if(st.length>60)st.shift();
-    reward({e:s,k:'今日任務完成',t:'8 個任務全部完成！',p:`送你一張貼紙。這是你照顧${P.name}的第 ${P.days||1} 天。`})}
+    reward({e:s,k:'今日任務完成',t:'8 個任務全部完成！',p:`送你一張貼紙，收進成長冊了。明天會有新的 8 個任務。`})}
   if(!before&&all())setTimeout(()=>{if(!A)return;SFX.yay();for(let i=0;i<14;i++)setTimeout(()=>{if(A)fx(['🎉','⭐','💖','🌟'][i%4],headPos(),'rise',2.2,{dx:(Math.random()-0.5)*260,size:30})},i*90);
     say('今天的任務全部完成！',4)},1200);
   drawTasks();drawHUD()}
@@ -3271,10 +3336,36 @@ function drawTasks(){if(!P)return;$('tlist').innerHTML=TASKS.map(([k,l,n])=>{con
   $('tstk').textContent=P.stk&&P.stk.length?'貼紙　'+P.stk.slice(-10).join(' '):'8 個任務都完成，就有一張貼紙';drawLove()}
 /* one round button opens the small menu: tasks, how to play, voice, change pet */
 const menu=$('menu'),menuB=$('menuB');
-function closeMenu(){if(menu.hidden)return;if(resetT)drawReset();menu.hidden=true;menuB.setAttribute('aria-expanded','false')}
-menuB.onclick=()=>{SFX.tap();$('tasks').hidden=true;menu.hidden=!menu.hidden;menuB.setAttribute('aria-expanded',String(!menu.hidden))};
+function closeMenu(){if(menu.hidden)return;menu.hidden=true;menuB.setAttribute('aria-expanded','false')}
+menuB.onclick=()=>{SFX.tap();$('tasks').hidden=true;book.hidden=true;menu.hidden=!menu.hidden;menuB.setAttribute('aria-expanded',String(!menu.hidden))};
 $('taskB').onclick=()=>{closeMenu();drawTasks();$('tasks').hidden=false};
 $('tclose').onclick=()=>{$('tasks').hidden=true};
+/* ---------- the growth book: days together, how close they have become, stickers, and what only this kind of pet has ---------- */
+function drawBook(){if(!P)return;const lv=P.love||0,si=stageI(),nx=STAGE[si+1],cnt={},days=P.days||1,met=P.met||[];(P.stk||[]).forEach(s=>{cnt[s]=(cnt[s]||0)+1});
+  const evs=EVENTS.filter(e=>!e.who||e.who.includes(cur)),own=e=>e.who&&e.who.length===1,list=a=>a.map(x=>`<span class="bc">${x.e} ${x.n}</span>`).join('');
+  $('bkT').textContent=`${PK.icon} ${P.name}的成長冊`;
+  $('bkIn').innerHTML=`<p class="bd">📅 在一起第 <b>${days}</b> 天　💗 <b>${lv}</b> 顆愛心</p>
+<div class="bst" aria-hidden="true">${STAGE.map((s,i)=>`<span class="${i<=si?'on':''}${i===si?' now':''}">${s.e}</span>`).join('')}</div>
+<p class="bn">${STAGE[si].e} 現在是「${STAGE[si].n}」${nx?`，再 ${nx.at-lv} 顆愛心變成「${nx.n}」`:'，已經是最高的階段了！'}</p>
+<h3>貼紙冊　${STK.filter(s=>cnt[s]).length}/${STK.length}</h3>
+<div class="bgrid">${STK.map(s=>cnt[s]?`<span>${s}${cnt[s]>1?`<i>×${cnt[s]}</i>`:''}</span>`:'<span class="no">？</span>').join('')}</div>
+<p class="bs">一天把 8 個任務都完成，就有一張新貼紙。</p>
+<h3>紀念章</h3>
+<div class="bgrid">${DAYM.map(([d,e])=>days>=d?`<span>${e}<i>${d}天</i></span>`:`<span class="no sm">${d}天</span>`).join('')}</div>
+<h3>${PK.type}的專屬</h3>
+<p class="bl">🍽️ ${list(PK.foods.filter(f=>f.ok))}</p><p class="bl">🧸 ${list(PK.plays)}</p>${P.learn&&P.learn.length?`<p class="bl">🙅 學到不適合牠的：${P.learn.map(esc).join('、')}</p>`:''}
+<h3>遇過的事件卡　${evs.filter(e=>met.includes(e.id)).length}/${evs.length}</h3>
+<div class="bgrid">${evs.map(e=>met.includes(e.id)?`<span class="${own(e)?'x':''}" title="${e.t}">${e.e}</span>`:`<span class="no${own(e)?' x':''}">？</span>`).join('')}</div>
+<p class="bs">金色框的卡，只有${PK.type}才會遇到。</p>
+<p class="bft">今日任務每天重新開始；愛心、貼紙和這本成長冊會一直留著。</p>`}
+function openBook(){if(!A||!P)return;SFX.tap();closeMenu();$('tasks').hidden=true;drawBook();book.hidden=false;try{$('bkX').focus({preventScroll:true})}catch(e){}
+  speak(`${P.name}的成長冊。在一起第 ${P.days||1} 天，現在是${STAGE[stageI()].n}。`)}
+$('bookB').onclick=openBook;$('who').onclick=openBook;$('who').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openBook()}};
+$('bkX').onclick=()=>{SFX.tap();book.hidden=true};book.onclick=e=>{if(e.target===book)book.hidden=true};
+/* a new day: say that the tasks start again and what stays, and give a medal on the days worth remembering */
+function dayNote(){if(!P)return;const d=P.days||1,m=DAYM.find(x=>x[0]===d);
+  tip('第 '+d+' 天',`謝謝你又來照顧${P.name}！今天的任務重新開始了，愛心和貼紙都還在。`);
+  if(m)reward({e:m[1],k:'陪伴紀念',t:`在一起第 ${d} 天！`,p:`謝謝你一直照顧${P.name}。成長冊裡多了一個紀念章。`})}
 $('cardB').onclick=()=>{closeMenu();if(A&&P){CAM.focus={p:R.objs.deck.at.clone(),t:1.2};tapObj(R.objs.deck)}};
 $('hintB').onclick=()=>{closeMenu();if(!A)return;SFX.tap();showHints(6);tip('怎麼玩',`點有亮點的東西來照顧${P.name}。點地板，${cur==='conure'?'牠會看過去':'牠會走過來'}；點牠可以摸摸牠。`)};
 /* camera button: follow the pet, or leave the view where the player puts it */
@@ -3295,23 +3386,29 @@ qualB.onclick=()=>{SFX.tap();SAVE.q=QORD[(QORD.indexOf(SAVE.q||null)+1)%4];const
 /* sound effects have their own switch: a class may want the voice without the beeps, or neither */
 const sfxB=$('sfxB');function drawSfx(){const on=SAVE.sfx!==false;sfxB.textContent=on?'🎵 音效：開':'🔕 音效：關';sfxB.setAttribute('aria-pressed',String(on))}
 sfxB.onclick=()=>{SAVE.sfx=SAVE.sfx===false;drawSfx();save();SFX.tap()};drawSfx();
-/* the next child starts with a pet of their own. No pop-up to confirm with here, so the button asks to be pressed a second time */
-const resetB=$('resetB');let resetT=0;function drawReset(){resetT=0;resetB.textContent='🔄 重新養一隻';resetB.classList.remove('warn')}
-resetB.onclick=()=>{if(!P)return;SFX.tap();
-  if(Date.now()>resetT){resetT=Date.now()+5000;resetB.textContent=`⚠️ 再按一次，${P.name}就會換成新的寵物`;resetB.classList.add('warn');speak(`再按一次，${P.name}就會換成新的寵物`);setTimeout(()=>{if(resetT&&Date.now()>=resetT)drawReset()},5100);return}
-  const k=cur;drawReset();leavePet();delete SAVE.pets[k];if(SAVE.cur===k)SAVE.cur=null;save();showPick()};
+/* the next child starts with a pet of their own. Giving a pet up cannot be undone, so a card first says exactly what will be lost;
+   the button that keeps the pet is the big one, and the other one does nothing for the first moment so a second quick tap cannot land on it */
+const resetB=$('resetB');let cfAt=0;
+resetB.onclick=()=>{if(!A||!P)return;SFX.tap();closeMenu();book.hidden=true;$('tasks').hidden=true;
+  $('cfT').textContent=`要跟${P.name}說再見嗎？`;$('cfP').textContent='重新養一隻，這些都會不見，而且找不回來：';
+  $('cfL').innerHTML=[`${PK.icon} ${esc(P.name)}（${PK.type}）`,`💗 ${P.love||0} 顆愛心`,`🎀 ${P.stkN||0} 張貼紙`,`🎁 ${decoN()} 個房間裡的禮物`,`📅 在一起的 ${P.days||1} 天`].map(x=>`<li>${x}</li>`).join('');
+  $('cfN').textContent='其他寵物不會受影響。';$('cfNo').textContent=`不要，留下${P.name}`;cf.hidden=false;cfAt=T+0.6;
+  const c=cf.querySelector('.ecard');c.classList.remove('in');void c.offsetWidth;c.classList.add('in');try{$('cfNo').focus({preventScroll:true})}catch(e){}
+  speak(`要跟${P.name}說再見嗎？重新養一隻，${P.name}的愛心、貼紙和禮物都會不見。`)};
+$('cfNo').onclick=()=>{SFX.tap();cf.hidden=true};
+$('cfYes').onclick=()=>{if(!P||T<cfAt)return;SFX.tap();cf.hidden=true;const k=cur;leavePet();delete SAVE.pets[k];if(SAVE.cur===k)SAVE.cur=null;save();showPick()};
 voiceB.onclick=()=>{SAVE.voice=!SAVE.voice;if(!SAVE.voice&&window.speechSynthesis)try{speechSynthesis.cancel()}catch(e){}drawVoice();save()};drawVoice();
-addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(!menu.hidden)closeMenu();else if(!$('tasks').hidden)$('tasks').hidden=true;else if(!sheet.hidden&&!$('sheetX').hidden){askRes=null;closeSheet()}});
+addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(!cf.hidden)cf.hidden=true;else if(!book.hidden)book.hidden=true;else if(!menu.hidden)closeMenu();else if(!$('tasks').hidden)$('tasks').hidden=true;else if(!sheet.hidden&&!$('sheetX').hidden){askRes=null;closeSheet()}});
 
 /* ---------- choosing, naming and meeting a pet ---------- */
 let pending=false,warm=false,warmTok=0;
 function leavePet(){
-  if(!A)return;run(null);resetWorld();A.box.visible=A.blob.visible=false;A.box.matrixWorldAutoUpdate=false;detach(S);clearTags();clearFX();bubble.hidden=true;bubT=0;tipOff();rwOff();R.setDeco(0);save();
+  if(!A)return;run(null);resetWorld();A.box.visible=A.blob.visible=false;A.box.matrixWorldAutoUpdate=false;detach(S);clearTags();clearFX();bubble.hidden=true;bubT=0;tipOff();rwOff();R.setDeco(0);book.hidden=cf.hidden=true;save();
   A=null;P=null;S=null;cur=null;PK=null;MV=null;OBST=[];
 }
 function showPick(){
   leavePet();closeMenu();$('hud').hidden=true;$('hint').hidden=false;$('tasks').hidden=true;$('name').hidden=true;$('pick').hidden=false;camHome();CAM.want=CAM.max;
-  $('pcards').innerHTML=KEYS.map(k=>{const p=PET[k],s=SAVE.pets[k];return`<button data-k="${k}"><span class="e" aria-hidden="true">${p.icon}</span><span class="t">${p.type}</span><span class="d">${s?'繼續照顧「'+esc(s.name)+'」':'還沒有人照顧'}</span></button>`}).join('');
+  $('pcards').innerHTML=KEYS.map(k=>{const p=PET[k],s=SAVE.pets[k];return`<button data-k="${k}"><span class="e" aria-hidden="true">${p.icon}</span><span class="t">${p.type}</span><span class="d">${s?'繼續照顧「'+esc(s.name)+'」':'還沒有人照顧'}</span>${s?`<span class="d dd">第 ${s.days||1} 天　💗 ${s.love||0}</span>`:''}</button>`}).join('');
 }
 $('pcards').onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.k;
   if(SAVE.pets[k]){startPet(k);return}
@@ -3341,7 +3438,7 @@ function enterPet(k){
   camHome();hintT=0;idleT=0;idleShown=false;missN=0;R.gh=null;R.setDeco(decoN());drawLove();
   /* a pet met for the first time shows where to tap; after that only its own greeting */
   if(!P.sleep)setTimeout(()=>{if(A&&cur===k&&!P.sleep){say(PK.hi,2.6);voice();if(P.fresh){delete P.fresh;showHints(5);tip('你好，我是'+P.name,'點點房間裡的東西，就能照顧我！'+(store.mem?'這個瀏覽器不會記住我，關掉網頁就要重新養喔。':''))}
-    else if(P.newDay)tip('第 '+P.days+' 天',`謝謝你又來照顧${P.name}！今天也要餵牠、陪牠玩喔。`);delete P.newDay}},700);
+    else if(P.newDay)dayNote();delete P.newDay}},700);
 }
 
 /* ---------- a tap on the room: the pet first, then the nearest thing, then the floor ---------- */
@@ -3513,7 +3610,7 @@ document.addEventListener('visibilitychange',()=>{
   PT.clear();lead=-1;try{AC&&AC.state!=='running'&&AC.resume()}catch(e){}
   if(P&&A&&Date.now()-P.t>60000){const w=P.sleep;catchUp(P);delete P.newDay;syncPoops();setBowl();drawTasks();drawHUD();if(w&&!P.sleep)wakeUp()}});
 if(globalThis.__PETTEST)globalThis.__PETTEST({tick,shells,enterPet,leavePet,showPick,tapObj,tapPet,tapFloor,onTap,EVENTS,PET,KEYS,SAVE,newPet,R,E,pet,CAM,ANIM,scene,camera,M,PLAY,CLEAN,
-  get:()=>({A,P,S,cur,script,userScript,askRes,ctl,MV,OBST,FREE,T,qi,SH,MG,TMP,shL,qTop,qLock,fxCap,hintT,RATE,GL,E,rwQ,rwCur,tipQ,tipBusy}),gameHour,addLove,mark,tip,LOVE_AT,DEV,devClass,qPlan,measure,Q,sim,view,shadowTick,shadowList,shadowMoved,shadowKeep,petShadow,setQ,renderer,toScreen,floorAt,GAMES,setAsk:v=>{askRes=v;closeSheet();closeCard()},run,start,drawCard,play,clean,feed,giveWater,cleanPoop,bedtime,react,quiz,tip});
+  get:()=>({A,P,S,cur,script,userScript,askRes,ctl,MV,OBST,FREE,T,qi,SH,MG,TMP,shL,qTop,qLock,fxCap,hintT,RATE,GL,E,rwQ,rwCur,tipQ,tipBusy}),gameHour,addLove,mark,tip,LOVE_AT,STAGE,DAYM,stageOf,drawBook,dayNote,drawHUD,clearTmp,speak,DEV,devClass,qPlan,measure,Q,sim,view,shadowTick,shadowList,shadowMoved,shadowKeep,petShadow,setQ,renderer,toScreen,floorAt,GAMES,setAsk:v=>{askRes=v;closeSheet();closeCard()},run,start,drawCard,play,clean,feed,giveWater,cleanPoop,bedtime,react,quiz,tip});
 
 }
 </script>
