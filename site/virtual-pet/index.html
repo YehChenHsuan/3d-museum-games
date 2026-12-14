@@ -67,6 +67,10 @@ h1{margin:0;font-size:18px;line-height:1.15;font-weight:900}
 #fx{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:2}
 .rip{position:absolute;width:48px;height:48px;margin:-24px 0 0 -24px;border-radius:50%;border:3px solid rgb(255 255 255 / .95);box-shadow:0 0 0 2px rgb(216 97 47 / .4);pointer-events:none;animation:rip .45s ease-out both}
 @keyframes rip{from{scale:.3;opacity:1}to{scale:1.2;opacity:0}}
+.rip.hit{border:4px solid #ffd24a;box-shadow:0 0 0 3px rgb(255 255 255 / .7),0 0 16px 6px rgb(255 214 90 / .65),inset 0 0 14px rgb(255 226 130 / .55);animation:hitr .58s ease-out both}
+@keyframes hitr{0%{scale:.55;opacity:0}25%{scale:1;opacity:1}60%{scale:1.06;opacity:1}100%{scale:1.22;opacity:0}}
+.spk{position:absolute;margin:-15px 0 0 -15px;font-size:26px;line-height:30px;width:30px;text-align:center;font-style:normal;pointer-events:none;animation:spk .62s ease-out both}
+@keyframes spk{from{scale:.4;opacity:1}60%{opacity:1}to{scale:1.35;opacity:0;translate:0 -20px}}
 .fxi{position:absolute;left:0;top:0;line-height:1;will-change:transform,opacity;filter:drop-shadow(0 2px 3px rgb(0 0 0 / .2))}
 @media(pointer:coarse){.fxi{filter:none;text-shadow:0 2px 3px rgb(0 0 0 / .22)}}
 .banner{position:fixed;left:50%;top:40%;transform:translate(-50%,-50%);padding:8px 18px;border-radius:999px;background:#fff;font-weight:900;font-size:17px;box-shadow:0 8px 20px -8px rgb(60 40 25 / .45);z-index:4;white-space:nowrap}
@@ -152,7 +156,7 @@ body.night .hint{color:rgb(255 255 255 / .6)}
   <button id="hintB">❓ 怎麼玩</button>
   <button id="voiceB" aria-pressed="true">🔊 語音：開</button>
   <button id="sfxB" aria-pressed="true">🎵 音效：開</button>
-  <button id="qualB">✨ 畫質：流暢</button>
+  <button id="qualB">✨ 畫質：自動</button>
   <button id="swapB">🐾 換寵物</button>
   <button id="resetB">🔄 重新養一隻</button>
 </div>
@@ -228,8 +232,43 @@ function solid(geo,mat,pos,rot,shadow=true){const m=new THREE.Mesh(geo,mat);if(p
 function limb(a,b,r,mat){const d=b.clone().sub(a),L=d.length();const m=new THREE.Mesh(new THREE.CylinderGeometry(r*0.8,r,L,8),mat);m.position.copy(a).add(b).multiplyScalar(0.5);m.quaternion.setFromUnitVectors(V(0,1,0),d.normalize());m.castShadow=true;return m}
 
 /* ---------- SDF meshes ---------- */
-/* phones and tablets get a slightly coarser body: about half the triangles, and the pet is ready sooner */
-const GEOK=globalThis.matchMedia&&matchMedia('(pointer:coarse)').matches?1.3:1;
+/* ---------- what this device can do ----------
+   Looked up once, before anything is built: the name of the graphics chip, the memory, the processor cores, and whether
+   it is a touch device. From that come the picture level to start on (0 is the best), the best level the automatic
+   setting may climb to, and whether the lighter build is used (fewer triangles, a plainer shadow filter, one lamp less).
+   What the frame rate then really is decides the rest while the game runs (measure, in part 3). */
+function devClass(d){
+  const g=String(d.gpu||'').toLowerCase(),mem=+d.mem||0,cores=+d.cores||0,touch=!!d.touch;
+  const out=(cls,start,top,lite)=>({cls,start,top,lite:!!lite||touch});
+  /* no graphics chip at work: the processor draws every pixel */
+  if(/swiftshader|llvmpipe|softpipe|software|basic render/.test(g))return out('soft',3,2,1);
+  let m;
+  if(touch){
+    let k=1; /* 0 old or entry level, 1 ordinary, 2 strong */
+    if((m=g.match(/adreno[^0-9]*(\d{3})/))){const n=+m[1];k=n<610?0:n<640?1:2}
+    else if((m=g.match(/mali-g(\d+)/))){const n=+m[1];k=n<100?(n<52?0:n<70?1:2):(n<600?1:2)}
+    else if(/mali-(t|[2-4]\d\d)|powervr|sgx|vivante|videocore|tegra/.test(g))k=0;
+    else if(/apple|immortalis|xclipse/.test(g))k=2;
+    if((mem&&mem<=2)||(cores&&cores<=4))k=0;else if(mem&&mem<=4&&k>1)k=1;
+    return k===0?out('phone-low',3,2):k===1?out('phone',2,2):out('phone-high',2,1)}
+  let k=2; /* 0 weak, 1 middling (graphics built into the processor), 2 strong */
+  if(/nvidia|geforce|quadro|rtx|gtx|radeon rx|radeon pro|apple|\barc\b/.test(g))k=2;
+  else if(/intel/.test(g))k=/iris|\bxe\b|uhd graphics(?! 60\d)/.test(g)?1:0;
+  else if(/radeon|amd|adreno/.test(g))k=1;
+  else if(/mali|powervr|videocore/.test(g))k=0;
+  if((mem&&mem<=2)||(cores&&cores<=2))k=0;else if(((mem&&mem<=4)||(cores&&cores<=4))&&k>1)k=1;
+  return k===0?out('pc-low',2,1,1):k===1?out('pc-mid',1,0):out('pc-high',0,0)}
+const DEV=(()=>{const h=globalThis.__DEVHINT,nav=globalThis.navigator||{},
+    d={touch:!!(globalThis.matchMedia&&matchMedia('(pointer:coarse)').matches),mem:nav.deviceMemory||0,cores:nav.hardwareConcurrency||0,gpu:''};
+  if(h)Object.assign(d,h);
+  else try{const cv=document.createElement('canvas'),o={powerPreference:'high-performance'},gl=cv.getContext('webgl2',o)||cv.getContext('webgl',o);
+    if(gl){const x=gl.getExtension('WEBGL_debug_renderer_info');d.gpu=String((x&&gl.getParameter(x.UNMASKED_RENDERER_WEBGL))||gl.getParameter(gl.RENDERER)||'');
+      const l=gl.getExtension('WEBGL_lose_context');if(l)l.loseContext()}}catch(e){}
+  d.gpu=String(d.gpu||'');const r=devClass(d);
+  /* the same device is known again by this line, so what was learned about it last time can be used */
+  r.sig=(d.touch?'t':'p')+'|'+d.gpu.slice(0,80)+'|'+d.cores+'|'+d.mem;return Object.assign(r,d)})();
+/* the lighter build gets a slightly coarser body: about half the triangles, and the pet is ready sooner */
+const GEOK=DEV.lite?1.3:1;
 function sdfGeo(fn,b,step){const m=surfaceNets(fn,b,step*GEOK);const g=new THREE.BufferGeometry();
   g.setAttribute('position',new THREE.BufferAttribute(m.position,3));g.setAttribute('normal',new THREE.BufferAttribute(m.normal,3));g.setIndex(new THREE.BufferAttribute(m.index,1));return g}
 function gradN(fn,p){const e=0.0004;return V(fn(p.x+e,p.y,p.z)-fn(p.x-e,p.y,p.z),fn(p.x,p.y+e,p.z)-fn(p.x,p.y-e,p.z),fn(p.x,p.y,p.z+e)-fn(p.x,p.y,p.z-e)).normalize()}
@@ -1381,6 +1420,7 @@ function buildRoom(scene){
   /* floor, slab under it, rug */
   const floor=new THREE.Mesh(new THREE.PlaneGeometry(wx,wz),new THREE.MeshStandardMaterial({map:floorTex(),roughness:0.72,envMapIntensity:0.5}));
   floor.material.userData.flat=C('#cfa173');floor.rotation.x=-PI/2;floor.position.set(cx,0,cz);floor.receiveShadow=true;add(floor);
+  floor.material.map.wrapT=floor.material.map.wrapS=THREE.MirroredRepeatWrapping;
   B.box(wx+0.24,0.16,wz+0.24,'#9a7355',cx,-0.165,cz,{soft:0.1});
   const rug=new THREE.Mesh(new THREE.CircleGeometry(0.98,48),new THREE.MeshStandardMaterial({map:rugTex(),roughness:1,transparent:true}));
   rug.material.userData.flat=C('#e9dcc8');rug.rotation.x=-PI/2;rug.position.set(0,0.006,0.28);rug.receiveShadow=true;add(rug);
@@ -1424,7 +1464,7 @@ function buildRoom(scene){
   mkObj(R,'clock','時鐘','🕒',R.hands[0],[kx,ky,kz+0.05],0.24);
   /* picture, shelf with books */
   B.box(0.52,0.42,0.03,'#b98253',1.78,1.28,z0+0.015);
-  const pic=new THREE.Mesh(new THREE.PlaneGeometry(0.44,0.34),new THREE.MeshStandardMaterial({map:picTex(),roughness:0.9}));pic.material.userData.flat=C('#fbe6c9');pic.position.set(1.78,1.49,z0+0.032);add(pic);
+  const pic=new THREE.Mesh(new THREE.PlaneGeometry(0.44,0.34),new THREE.MeshStandardMaterial({map:picTex(),roughness:0.9}));pic.material.userData.flat=C('#fbe6c9');pic.position.set(1.78,1.49,z0+0.032);add(pic);R.pic=pic;R.picT=0;
   B.box(0.2,0.03,1.0,'#b98253',x0+0.1,1.32,-0.4);
   [['#d8612f',0.26],['#4f9a94',0.22],['#f6c15f',0.28],['#7a5bd6',0.2],['#e9a48a',0.25],['#4f86c9',0.23]].forEach(([c,bh],i)=>B.box(0.15,bh,0.055+0.01*(i%3),c,x0+0.09,1.35,-0.78+i*0.075,{soft:0.15,rx:i===5?0.22:0}));
   G.add(softG(0.06,0.055,0.06),'#f6c15f',M4(x0+0.1,1.405,-0.12));G.add(softG(0.035,0.035,0.035),'#f6c15f',M4(x0+0.1,1.48,-0.12));
@@ -1500,6 +1540,36 @@ function buildRoom(scene){
     mkObj(R,'kettle','水壺','🫖',g,[AT.kettle[0],0.2,AT.kettle[2]],0.2,{stream,home:V(...AT.kettle)});}
   /* put the merged meshes in */
   add(B.mesh(RMAT.matte));add(G.mesh(RMAT.gloss));add(W.mesh(RMAT.wall));
+  /* A tall screen (a phone held upright) shows much more above and below the room than the room is high. There the walls
+     go on upward and the floor comes on toward the viewer, so the screen is filled with room and not with empty colour.
+     Put away on wide screens, where none of it would be seen */
+  {const X=new Batch(),EH=7,EF=wz*2;R.ext=new THREE.Group();R.ext.visible=false;add(R.ext);
+    X.add(new THREE.PlaneGeometry(wx,EH),wallC,M4(cx,h+EH/2,z0));
+    X.add(new THREE.PlaneGeometry(wz,EH),wallC,M4(x0,h+EH/2,cz,PI/2));X.add(new THREE.PlaneGeometry(wz,EH),wallC,M4(x1,h+EH/2,cz,-PI/2));
+    /* a rail where the wall used to end */
+    X.add(new THREE.PlaneGeometry(wx,0.07),trimC,M4(cx,h,z0+0.006));
+    X.add(new THREE.PlaneGeometry(wz,0.07),trimC,M4(x0+0.006,h,cz,PI/2));X.add(new THREE.PlaneGeometry(wz,0.07),trimC,M4(x1-0.006,h,cz,-PI/2));
+    /* the tall wall is not left bare: two strings of little flags, three pictures and a few paper clouds */
+    const FLAG=['#d8612f','#f6c15f','#4f9a94','#e9a48a','#7a5bd6'],zw=z0+0.008;
+    const bunting=(y0,sag,n,r)=>{let px=null,py=0;for(let i=0;i<=n;i++){const t=i/n,x=x0+0.12+(wx-0.24)*t,y=y0-sag*(1-(2*t-1)**2);
+      if(px!==null){const dx=x-px,dy=y-py;X.add(new THREE.PlaneGeometry(Math.hypot(dx,dy)+0.01,0.016),'#8a6a4d',M4((x+px)/2,(y+py)/2,zw,0,1,1,1,0,Math.atan2(dy,dx)));
+        X.add(new THREE.CircleGeometry(r,3,-PI/2),FLAG[i%5],M4((x+px)/2,(y+py)/2-r*0.55,zw+0.002))}px=x;py=y}};
+    bunting(h+0.95,0.3,16,0.12);bunting(h+3.25,0.45,12,0.16);
+    const frame=(x,y,w,hh,bg,draw)=>{X.add(new THREE.PlaneGeometry(w+0.09,hh+0.09),'#b98253',M4(x,y,zw));X.add(new THREE.PlaneGeometry(w,hh),bg,M4(x,y,zw+0.003));draw(x,y,zw+0.006)};
+    const dot=(x,y,z,r,c,sx=1,sy=1)=>X.add(new THREE.CircleGeometry(r,14),c,M4(x,y,z,0,sx,sy,1));
+    frame(cx-1.35,h+1.95,0.5,0.6,'#fbe6c9',(x,y,z)=>{dot(x,y-0.07,z,0.11,'#c98a5e',1.15,1);for(const [a,b] of [[-0.15,0.06],[-0.055,0.15],[0.055,0.15],[0.15,0.06]])dot(x+a,y+b,z,0.045,'#c98a5e',1,1.2)});
+    frame(cx+0.1,h+2.1,0.62,0.48,'#cfe8f2',(x,y,z)=>{dot(x+0.16,y+0.1,z,0.075,'#f6c15f');X.add(new THREE.CircleGeometry(0.2,3,PI/2),'#7fb38f',M4(x-0.1,y-0.11,z,0,1.2,0.9,1));X.add(new THREE.CircleGeometry(0.15,3,PI/2),'#5f9a7c',M4(x+0.14,y-0.14,z+0.002,0,1.2,0.8,1))});
+    frame(cx+1.5,h+1.85,0.46,0.46,'#fde3df',(x,y,z)=>{dot(x-0.065,y+0.04,z,0.085,'#e9736a');dot(x+0.065,y+0.04,z,0.085,'#e9736a');X.add(new THREE.CircleGeometry(0.16,3,-PI/2),'#e9736a',M4(x,y-0.065,z,0,1.12,0.9,1))});
+    for(const [x,y,s] of [[cx-1.5,h+4.3,1],[cx+0.5,h+4.75,1.25],[cx+1.75,h+4.05,0.85],[cx-0.4,h+5.6,1.1]]){dot(x,y,zw,0.2*s,'#ffffff',1.5,0.8);dot(x-0.2*s,y-0.03*s,zw+0.002,0.15*s,'#ffffff');dot(x+0.22*s,y-0.02*s,zw+0.002,0.16*s,'#ffffff');dot(x+0.03*s,y+0.1*s,zw+0.003,0.17*s,'#ffffff')}
+    /* on the floor that comes toward the viewer: a round mat with a paw print and a striped runner, both flat */
+    const flat=(g,c,x,z,y,ry=0)=>X.add(g,c,M4(x,y,z,ry,1,1,1,-PI/2));
+    flat(new THREE.CircleGeometry(0.85,28),'#e2a66f',cx-0.75,z1+1.35,0.004);flat(new THREE.CircleGeometry(0.77,28),'#f3d7b6',cx-0.75,z1+1.35,0.006);
+    flat(new THREE.CircleGeometry(0.2,16),'#d99560',cx-0.75,z1+1.47,0.007);for(const [a,b] of [[-0.27,-0.02],[-0.1,-0.2],[0.1,-0.2],[0.27,-0.02]])flat(new THREE.CircleGeometry(0.085,12),'#d99560',cx-0.75+a,z1+1.32+b,0.007);
+    for(let i=0;i<5;i++)flat(new THREE.PlaneGeometry(1.5,0.2),i%2?'#fff4e2':'#8fc4bd',cx+1.25,z1+2.5+i*0.2,0.004);
+    R.ext.add(X.mesh(RMAT.wall,false,false));
+    /* the same boards, laid on toward the viewer and out to both sides */
+    const FW=wx+7,fg=new THREE.PlaneGeometry(FW,EF),ua=fg.attributes.uv.array;for(let i=1;i<ua.length;i+=2){ua[i]=(ua[i]-1)*EF/wz;ua[i-1]=(ua[i-1]-0.5)*FW/wx+0.5}
+    const f2=new THREE.Mesh(fg,floor.material);f2.rotation.x=-PI/2;f2.position.set(cx,-0.002,z1+EF/2);f2.receiveShadow=true;R.ext.add(f2)}
   /* life of the room */
   const ease=(a,b,dt,k=6)=>a+(b-a)*(1-Math.exp(-dt*k));
   R.tick=(t,dt,E)=>{
@@ -1515,8 +1585,10 @@ function buildRoom(scene){
     const bn=R.objs.bin.s;bn.open=ease(bn.open,bn.want,dt,9);R.objs.bin.lid.rotation.x=-1.1*bn.open;
     const dk=R.objs.deck;dk.card.position.y=0.085+0.02*Math.sin(t*2)*dk.s.ready;dk.card.rotation.y=0.25*Math.sin(t*0.9)*dk.s.ready;dk.cm.emissiveIntensity=dk.s.ready?0.25+0.2*Math.sin(t*3):0.02;
     R.lampMat.emissiveIntensity=0.08+1.1*E.lamp;R.lampLight.intensity=5*E.lamp;
-    for(const o of R.list){if(o.bump>0){o.bump=Math.max(0,o.bump-dt*2.6);if(o.g&&o.g!==floor&&o.bumpable!==false){const k=1+0.1*Math.sin(PI*o.bump)*Math.sin(o.bump*14);o.g.scale.setScalar((o.g.userData.s0||1)*k)}}
+    for(const o of R.list){if(o.bump>0){o.bump=Math.max(0,o.bump-dt*2.6);if(o.g&&o.g!==floor&&o.bumpable!==false){const k=1+0.16*Math.sin(PI*o.bump)*Math.sin(o.bump*14);o.g.scale.setScalar((o.g.userData.s0||1)*k)}}
       if(o.tick)o.tick(t,dt,E)}
+    /* the picture swings on its nail when it is tapped */
+    if(R.picT>0){R.picT=Math.max(0,R.picT-dt);R.pic.rotation.z=0.14*Math.sin(R.picT*10)*R.picT/1.4}
   };
   for(const id of ['window','clock','sofa','cabinet','door','lamp'])R.objs[id].bumpable=false;
   return R;
@@ -1677,12 +1749,14 @@ function removePetProps(R,S){R.group.remove(S.group);for(const id of S.ids)delet
    Part 1: renderer, camera, touch, save, sound, floating effects, and the pet's body control. */
 const $=id=>document.getElementById(id);
 const canvas=$('c');
-const renderer=new THREE.WebGLRenderer({canvas,antialias:true,powerPreference:'high-performance'});
+/* edge smoothing is left out only where the processor has to draw every pixel by itself */
+const renderer=new THREE.WebGLRenderer({canvas,antialias:DEV.cls!=='soft',powerPreference:'high-performance'});
 renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=0.95;
 renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.shadowMap.autoUpdate=false;renderer.shadowMap.needsUpdate=true;
 const coarse=matchMedia('(pointer:coarse)').matches;
-/* touch devices: the plain shadow filter reads the shadow picture far fewer times for every pixel of floor and wall */
-if(coarse)renderer.shadowMap.type=THREE.PCFShadowMap;
+/* the lighter build (touch devices and weak computers): the plain shadow filter reads the shadow picture far fewer times for every pixel of floor and wall */
+const lite=DEV.lite;
+if(lite)renderer.shadowMap.type=THREE.PCFShadowMap;
 const scene=new THREE.Scene(),BGD=C('#d9cfc0'),BGN=C('#2c3350'),BG=BGD.clone();scene.background=BG;
 let ENVT=null;
 function buildEnv(){try{const pm=new THREE.PMREMGenerator(renderer),rm=new RoomEnvironment(renderer),old=ENVT;ENVT=pm.fromScene(rm,0.04);scene.environment=ENVT.texture;pm.dispose();if(rm.dispose)rm.dispose();if(old)old.dispose()}catch(e){console.error(e)}}
@@ -1695,29 +1769,47 @@ key.shadow.bias=-0.0004;key.shadow.normalBias=0.02;key.shadow.radius=3;scene.add
 const hemi=new THREE.HemisphereLight('#eef3ff','#b9a58c',0.6);scene.add(hemi);
 const fill=new THREE.DirectionalLight('#dfe9ff',0.5);fill.position.set(3,2.2,3.5);scene.add(fill);
 const R=buildRoom(scene),E={night:0,wind:0,lamp:0,flash:0,hot:0};
-/* phones: the lamp glows but does not light the room by itself (every point of every surface would pay for that light all day),
+/* the lighter build: the lamp glows but does not light the room by itself (every point of every surface would pay for that light all day),
    and the glossy top coat is left off everything but the shine of the eyes */
-if(coarse)R.lampLight.visible=false;
-function liteMats(root){if(!coarse)return;root.traverse(o=>{const m=o.material;if(m&&m.isMeshPhysicalMaterial&&m!==CORNEA&&m.clearcoat>0){m.clearcoat=0;m.needsUpdate=true}})}
+if(lite)R.lampLight.visible=false;
+function liteMats(root){if(!lite)return;root.traverse(o=>{const m=o.material;if(m&&m.isMeshPhysicalMaterial&&m!==CORNEA&&m.clearcoat>0){m.clearcoat=0;m.needsUpdate=true}})}
 
 /* ---------- camera: drag to look around, pinch or wheel to zoom. Two modes, switched by the small button under the menu:
    'follow' keeps the pet in view as it moves about; 'free' leaves the view where the player puts it, and two fingers
    (or the right mouse button, or Shift with a drag) slide it across the room ---------- */
-const CAM={az:0.26,el:0.4,dist:7,want:7,min:2,max:8,tgt:V(0,0.62,-0.25),pos:V(0,3,7),R:V(1,0,0),U:V(0,1,0),Fw:V(0,0,-1),f:3.5,asp:1,W:1,H:1,focus:null,mode:'follow',pan:V(0,0.62,-0.25)};
+const CAM={az:0.26,el:0.4,ty:0.62,tall:null,dist:7,want:7,min:2,max:8,tgt:V(0,0.62,-0.25),pos:V(0,3,7),R:V(1,0,0),U:V(0,1,0),Fw:V(0,0,-1),f:3.5,asp:1,W:1,H:1,focus:null,mode:'follow',pan:V(0,0.62,-0.25)};
 const ROOMC=V(0,0.62,-0.25),cT=V(),cP=V();
-function resize(){const w=innerWidth||1,h=innerHeight||1;CAM.W=w;CAM.H=h;renderer.setSize(w,h,false);camera.aspect=CAM.asp=w/h;camera.fov=w<h?50:32;camera.updateProjectionMatrix();
-  CAM.f=1/Math.tan(camera.fov*Math.PI/360);const k=CAM.want/CAM.max;CAM.max=clamp(Math.max(2.6*CAM.f/CAM.asp,1.35*CAM.f)+2.15,5,w<h?13:9.5);CAM.want=k*CAM.max}
+/* the view the game starts from. A tall screen (a phone held upright) looks more from the front and from higher up, so the
+   floor takes more of the height and the things on it stand apart */
+const HOME={wide:{az:0.26,el:0.4},tall:{az:0,el:0.6}};
+/* tall screens: how far back the camera has to stand so that the back wall and everything that can be tapped is on the
+   screen, with the room as wide as the screen allows. It is worked out for the starting angles, so turning the view does not change it */
+const fV=V();
+function camFit(){const {az,el}=HOME.tall,ce=Math.cos(el),F=[-Math.sin(az)*ce,-Math.sin(el),-Math.cos(az)*ce],Rx=Math.cos(az),Rz=-Math.sin(az),
+    U=[-Rz*F[1],Rz*F[0]-Rx*F[2],Rx*F[1]],kx=CAM.f/(CAM.asp*0.97),ky=CAM.f/0.74;let d=3;
+  const pt=(x,y,z,r)=>{const a=x-ROOMC.x,b=y-CAM.ty,c=z-ROOMC.z,dep=a*F[0]+b*F[1]+c*F[2];d=Math.max(d,(Math.abs(a*Rx+c*Rz)+r)*kx-dep,(Math.abs(a*U[0]+b*U[1]+c*U[2])+r)*ky-dep)};
+  for(const x of[RM.x0,RM.x1]){pt(x,0,RM.z0,0);pt(x,RM.h,RM.z0,0)}
+  for(const o of R.list)pt(o.at.x,o.at.y,o.at.z,Math.min(o.r,0.3)*0.6);
+  return d}
+function resize(){const w=innerWidth||1,h=innerHeight||1,tall=w<h;CAM.W=w;CAM.H=h;renderer.setSize(w,h,false);camera.aspect=CAM.asp=w/h;camera.fov=tall?50:32;camera.updateProjectionMatrix();
+  CAM.f=1/Math.tan(camera.fov*Math.PI/360);const k=CAM.want/CAM.max;
+  /* held the other way round: the starting angles of that way, and the room's extra wall and floor shown or put away */
+  if(tall!==CAM.tall){CAM.tall=tall;CAM.az=HOME[tall?'tall':'wide'].az;CAM.el=HOME[tall?'tall':'wide'].el;CAM.ty=tall?0.95:ROOMC.y;if(R.ext)R.ext.visible=tall}
+  CAM.max=tall?clamp(camFit(),5,18):clamp(Math.max(2.6*CAM.f/CAM.asp,1.35*CAM.f)+2.15,5,9.5);CAM.want=k*CAM.max}
+/* back to the starting view: the whole room. On a tall screen that is the widest view, so the room always fills the width */
+function camHome(){const t=CAM.tall;CAM.az=HOME[t?'tall':'wide'].az;CAM.el=HOME[t?'tall':'wide'].el;resize();CAM.want=t?CAM.max:CAM.max*0.92}
 addEventListener('resize',resize);addEventListener('orientationchange',()=>setTimeout(resize,250));try{if(window.visualViewport)visualViewport.addEventListener('resize',resize)}catch(e){}
 function camUpdate(dt){
   const k=cur?PET[cur]:null,free=CAM.mode==='free'&&k&&A;CAM.min=free?1.6:k?k.cam*0.55:3.5;
   CAM.want=clamp(CAM.want,CAM.min,CAM.max);CAM.dist+=(CAM.want-CAM.dist)*(1-Math.exp(-dt*7));
   CAM.az=clamp(CAM.az,-1.05,1.05);CAM.el=clamp(CAM.el,0.1,1.15);
-  cT.copy(ROOMC);
+  cT.copy(ROOMC);cT.y=CAM.ty;
   if(free)cT.copy(CAM.pan);
   else if(k&&A){
     /* the view's centre goes where the pet goes; from far away it stays nearer the middle, so the room's edges do not swing into view */
-    const w=smooth(k.cam*0.8,CAM.max*0.93,CAM.dist),bx=lerp(2.2,1.0,w);
-    cP.set(clamp(pet.pos.x,-bx,bx),lerp(pet.y+k.r*0.9,ROOMC.y,w*0.6),clamp(pet.pos.z,lerp(-1.6,-0.95,w),lerp(1.6,0.45,w)));cT.copy(cP)}
+    /* on a tall screen the widest view shows the room edge to edge, so there it hardly moves at all */
+    const t=CAM.tall,w=smooth(k.cam*0.8,CAM.max*0.93,CAM.dist),bx=lerp(2.2,t?0.2:1.0,w);
+    cP.set(clamp(pet.pos.x,-bx,bx),lerp(pet.y+k.r*0.9,CAM.ty,w*(t?1:0.6)),clamp(pet.pos.z,lerp(-1.6,t?-0.4:-0.95,w),lerp(1.6,t?-0.1:0.45,w)));cT.copy(cP)}
   if(CAM.focus){CAM.focus.t-=dt;if(!free)cT.lerp(CAM.focus.p,0.75);if(CAM.focus.t<=0)CAM.focus=null}
   CAM.tgt.lerp(cT,1-Math.exp(-dt*(free?14:3.2)));
   const ce=Math.cos(CAM.el);CAM.pos.set(CAM.tgt.x+CAM.dist*Math.sin(CAM.az)*ce,CAM.tgt.y+CAM.dist*Math.sin(CAM.el),CAM.tgt.z+CAM.dist*Math.cos(CAM.az)*ce);
@@ -1778,7 +1870,8 @@ if(!SAVE||typeof SAVE!=='object'||!SAVE.pets)SAVE={cur:null,pets:{},voice:true};
 let lastSave=0;const save=()=>{try{store.setItem(SKEY,JSON.stringify(SAVE))}catch(e){}};
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
 const STATS=[['food','🍖','肚子'],['water','💧','喝水'],['clean','🫧','乾淨'],['fun','💛','心情'],['energy','⚡','精力']];
-const RATE={food:0.16,water:0.22,clean:0.07,fun:0.15,energy:0.08};
+/* points per second while awake: from full to the first reminder takes roughly 13 to 20 minutes of play */
+const RATE={food:0.06,water:0.08,clean:0.026,fun:0.055,energy:0.03};
 const TASKS=[['feed','餵牠吃東西',2],['water','給牠喝水',1],['clean','幫牠清潔',1],['play','陪牠玩',1],['poop','清理便便',1],['pet','摸摸牠',3],['sleep','讓牠睡覺',1],['card','抽一張事件卡',1]];
 function newPet(k,name){return{name,s:{food:65,water:60,clean:80,fun:70,energy:85},poop:[],sleep:false,t:Date.now(),poopAt:Date.now()+50000,cardAt:Date.now()+12000,seen:[],days:1,day:{d:today(),c:{}}}}
 function addPoop(p){if(p.poop.length>=4)return;p.poop.push({x:(Math.random()-0.5)*0.55,z:(Math.random()-0.5)*0.5,seed:Math.floor(Math.random()*999)})}
@@ -1816,6 +1909,8 @@ const SFX={
   pour:()=>{for(let i=0;i<10;i++)tone(500+Math.random()*500,0.09,'sine',0.04,i*0.11,300)},
   pop:()=>tone(520,0.12,'sine',0.1,0,880),
   tap:()=>tone(760,0.06,'sine',0.06,0,980),
+  hit:()=>{tone(880,0.07,'sine',0.07,0,1175);tone(1320,0.12,'sine',0.05,0.06)},
+  tick:()=>tone(1320,0.07,'sine',0.035,0,1760),
   sparkle:()=>{for(let i=0;i<5;i++)tone(1200+i*180,0.12,'sine',0.05,i*0.07)},
   snore:()=>tone(110,0.9,'sine',0.05,0,90),
   yay:()=>{[523,659,784,1047].forEach((f,i)=>tone(f,0.3,'triangle',0.1,i*0.13))},
@@ -1840,7 +1935,8 @@ function speak(text){
 
 /* ---------- floating effects (emoji over the 3D scene) ---------- */
 const fxLayer=$('fx'),FX=[];
-function fx(emoji,at,type='rise',dur=1.6,o={}){if(FX.length>(coarse?28:60))return;const el=document.createElement('span');el.className='fxi';el.textContent=emoji;el.style.fontSize=(o.size||34)+'px';fxLayer.appendChild(el);
+let fxCap=lite?28:60;
+function fx(emoji,at,type='rise',dur=1.6,o={}){if(FX.length>fxCap)return;const el=document.createElement('span');el.className='fxi';el.textContent=emoji;el.style.fontSize=(o.size||34)+'px';fxLayer.appendChild(el);
   const fv=V(),rec={el,at:type==='fly'?f=>{const k=sm01(f.t/f.dur);fv.lerpVectors(at,o.to,k);fv.y+=(o.arc??0.35)*Math.sin(Math.PI*k);return fv}:typeof at==='function'?at:()=>at,type,dur,t:0,dx:o.dx??(Math.random()-0.5)*50,seed:Math.random()*10};FX.push(rec);return rec}
 function updateFX(dt){
   for(let i=FX.length-1;i>=0;i--){const f=FX[i];f.t+=dt;const k=f.t/f.dur;if(k>=1){f.el.remove();FX.splice(i,1);continue}
@@ -1863,7 +1959,7 @@ const makers={cat:makeCat,corgi:makeCorgi,rabbit:makeRabbit,sparrow:makeSparrow,
 let cur=null,P=null,A=null,MV=null,S=null,PK=null,hopper=false,OBST=[],FREE={x0:-2,x1:2,z0:-0.78,z1:1.62};
 const pet={pos:V(),y:0,h:0,free:false,pass:null,carry:null,spot:''};
 const newCtl=()=>({req:null,ex:{},nx:0,ny:0,nz:0,lid:0,look:null,wag:0,ears:0,swish:0,pant:0,chew:0,yawn:0,tailUp:0});
-let ctl=newCtl();const F={dt:0.016,t:0,o:{air:0,neck:0,adv:0,jp:null}},LOOK={position:V(0,1,6)};
+const GL={t:0,p:V()};let ctl=newCtl();const F={dt:0.016,t:0,o:{air:0,neck:0,adv:0,jp:null}},LOOK={position:V(0,1,6)};
 function buildPet(k){const a=makers[k](),box=new THREE.Group(),act=new THREE.Group();act.add(a.rig.root);box.add(act);scene.add(box);
   a.box=box;a.act=act;a.mover=makeMover(k,a);a.blob=contact(a.shadow[0],a.shadow[1],0.009,0.9);scene.add(a.blob);box.visible=a.blob.visible=false;a.poops=[];return ANIM[k]=a}
 const headPos=()=>worldOf(A.rig.piv.head,0.02*PK.s);
@@ -1877,6 +1973,8 @@ let wagPh=0;
 function petFrame(dt,t){
   if(!A||!P)return;
   ctl=newCtl();F.dt=dt;F.t=t;stepBrain();
+  /* a tap on a wall or a decoration: it turns its head to see what you touched */
+  if(GL.t>0){GL.t-=dt;if(!userScript&&!P.sleep&&!ctl.chew)ctl.look=GL.p}
   LOOK.position.lerp(ctl.look||CAM.pos,1-Math.exp(-dt*5));
   if(cur==='cat')ctl.tailUp=Math.max(ctl.tailUp||0,ctl.wag);
   A.update(t,dt,LOOK,P.sleep?'sleep':ctl.chew?'chew':ctl.pant>0?'pant':'',ctl);
@@ -2416,7 +2514,7 @@ const ACT={food:feed,cabinet:feed,water:giveWater,kettle:giveWater,potty:cleanPo
 function start(gen){resetWorld();run(gen,true)}
 function tapObj(ob){
   if(!A||!P||uiOpen())return;
-  ob.bump=1;SFX.tap();
+  ob.bump=1;SFX.hit();hitRing(ob);
   if(userScript){sayV('等我一下～',1.2);return}
   if(P.sleep){if(ob.id==='bed'||ob.id==='lamp'){wakeUp();return}tip('噓…',`${P.name}在睡覺。點${S.bed.name}或立燈可以叫醒牠。`,'warn');return}
   const f=ACT[ob.id];if(f)start(f(ob));
@@ -2996,7 +3094,7 @@ const BARSAY={food:['肚子餓了','肚子飽飽的'],water:['口渴了','喝夠
 bars.innerHTML=STATS.map(([n,e,l])=>`<button class="bar" id="b-${n}" data-n="${n}" aria-label="${l}"><span class="ic" aria-hidden="true">${e}</span></button>`).join('');
 bars.onclick=e=>{const b=e.target.closest('button');if(!b||!P)return;const n=b.dataset.n,ob=R.objs[BARTO[n]];if(!ob)return;SFX.tap();closeMenu();
   const t=P.sleep?'正在睡覺':BARSAY[n][P.s[n]<45?0:1];say(t,2.4);speak(t);
-  ob.bump=1;ob.showT=4;ob.showE=STATS.find(q=>q[0]===n)[1];CAM.focus={p:ob.at.clone(),t:1.6}};
+  ob.bump=1;ob.showT=4;ob.showE=STATS.find(q=>q[0]===n)[1];CAM.focus={p:ob.at.clone(),t:1.6};idleT=0};
 function drawHUD(){
   /* a tablet left on overnight: a new day starts a new list */
   if(P&&P.day&&P.day.d!==today()){P.day={d:today(),c:{}};P.days=(P.days||1)+1;drawTasks()}
@@ -3027,6 +3125,7 @@ function showHints(sec){hintT=sec;R.list.forEach((o,i)=>setTimeout(()=>{if(A&&hi
 const tagPut=new Map();
 function updateTags(dt){
   if(hintT>0)hintT-=dt;const off=!A||uiOpen();if(tagL.hidden!==off)tagL.hidden=off;if(off)return;
+  if(!userScript&&!P.sleep&&!MG){idleT=needs.length?0:idleT+dt;if(idleT>45&&!idleShown&&hintT<=0){idleShown=true;showHints(5)}}
   needT-=dt;if(needT<=0){needT=0.5;needs=needList()}
   /* the most pressing need gets its bubble first; a second one shows only where it does not sit on the first */
   const put=tagPut;put.clear();
@@ -3119,10 +3218,12 @@ camB.onclick=()=>{SFX.tap();closeMenu();camMode(CAM.mode==='free'?'follow':'free
 CAM.mode=SAVE.cam==='free'?'free':'follow';drawCam();
 const voiceB=$('voiceB');
 function drawVoice(){voiceB.textContent=SAVE.voice?'🔊 語音：開':'🔇 語音：關';voiceB.setAttribute('aria-pressed',String(!!SAVE.voice))}
-const qualB=$('qualB'),QORD=['smooth','std','fine'];
-function qMode(){return SAVE.q||(coarse?'smooth':'fine')}
-function drawQual(){qualB.textContent='✨ 畫質：'+QNAME[qMode()]}
-qualB.onclick=()=>{SFX.tap();SAVE.q=QORD[(QORD.indexOf(qMode())+1)%3];qTop=QMODE[SAVE.q];qLock=qUp=false;qWas=qBad=qGood=qAcc=qN=0;qSkip=1;setQ(qTop,true);drawQual();save()};
+/* picture quality: automatic (follows the device), or held on high, middle or low by hand. On automatic the button also
+   shows the level in use right now, so a teacher can see what the device was given */
+const qualB=$('qualB'),QORD=[null,'high','mid','low'];
+function drawQual(){const t=SAVE.q?QNAME[SAVE.q]:'自動（'+QTN[qi]+'）';if(qualB.textContent!=='✨ 畫質：'+t)qualB.textContent='✨ 畫質：'+t;
+  qualB.title=SAVE.q?(SAVE.q==='low'?'畫質固定在低；還是不順時會再降一點':'畫質固定在'+QNAME[SAVE.q]):'依這台設備的順暢度自動調整畫質'}
+qualB.onclick=()=>{SFX.tap();SAVE.q=QORD[(QORD.indexOf(SAVE.q||null)+1)%4];const p=qPlan();qTop=p.top;qLock=qUp=false;qWas=null;qBad=qGood=qAcc=qN=qLong=qChk=0;qSkip=1;setQ(p.start,true);save()};
 /* sound effects have their own switch: a class may want the voice without the beeps, or neither */
 const sfxB=$('sfxB');function drawSfx(){const on=SAVE.sfx!==false;sfxB.textContent=on?'🎵 音效：開':'🔕 音效：關';sfxB.setAttribute('aria-pressed',String(on))}
 sfxB.onclick=()=>{SAVE.sfx=SAVE.sfx===false;drawSfx();save();SFX.tap()};drawSfx();
@@ -3141,7 +3242,7 @@ function leavePet(){
   A=null;P=null;S=null;cur=null;PK=null;MV=null;OBST=[];
 }
 function showPick(){
-  leavePet();closeMenu();$('hud').hidden=true;$('hint').hidden=false;$('tasks').hidden=true;$('name').hidden=true;$('pick').hidden=false;CAM.want=CAM.max;CAM.az=0.26;CAM.el=0.4;
+  leavePet();closeMenu();$('hud').hidden=true;$('hint').hidden=false;$('tasks').hidden=true;$('name').hidden=true;$('pick').hidden=false;camHome();CAM.want=CAM.max;
   $('pcards').innerHTML=KEYS.map(k=>{const p=PET[k],s=SAVE.pets[k];return`<button data-k="${k}"><span class="e" aria-hidden="true">${p.icon}</span><span class="t">${p.type}</span><span class="d">${s?'繼續照顧「'+esc(s.name)+'」':'還沒有人照顧'}</span></button>`}).join('');
 }
 $('pcards').onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.k;
@@ -3169,7 +3270,7 @@ function enterPet(k){
   script=null;userScript=false;MV.snap(P.sleep?'sleep':null);settle();NAG.t=T+10;
   A.box.visible=A.blob.visible=true;setBowl();syncPoops();SH=-1;
   $('hud').hidden=false;$('hint').hidden=true;$('pname').textContent=P.name;$('mname').textContent=P.name+'・'+PK.type;drawHUD();drawTasks();save();
-  CAM.want=CAM.max*0.92;hintT=0;
+  camHome();hintT=0;idleT=0;idleShown=false;missN=0;
   /* a pet met for the first time shows where to tap; after that only its own greeting */
   if(!P.sleep)setTimeout(()=>{if(A&&cur===k&&!P.sleep){say(PK.hi,2.6);voice();if(P.fresh){delete P.fresh;showHints(5);tip('你好，我是'+P.name,'點點房間裡的東西，就能照顧我！'+(store.mem?'這個瀏覽器不會記住我，關掉網頁就要重新養喔。':''))}
     else if(P.newDay)tip('第 '+P.days+' 天',`謝謝你又來照顧${P.name}！今天也要餵牠、陪牠玩喔。`);delete P.newDay}},700);
@@ -3179,21 +3280,37 @@ function enterPet(k){
 const hV=V();
 /* a ring where the finger landed, so every tap answers at once even when the pet needs a moment to walk over */
 function ripple(px,py){const el=document.createElement('i');el.className='rip';el.style.left=px+'px';el.style.top=py+'px';$('fx').appendChild(el);setTimeout(()=>el.remove(),480)}
+/* a gold ring around the thing that was hit, sized to it, so a small bowl answers as clearly as the sofa */
+function hitRing(ob){const s=toScreen(ob.at);if(!s[2])return;const el=document.createElement('i'),d=Math.round(clamp(ob.r*s[3]*2.5,58,150));el.className='rip hit';
+  el.style.cssText=`left:${Math.round(s[0])}px;top:${Math.round(s[1])}px;width:${d}px;height:${d}px;margin:${-d/2}px 0 0 ${-d/2}px`;$('fx').appendChild(el);setTimeout(()=>el.remove(),620)}
+/* a tap that lands on a wall, the picture, the shelf or outside the room still gets an answer: a sparkle, a soft note, a look from the pet.
+   Two such taps in a row and the dots come up to show what can be tapped. */
+let missN=0,missAt=0,idleT=0,idleShown=false;
+function tapMiss(px,py,d,pic){
+  const el=document.createElement('i');el.className='spk';el.textContent='✨';el.style.left=px+'px';el.style.top=py+'px';$('fx').appendChild(el);setTimeout(()=>el.remove(),650);SFX.tick();
+  const u=d.z<-0.05?clamp((RM.z0-CAM.pos.z)/d.z,2,20):d.y<-0.05?clamp(-CAM.pos.y/d.y,2,20):9;GL.p.copy(CAM.pos).addScaledVector(d,u);GL.t=1.3;
+  if(pic){R.picT=1.4;missN=0;return}
+  const now=performance.now();if(now-missAt>9000)missN=0;missAt=now;if(++missN>=2&&hintT<=0){missN=0;showHints(5)}
+}
 function onTap(px,py){
-  ripple(px,py);
+  ripple(px,py);idleT=0;idleShown=false;
   if(!menu.hidden){closeMenu();return}
   if(!$('tasks').hidden){$('tasks').hidden=true;return}
   if(!A||!P||uiOpen())return;
   if(MG){if(MG.tap)MG.tap(px,py);return}
   let ps=9;
-  if(A.box.visible){const a=toScreen(headPos()),b=toScreen(hV.set(pet.pos.x,pet.y+F.o.air+PK.r*0.8,pet.pos.z)),rad=Math.max(coarse?32:24,PK.r*0.85*b[3]);
+  if(A.box.visible){const a=toScreen(headPos()),b=toScreen(hV.set(pet.pos.x,pet.y+F.o.air+PK.r*0.8,pet.pos.z)),rad=Math.max(coarse?40:28,PK.r*0.85*b[3]);
     if(a[2])ps=Math.hypot(px-a[0],py-a[1])/rad;if(b[2])ps=Math.min(ps,Math.hypot(px-b[0],py-b[1])/rad)}
   let best=null,bs=1;
-  for(const ob of R.list){const s=toScreen(ob.at);if(!s[2])continue;const rad=Math.max(coarse?34:26,ob.r*s[3]),sc=Math.hypot(px-s[0],py-s[1])/rad;if(sc<bs){bs=sc;best=ob}}
+  for(const ob of R.list){const s=toScreen(ob.at);if(!s[2])continue;const rad=Math.max(coarse?44:32,ob.r*s[3]*1.15),sc=Math.hypot(px-s[0],py-s[1])/rad;if(sc<bs){bs=sc;best=ob}}
   /* the pet wins a tie, but a thing right under the finger beats a pet that is only nearby */
-  if(ps<1&&(!best||ps*0.8<=bs)){tapPet();return}
-  if(best){tapObj(best);return}
-  const d=rayAt(px,py);if(d.y<-0.02){const u=-CAM.pos.y/d.y;tapFloor(CAM.pos.x+d.x*u,CAM.pos.z+d.z*u)}
+  if(ps<1&&(!best||ps*0.8<=bs)){missN=0;tapPet();return}
+  const d=rayAt(px,py);
+  /* the picture on the wall is only for fun, but a finger right on it should swing it and not start the thing next to it */
+  if(R.pic){const s=toScreen(R.pic.position);if(s[2]&&Math.hypot(px-s[0],py-s[1])/Math.max(coarse?26:20,0.24*s[3])<bs){tapMiss(px,py,d,true);return}}
+  if(best){missN=0;tapObj(best);return}
+  if(d.y<-0.02){const u=-CAM.pos.y/d.y,x=CAM.pos.x+d.x*u,z=CAM.pos.z+d.z*u;if(x>=RM.x0&&x<=RM.x1&&z>=RM.z0&&z<=RM.z1+0.4){missN=0;tapFloor(x,z);return}}
+  tapMiss(px,py,d);
 }
 
 /* ---------- day and night, thunder, hot days ---------- */
@@ -3213,24 +3330,37 @@ function stats(dt){
   for(const [n] of STATS){if(n==='energy')continue;P.s[n]=Math.max(0,P.s[n]-RATE[n]*k*dt)}
   if(P.sleep){P.s.energy=Math.min(100,P.s.energy+1.3*dt);if(P.s.energy>=100){P.sleep=false;say('睡飽了！早安！',3);SFX.good()}}
   else P.s.energy=Math.max(0,P.s.energy-RATE.energy*dt);
-  if(P.poop.length)P.s.fun=Math.max(0,P.s.fun-0.03*P.poop.length*dt);
   P.t=Date.now();
 }
 
 /* ---------- picture quality follows the device: fewer fur layers and pixels when frames get slow ---------- */
-/* su: the shadow picture is redrawn every su-th frame */
-/* three settings to choose from in the menu: fine, standard, smooth. Phones and tablets start on smooth: no fur layers,
-   fewer pixels, the shadow picture redrawn less often, one light less. The last row is only reached when frames are still slow */
-const Q=[{sh:40,dpr:2,sm:2048,su:0},{sh:14,dpr:1.5,sm:1024,su:0.03},{sh:0,dpr:1.25,sm:1024,su:0.09,lite:1},{sh:0,dpr:1,sm:512,su:0.12,lite:1,blob:1}];
-const QMODE={smooth:2,std:1,fine:0},QNAME={smooth:'流暢',std:'標準',fine:'精緻'};
+/* su: the shortest time, in seconds, between two redrawings of the shadow picture. fx: how many floating signs at once */
+/* The first three rows are high, middle and low. High: full fur, the sharpest picture and shadows. Middle: thinner fur,
+   fewer pixels. Low: no fur layers, fewer pixels still, the shadow picture redrawn less often, one light less.
+   The last two rows are only reached when frames are still slow: the pet keeps only its soft dark patch, then fewer pixels again */
+const Q=[{sh:40,dpr:2,sm:2048,su:0,fx:60},{sh:14,dpr:1.5,sm:1024,su:0.03,fx:48},{sh:0,dpr:1.25,sm:1024,su:0.09,lite:1,fx:28},
+  {sh:0,dpr:1,sm:512,su:0.12,lite:1,blob:1,fx:20},{sh:0,dpr:0.8,sm:512,su:0.2,lite:1,blob:1,fx:14}];
+const QMODE={high:0,mid:1,low:2},QNAME={high:'高',mid:'中',low:'低'},QTN=['高','中','低','最低','最低'];
+/* a choice saved under the older names goes back to automatic */
 if(!(SAVE.q in QMODE))SAVE.q=null;
-let qTop=SAVE.q?QMODE[SAVE.q]:coarse?2:0,qi=qTop,qAcc=0,qN=0,qBad=0,qGood=0,qLock=false,qUp=false,qWas=0,qSkip=0;
+/* Where to start, and the best level that may be used.
+   By hand: the chosen level. Automatic: what the device looks like (DEV), set right by what was learned on this same
+   device before: the level it settled on last time (one step lower than the first guess at most, so one bad day does not
+   stick), and for three days a better level that was tried and turned out too slow is not tried again */
+function qPlan(){if(SAVE.q)return{top:QMODE[SAVE.q],start:QMODE[SAVE.q]};
+  let top=DEV.top,start=DEV.start;const mine=SAVE.qd===DEV.sig,last=Q.length-1;
+  if(mine&&SAVE.qf&&SAVE.qf.t>top&&Date.now()-SAVE.qf.d<2592e5)top=Math.min(SAVE.qf.t,start+1,last);
+  if(mine&&Number.isInteger(SAVE.qa))start=clamp(SAVE.qa,top,Math.min(start+1,last));
+  return{top,start:Math.max(start,top)}}
+const qFail=t=>{if(!SAVE.q)SAVE.qf={t,d:Date.now()}};
+let qTop=qPlan().top,qi=qPlan().start,qAcc=0,qN=0,qLong=0,qBad=0,qGood=0,qLock=false,qUp=false,qWas=null,qSkip=0,qChk=0;
 let fillSet=false;
 function setQ(i,byUser){qi=i;renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,Q[i].dpr));
   /* one light more or less means every material is prepared again, so that is decided at the start or by the person, never in the middle of play */
   if(byUser||!fillSet){fillSet=true;fill.visible=!Q[i].lite}
   if(key.shadow.mapSize.x!==Q[i].sm){key.shadow.mapSize.set(Q[i].sm,Q[i].sm);if(key.shadow.map){key.shadow.map.dispose();key.shadow.map=null}}
-  petShadow();renderer.shadowMap.needsUpdate=true;resize()}
+  fxCap=Q[i].fx;if(!SAVE.q){SAVE.qa=i;SAVE.qd=DEV.sig}
+  petShadow();renderer.shadowMap.needsUpdate=true;resize();drawQual()}
 /* on the last level the pet keeps only the soft dark patch under it: its parts are then left out of the shadow picture */
 function petShadow(){if(!A)return;const on=!Q[qi].blob;A.box.traverse(o=>{if(!o.isMesh)return;if(o.userData.cs===undefined)o.userData.cs=!!o.castShadow;o.castShadow=on&&o.userData.cs})}
 /* the shadow picture is drawn again only when something that throws a shadow has moved since it was last drawn, and never
@@ -3257,15 +3387,21 @@ function shadowTick(sec){fN++;shT-=sec;shS+=sec;if(renderer.shadowMap.needsUpdat
 /* fur is the costly part: every layer draws the whole body again. So the number of layers follows how long the fur
    really is on this screen, in pixels: a pet seen from across the room gets a few layers or none, a close-up gets them all */
 function shells(){if(!A)return;const d=Math.hypot(CAM.pos.x-pet.pos.x,CAM.pos.y-pet.y,CAM.pos.z-pet.pos.z),
-    px=(A.rig.furLen||0.02)*CAM.f*CAM.H/2/Math.max(d,0.1)*renderer.getPixelRatio(),n=!Q[qi].sh||px<(SH?1.8:2.2)*(coarse?1.4:1)?0:clamp(Math.round(px*(coarse?1.6:2.4)),4,Q[qi].sh);
+    px=(A.rig.furLen||0.02)*CAM.f*CAM.H/2/Math.max(d,0.1)*renderer.getPixelRatio(),n=!Q[qi].sh||px<(SH?1.8:2.2)*(lite?1.4:1)?0:clamp(Math.round(px*(lite?1.6:2.4)),4,Q[qi].sh);
   if(n===SH||(n&&SH&&Math.abs(n-SH)<2))return;SH=n;for(const m of allFur){m.count=Math.max(n,1);m.visible=n>0}for(const m of allFurMats)m.userData.u.uShells.value=Math.max(n,1)}
-function measure(ms){qAcc+=ms;qN++;if(qAcc<2000)return;const avg=qAcc/qN;qAcc=0;qN=0;
+/* The frame rate is looked at every two seconds: the average frame, and how many frames were long ones (a picture that
+   stutters now and then feels slow even when the average is fine). High and middle chosen by hand stay put; automatic,
+   and low chosen by hand, move between the levels */
+function measure(ms){qAcc+=ms;qN++;if(ms>40)qLong++;if(qAcc<2000)return;const avg=qAcc/qN,long=qLong/qN;qAcc=0;qN=0;qLong=0;
   if(qSkip>0){qSkip--;return}
-  if(qLock)return;
+  if(qLock||SAVE.q==='high'||SAVE.q==='mid')return;
+  const slow=avg>24||long>0.2;
   /* a lower level that did not make frames faster means something else sets the pace (a 30 fps power-saving cap, for one): go back to the nicer picture and stay there */
-  if(qWas){const was=qWas;qWas=0;if(avg>24&&avg>was*0.88){qLock=true;setQ(qi-1);return}}
-  if(avg>24){qGood=0;if((++qBad>=2||avg>40)&&qi<Q.length-1){qBad=0;if(qUp)qLock=true;qWas=avg;qSkip=1;setQ(qi+1)}}
-  else{qBad=0;if(avg<17.6&&qi>qTop){if(++qGood>=5){qGood=0;qUp=true;qSkip=1;setQ(qi-1)}}else qGood=0}}
+  if(qWas){const w=qWas;qWas=null;if(slow&&!(avg<w.avg*0.88||(w.long>0.2&&long<w.long*0.7))){qLock=true;setQ(qi-w.n);return}}
+  /* a better level is kept only if frames stay at full speed on it: looked at twice, and taken back at the first sign of slowing */
+  if(qChk>0){qChk--;if(avg>18.4||long>0.08){qChk=0;qLock=true;qFail(qi+1);setQ(qi+1);return}}
+  if(slow){qGood=0;if((++qBad>=2||avg>40)&&qi<Q.length-1){qBad=0;const n=Math.min(avg>55?2:1,Q.length-1-qi);if(qUp){qLock=true;qFail(qi+n)}qWas={avg,long,n};qSkip=1;setQ(qi+n)}}
+  else{qBad=0;if(avg<17.6&&long<0.03&&qi>qTop){if(++qGood>=5){qGood=0;qUp=true;qChk=2;qSkip=1;setQ(qi-1)}}else qGood=0}}
 
 /* ---------- the loop ---------- */
 let T=0,hudT=0,first=true,last=performance.now(),fN=0;
@@ -3286,8 +3422,8 @@ function tick(dt){sim(dt);view(dt)}
 function frame(){
   const now=performance.now();
   if(warm){last=now;return}
-  /* a 120 Hz phone screen asks for twice the pictures; drawing every second one keeps the pace even and the phone cool */
-  if(coarse&&now-last<9.5)return;
+  /* a 120 Hz screen asks for twice the pictures; on the lighter build drawing every second one keeps the pace even and the device cool */
+  if(lite&&now-last<9.5)return;
   const raw=(now-last)/1000;last=now;
   /* a slow frame is played as two or three short steps, so the pet keeps its real speed instead of moving in slow motion;
      the camera and the labels are still done once, so a slow frame does not get slower by itself */
@@ -3308,7 +3444,7 @@ document.addEventListener('visibilitychange',()=>{
   PT.clear();lead=-1;try{AC&&AC.state!=='running'&&AC.resume()}catch(e){}
   if(P&&A&&Date.now()-P.t>60000){const w=P.sleep;catchUp(P);delete P.newDay;syncPoops();setBowl();drawTasks();drawHUD();if(w&&!P.sleep)wakeUp()}});
 if(globalThis.__PETTEST)globalThis.__PETTEST({tick,shells,enterPet,leavePet,showPick,tapObj,tapPet,tapFloor,onTap,EVENTS,PET,KEYS,SAVE,newPet,R,E,pet,CAM,ANIM,scene,camera,M,PLAY,CLEAN,
-  get:()=>({A,P,S,cur,script,userScript,askRes,ctl,MV,OBST,FREE,T,qi,SH,MG,TMP,shL}),sim,view,shadowTick,shadowList,shadowMoved,shadowKeep,petShadow,setQ,renderer,toScreen,floorAt,GAMES,setAsk:v=>{askRes=v;closeSheet();closeCard()},run,start,drawCard,play,clean,feed,giveWater,cleanPoop,bedtime,react,quiz,tip});
+  get:()=>({A,P,S,cur,script,userScript,askRes,ctl,MV,OBST,FREE,T,qi,SH,MG,TMP,shL,qTop,qLock,fxCap,hintT,RATE,GL}),DEV,devClass,qPlan,measure,Q,sim,view,shadowTick,shadowList,shadowMoved,shadowKeep,petShadow,setQ,renderer,toScreen,floorAt,GAMES,setAsk:v=>{askRes=v;closeSheet();closeCard()},run,start,drawCard,play,clean,feed,giveWater,cleanPoop,bedtime,react,quiz,tip});
 
 }
 </script>
