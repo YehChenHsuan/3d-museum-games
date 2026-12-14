@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>3D 擬真電子寵物</title>
-<meta name="claude:search" content="用 three.js 製作的 3D 擬真電子寵物遊戲（房間養成版）：從牛奶貓、柯基犬、雪白兔子、麻雀、太陽鸚鵡中選一隻，取名字，在一個立體房間裡照顧牠。寵物會自己在房間走動、跳上沙發、飛到棲木、理毛、伸懶腰；直接點房間裡的碗、水壺、小床、玩具、便盆、清潔用品、窗戶、檯燈來餵食、給水、陪玩、清潔、哄睡。還可以抽偶發事件卡（打翻水、打雷、掉毛、看獸醫等），選出正確的處理方式。選錯食物會跳出小知識說明原因。畫面上方有肚子、喝水、乾淨、心情、精力五個小圓圈狀態、今日照顧任務、中文語音朗讀和自動存檔，手機、平板、電腦都能玩，適合幼兒學習照顧動物。">
+<title>3D 電子寵物</title>
+<meta name="claude:search" content="用 three.js 製作的 3D 電子寵物遊戲（房間養成版）：從牛奶貓、柯基犬、雪白兔子、麻雀、太陽鸚鵡中選一隻，取名字，在一個立體房間裡照顧牠。寵物會自己在房間走動、跳上沙發、飛到棲木、理毛、伸懶腰；直接點房間裡的碗、水壺、小床、玩具、便盆、清潔用品、窗戶、檯燈來餵食、給水、陪玩、清潔、哄睡。還可以抽偶發事件卡（打翻水、打雷、掉毛、看獸醫等），選出正確的處理方式。選錯食物會跳出小知識說明原因。畫面上方有肚子、喝水、乾淨、心情、精力五個小圓圈狀態、今日照顧任務、中文語音朗讀和自動存檔，手機、平板、電腦都能玩，適合幼兒學習照顧動物。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
@@ -27,6 +27,10 @@ button:disabled{opacity:.45;cursor:default}
 .stat{pointer-events:auto;display:flex;align-items:center;gap:5px;flex-wrap:wrap;--m:42px}
 .who{display:flex;align-items:center;gap:5px;height:var(--m);padding:0 8px;border-radius:999px;background:var(--panel);border:1px solid var(--line);box-shadow:0 4px 10px -6px rgb(60 40 25 / .4)}
 .face{font-size:24px;line-height:1}
+.who{position:relative}
+.lv{position:absolute;left:50%;bottom:-9px;transform:translateX(-50%);padding:0 6px;border-radius:999px;background:#fff;border:1px solid var(--line);font-size:11px;font-weight:900;line-height:16px;white-space:nowrap;color:#c2386a;pointer-events:none}
+.lv b.up{display:inline-block;animation:lvup .5s ease-out}
+@keyframes lvup{0%{transform:scale(1.9)}100%{transform:none}}
 h1{margin:0;font-size:18px;line-height:1.15;font-weight:900}
 .who h1{font-size:15px;max-width:6em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding-right:2px}
 .bars{display:flex;gap:5px}
@@ -61,7 +65,7 @@ h1{margin:0;font-size:18px;line-height:1.15;font-weight:900}
 .tag.dot{width:16px;height:16px;background:#fff;border:3px solid #ff9d3c;box-shadow:0 0 0 3px rgb(255 255 255 / .5),0 2px 6px rgb(60 40 25 / .4);animation:twinkle 1s ease-in-out infinite}
 @keyframes twinkle{0%,100%{scale:.75;opacity:.6}50%{scale:1.15;opacity:1}}
 /* bubble + effects */
-.bubble{position:fixed;left:0;top:0;max-width:220px;padding:8px 14px;border-radius:18px;background:#fff;color:var(--ink);font-weight:700;font-size:16px;box-shadow:0 6px 18px -6px rgb(60 40 25 / .35);pointer-events:none;transition:opacity .2s;text-align:center;z-index:2}
+.bubble{position:fixed;left:0;top:0;max-width:min(220px,calc(100% - 16px));overflow-wrap:anywhere;padding:8px 14px;border-radius:18px;background:#fff;color:var(--ink);font-weight:700;font-size:16px;box-shadow:0 6px 18px -6px rgb(60 40 25 / .35);pointer-events:none;transition:opacity .2s;text-align:center;z-index:2}
 .bubble::after{content:"";position:absolute;left:50%;bottom:-8px;margin-left:-8px;border:8px solid transparent;border-bottom:0;border-top-color:#fff}
 .bubble.big{font-size:26px;padding:6px 14px}
 #fx{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:2}
@@ -73,7 +77,7 @@ h1{margin:0;font-size:18px;line-height:1.15;font-weight:900}
 @keyframes spk{from{scale:.4;opacity:1}60%{opacity:1}to{scale:1.35;opacity:0;translate:0 -20px}}
 .fxi{position:absolute;left:0;top:0;line-height:1;will-change:transform,opacity;filter:drop-shadow(0 2px 3px rgb(0 0 0 / .2))}
 @media(pointer:coarse){.fxi{filter:none;text-shadow:0 2px 3px rgb(0 0 0 / .22)}}
-.banner{position:fixed;left:50%;top:40%;transform:translate(-50%,-50%);padding:8px 18px;border-radius:999px;background:#fff;font-weight:900;font-size:17px;box-shadow:0 8px 20px -8px rgb(60 40 25 / .45);z-index:4;white-space:nowrap}
+.banner{position:fixed;left:50%;top:40%;transform:translate(-50%,-50%);padding:8px 18px;border-radius:999px;background:#fff;font-weight:900;font-size:17px;box-shadow:0 8px 20px -8px rgb(60 40 25 / .45);z-index:4;max-width:calc(100% - 24px);text-align:center;border-radius:22px}
 /* the little score bar of a mini-game */
 /* under the name plate, clear of the round buttons on the right */
 .mg{position:fixed;left:max(8px,env(safe-area-inset-left));top:calc(max(8px,env(safe-area-inset-top)) + 62px);display:flex;align-items:center;gap:8px;padding:4px 4px 4px 14px;border-radius:26px;font-weight:900;font-size:16px;line-height:1.25;z-index:4;max-width:calc(100% - 84px - env(safe-area-inset-left) - env(safe-area-inset-right))}
@@ -82,7 +86,8 @@ h1{margin:0;font-size:18px;line-height:1.15;font-weight:900}
 /* fact card */
 .tip{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(max(12px,env(safe-area-inset-bottom)) + var(--lift));width:min(420px,calc(100% - 20px));padding:8px 14px;border-left:5px solid var(--good);cursor:pointer;z-index:5;transition:bottom .2s}
 .tip b{display:block;font-size:15px;color:var(--soft)}
-.tip p{margin:1px 0 0;font-size:16px;font-weight:700;line-height:1.4}
+.tip{max-height:calc(100% - 24px);overflow:auto}
+.tip p{margin:1px 0 0;font-size:16px;font-weight:700;line-height:1.4;white-space:normal;overflow-wrap:anywhere}
 .tip.rp{padding-right:62px}
 #tipR{position:absolute;right:8px;top:50%;margin-top:-24px;width:48px;height:48px;min-height:0;padding:0;border-radius:50%;font-size:21px;line-height:1;display:grid;place-items:center}
 #tipR[hidden]{display:none}
@@ -110,6 +115,8 @@ h1{margin:0;font-size:18px;line-height:1.15;font-weight:900}
 .tasks h2{margin:0 0 6px;font-size:18px}
 .tasks ul{list-style:none;margin:0 0 10px;padding:0;display:grid;gap:4px;font-size:16px;font-weight:700}
 .tasks li{display:flex;gap:6px;align-items:center}.tasks li.ok{color:var(--good)}
+.tasks .tx{margin:0 0 8px;padding-top:7px;border-top:1px dashed var(--line);font-size:14px;font-weight:700;line-height:1.5;color:var(--soft)}
+.ecard.rwc{background:linear-gradient(165deg,#fffdf6,#ffe0ec)}.ecard.rwc .k{color:#c2386a}
 /* pick + name screens */
 .pick{position:fixed;left:50%;transform:translateX(-50%);bottom:max(12px,env(safe-area-inset-bottom));width:min(760px,calc(100% - 16px));padding:14px 14px 16px;text-align:center;z-index:6}
 .pick h1{font-size:clamp(22px,4vw,30px)}
@@ -130,7 +137,7 @@ h1{margin:0;font-size:18px;line-height:1.15;font-weight:900}
 body.night .hint{color:rgb(255 255 255 / .6)}
 #load{position:fixed;inset:0;display:grid;place-items:center;font-size:18px;font-weight:700;color:var(--ink);background:#d9cfc0;transition:opacity .6s;z-index:9;text-align:center;padding:20px}
 #load.done{opacity:0;pointer-events:none}
-@media(prefers-reduced-motion:reduce){button,#load,.tip{transition:none}.tag.need,.tag.dot,.bar.low,#cardB,.ecard.in{animation:none}}
+@media(prefers-reduced-motion:reduce){button,#load,.tip{transition:none}.tag.need,.tag.dot,.bar.low,#cardB,.ecard.in,.lv b.up{animation:none}}
 </style>
 </head>
 <body>
@@ -141,7 +148,7 @@ body.night .hint{color:rgb(255 255 255 / .6)}
 <p class="hint" id="hint">第 3 版・房間養成・點房間裡的東西來照顧寵物</p>
 <header class="hud" id="hud" hidden>
   <div class="stat">
-    <div class="who"><span id="face" class="face" aria-hidden="true">😊</span><h1 id="pname">小咪</h1></div>
+    <div class="who"><span id="face" class="face" aria-hidden="true">😊</span><h1 id="pname">小咪</h1><span class="lv" aria-label="愛心">💗<b id="loveN">0</b></span></div>
     <div class="bars" id="bars"></div>
   </div>
   <div class="tools">
@@ -168,7 +175,10 @@ body.night .hint{color:rgb(255 255 255 / .6)}
 <div id="cardO" class="cardO" role="dialog" aria-labelledby="ecT" hidden>
   <div class="ecard"><p class="k">偶發事件卡</p><span id="ecE" class="e" aria-hidden="true">🎴</span><h2 id="ecT"></h2><p id="ecP" class="t"></p><button id="ecGo" class="go">看看怎麼辦</button></div>
 </div>
-<div id="tasks" class="tasks card" role="dialog" aria-label="今日照顧任務" hidden><h2>⭐ 今日照顧任務</h2><ul id="tlist"></ul><button id="tclose">知道了</button></div>
+<div id="tasks" class="tasks card" role="dialog" aria-label="今日照顧任務" hidden><h2>⭐ 今日照顧任務</h2><ul id="tlist"></ul><p id="tlove" class="tx"></p><p id="tstk" class="tx"></p><button id="tclose">知道了</button></div>
+<div id="rw" class="cardO" role="dialog" aria-labelledby="rwT" hidden>
+  <div class="ecard rwc"><p id="rwK" class="k">照顧獎勵</p><span id="rwE" class="e" aria-hidden="true">🎁</span><h2 id="rwT"></h2><p id="rwP" class="t"></p><button id="rwGo" class="go">太棒了！</button></div>
+</div>
 <section id="pick" class="pick card" hidden>
   <h1>選一隻寵物來照顧</h1>
   <p class="sub">牠會住在這個房間裡。點房間裡的東西，就能餵牠、陪牠玩、幫牠清潔。</p>
@@ -584,15 +594,16 @@ function makeCat(){
   const HAPPY=[-1.25,-0.3,-0.12,-0.04,0,0,0,0.05,0.3,0.55,0.6];
   let parent='tailRoot',tdn=1,tu=0;const tail=[];
   UP.forEach((u,i)=>{const n='t'+i;r.pivot(n,parent,i?V(0,0,TL):V(0,0,0),[u,0,0]);
-    const k=1.08-i*0.045;r.fur(n,place(blob(0.025*k,0.025*k,0.043,null,5),V(0,0,TL/2)),'tail');tail.push(r.piv[n]);parent=n;});
+    const k=1.08-i*0.045;r.fur(n,place(blob(0.025*k,0.025*k,0.043,null,5),V(0,0,TL/2)),i>8?'tailw':i>7?'tailm':'tail');tail.push(r.piv[n]);parent=n;});
   r.build({fur:{len:0.024,density:250,thick:0.42,sheen:0.45,sheenColor:'#b9b2aa'},ao:0.06,comb:V(0,-0.45,-1),paint(q,o){
     const {p,n,lp,tag}=q,nz=fbm(p,14)*0.1-0.05;let w=0,f=1;o.comb=null;
     if(tag==='body'){
       const ax=Math.abs(p.x);
       const bib=smooth(0.05,0.5,n.z+nz*2)*smooth(0.09,0.05,ax+nz*0.3)*smooth(0.12,0.17,p.z+nz*0.2)*smooth(0.43,0.37,p.y);
       const belly=smooth(-0.35,-0.7,n.y)*smooth(0.21,0.18,p.y)*smooth(0.09,0.06,ax)*smooth(0.135,0.15,p.y)*smooth(-0.1,-0.06,p.z);
-      const sock=p.z>0?smooth(0.125,0.1,p.y+nz*0.3):smooth(0.085,0.065,p.y+nz*0.2);
-      w=Math.max(bib,sock,belly);
+      const sock=p.z>0?smooth(0.125,0.1,p.y+nz*0.3):smooth(0.118,0.092,p.y+nz*0.25);
+      /* charcoal, not pitch black, on what faces up: the back, the hips and the shoulders keep their shape from behind */
+      w=Math.max(bib,sock,belly,0.035*smooth(0.15,0.85,n.y)+0.015*smooth(-0.2,-0.8,n.z));
       const leg=smooth(0.17,0.13,p.y);
       f=lerp(1,1.15,bib);f=lerp(f,0.55,leg);if(p.y<0.065)f=0.45;
       if(leg>0.5)o.comb=V(0,-1,0.1);if(p.y<0.065)o.comb=V(0,-0.4,1);
@@ -607,7 +618,7 @@ function makeCat(){
       o.comb=muz>0.3?V(Math.sign(u.x)*0.85,-0.25,-0.45):(u.y>0.05?V(0,0.35,-1):(cheek>0.4?V(Math.sign(u.x),-0.4,-0.6):null));
       f*=faceClear(h,lp,MOUTH,0.008);
     }else if(tag==='ear'){f=q.ln.z>0.25?0.05:0.2;o.comb=V(0,1,-0.2)}
-    else if(tag==='tail'){f=0.85;o.comb=V(0,0,1).applyQuaternion(q.pq)}
+    else if(tag==='tail'||tag==='tailm'||tag==='tailw'){f=0.85;o.comb=V(0,0,1).applyQuaternion(q.pq);w=tag==='tailw'?1:tag==='tailm'?Math.max(0.03,smooth(0.012,0.04,lp.z+nz*0.2)):0.03}
     o.c.copy(B).lerp(W,clamp(w,0,1)).multiplyScalar(0.9+0.2*noise3(p.x*40,p.y*40,p.z*40));o.f=f;
   }});
   const blink=blinker(r),look=looker(r,'neck',{yaw:0.7,k:0.75,speed:2.2}),earT=twitcher(3,8),earT2=twitcher(4,10),flick=twitcher(4,9);
@@ -1315,6 +1326,8 @@ const skyDayTex=()=>canvasTex(512,320,(x,w,h)=>{const g=x.createLinearGradient(0
   x.fillStyle='#8fc77a';x.beginPath();x.moveTo(0,h);x.lineTo(0,250);x.bezierCurveTo(120,200,220,270,330,235);x.bezierCurveTo(420,210,470,250,w,225);x.lineTo(w,h);x.fill();
   x.fillStyle='#6fae62';x.beginPath();x.moveTo(0,h);x.lineTo(0,285);x.bezierCurveTo(150,250,300,300,w,270);x.lineTo(w,h);x.fill();
   x.fillStyle='#4f8f50';for(const [tx,ty,r] of[[90,250,34],[130,262,24]]){x.beginPath();x.arc(tx,ty,r,0,TAU);x.fill()}x.fillStyle='#7a5a3c';x.fillRect(86,262,8,50)});
+const skyDuskTex=()=>canvasTex(256,160,(x,w,h)=>{const g=x.createLinearGradient(0,0,0,h);g.addColorStop(0,'#7a6fb0');g.addColorStop(0.45,'#f08a5b');g.addColorStop(1,'#ffd27a');x.fillStyle=g;x.fillRect(0,0,w,h);
+  x.fillStyle='rgba(255,244,200,.95)';x.beginPath();x.arc(w*0.7,h*0.86,h*0.2,0,7);x.fill()});
 const skyNightTex=()=>canvasTex(512,320,(x,w,h)=>{const g=x.createLinearGradient(0,0,0,h);g.addColorStop(0,'#16204a');g.addColorStop(1,'#3b4a7d');x.fillStyle=g;x.fillRect(0,0,w,h);
   x.fillStyle='#fff';for(let i=0;i<60;i++){const r=0.6+rnd(i*3.1)*1.6;x.globalAlpha=0.5+0.5*rnd(i*7.7);x.beginPath();x.arc(rnd(i)*w,rnd(i+99)*h*0.8,r,0,TAU);x.fill()}x.globalAlpha=1;
   x.fillStyle='#fff6cf';x.beginPath();x.arc(400,80,34,0,TAU);x.fill();x.fillStyle='#16204a';x.globalAlpha=0.93;x.beginPath();x.arc(416,70,30,0,TAU);x.fill();x.globalAlpha=1;
@@ -1439,6 +1452,7 @@ function buildRoom(scene){
   const [wxc,wyc]=AT.windowC,ww=1.5,wh=0.95;
   const pane=(tex,z,o={})=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(ww,wh),new THREE.MeshBasicMaterial({map:tex,...o}));m.position.set(wxc,wyc,z0+z);add(m);return m};
   R.sky=pane(skyDayTex(),0.012);R.sky.material.userData.flat=C('#a9d4f5');R.sky.material.userData.glow=true;
+  R.dusk=pane(skyDuskTex(),0.014,{transparent:true,opacity:0});R.dusk.material.userData.skip=true;R.dusk.visible=false;
   R.night=pane(skyNightTex(),0.016,{transparent:true,opacity:0});R.night.material.userData.skip=true;
   const ct=cloudTex();ct.repeat.set(0.6,1);R.clouds=pane(ct,0.02,{transparent:true,depthWrite:false});R.clouds.material.userData.skip=true;
   for(const s of[-1,1]){B.box(0.06,wh+0.12,0.07,trimC,wxc+s*(ww/2+0.03),wyc-wh/2-0.06,z0+0.035);B.box(ww,0.06,0.07,trimC,wxc,wyc+s*(wh/2+0.03)-0.03,z0+0.035)}
@@ -1489,6 +1503,23 @@ function buildRoom(scene){
     const m=b.mesh(RMAT.matte);m.position.set(cbx+s*0.64,0.07,cbz+0.265);m.userData.s=s;add(m);return m});
   add(contact(1.7,0.9,0.004,0.8)).position.set(cbx,0.004,cbz+0.05);
   mkObj(R,'cabinet','食物櫃','🥫',R.cdoors[0],[cbx,0.5,cbz+0.3],0.5,{s:{open:0,want:0}});
+  /* gifts that come with hearts: a string of stars under the ceiling, a balloon tied to the cabinet, a cup on the cabinet */
+  {const starG=r=>{const p=[0,0,0],n=[0,0,1],ix=[];for(let i=0;i<10;i++){const a=PI/2+i*PI/5,q=i%2?r*0.46:r;p.push(q*Math.cos(a),q*Math.sin(a),0);n.push(0,0,1);ix.push(0,1+i,1+(i+1)%10)}
+      const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(p,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(n,3));g.setIndex(ix);return g};
+    const sb=new Batch(),SC=['#f6c15f','#ff9d6c','#ffe08a','#7fc8bf','#f6c15f','#c9a6f0','#ffe08a'],sx0=0.5,sx1=2.3,sy=2.21,zw=z0+0.012,N=8;let px=null,py=0;
+    for(let i=0;i<=N;i++){const u=i/N,x=sx0+(sx1-sx0)*u,y=sy-0.07*(1-(2*u-1)**2);
+      if(px!==null){const dx=x-px,dy=y-py;sb.add(new THREE.PlaneGeometry(Math.hypot(dx,dy)+0.01,0.012),'#8a6a4d',M4((x+px)/2,(y+py)/2,zw,0,1,1,1,0,Math.atan2(dy,dx)))}
+      if(i>0&&i<N){sb.add(new THREE.PlaneGeometry(0.008,0.05),'#8a6a4d',M4(x,y-0.025,zw));sb.add(starG(0.068),SC[(i-1)%7],M4(x,y-0.1,zw+0.004,0,1,1,1,0,(i%2?1:-1)*0.18))}px=x;py=y}
+    const stars=sb.mesh(RMAT.matte,false,false);
+    const bx=cbx+0.6,bz=cbz+0.12,bal=new THREE.Group(),bb=new Batch();bal.position.set(bx,0.87,bz);
+    bb.add(ballG(0.16,18,14),'#ef5b4c',M4(0,0.98,0,0,1,1.16,1));bb.add(cylG(0.004,0.03,0.04,8),'#d94a3d',M4(0,0.775,0));
+    const bs=new Batch();bs.box(0.007,0.78,0.007,'#f3efe6',0,0,0);bs.add(cylG(0.03,0.035,0.02,10),'#8a6a4d',M4(0,0,0));
+    bal.add(bb.mesh(RMAT.gloss,false,false),bs.mesh(RMAT.matte,false,false));
+    const tx=cbx+0.03,tz=cbz+0.06,tb=new Batch();tb.add(cylG(0.045,0.055,0.025,14),'#7a5234',M4(tx,0.87,tz));tb.add(cylG(0.012,0.02,0.05,10),'#e9b93c',M4(tx,0.895,tz));
+    tb.add(cylG(0.06,0.026,0.085,16),'#f2c648',M4(tx,0.945,tz));for(const s of[-1,1])tb.add(ballG(0.017,8,6),'#e9b93c',M4(tx+s*0.066,0.995,tz));
+    const cup=tb.mesh(RMAT.gloss,false,false);
+    R.deco=[stars,bal,cup];R.decoAt=[[1.4,2.1,z0+0.05],[bx,1.85,bz],[tx,0.98,tz]];for(const m of R.deco){m.visible=false;add(m)}
+    R.setDeco=n=>R.deco.forEach((m,i)=>{m.visible=i<n})}
   /* card deck on the cabinet */
   {const g=new THREE.Group();g.position.set(...AT.deck);add(g);
     const base=new Batch();base.box(0.2,0.05,0.28,'#5b3fb0',0,0,0,{soft:0.3});base.box(0.17,0.012,0.25,'#fdf8f0',0,0.05,0);g.add(base.mesh(RMAT.matte));
@@ -1515,7 +1546,7 @@ function buildRoom(scene){
   /* door on the right wall */
   {const dz=AT.door[2];W.add(new THREE.PlaneGeometry(0.9,1.88),'#f2f8fc',M4(x1-0.004,0.94,dz,-PI/2),{k:1.25});
     for(const s of[-1,1])B.box(0.07,1.95,0.07,trimC,x1-0.035,0,dz+s*0.485);B.box(0.07,0.07,1.04,trimC,x1-0.035,1.9,dz);
-    const b=new Batch();b.box(0.04,1.86,0.88,'#f6eedf',0,0,0.44,{soft:0.15});b.box(0.012,0.6,0.6,'#ebe0cc',-0.022,1.1,0.44,{soft:0.4});b.box(0.012,0.6,0.6,'#ebe0cc',-0.022,0.3,0.44,{soft:0.4});
+    const b=new Batch();b.box(0.04,1.86,0.88,'#d9a66c',0,0,0.44,{soft:0.15});b.box(0.012,0.62,0.62,'#bf8750',-0.022,1.1,0.44,{soft:0.4});b.box(0.012,0.62,0.62,'#bf8750',-0.022,0.3,0.44,{soft:0.4});b.box(0.014,0.035,0.8,'#bf8750',-0.022,0.985,0.44);
     const kb=new Batch().add(ballG(0.035,10,8),'#d9a441',M4(-0.05,0.95,0.78)).mesh(RMAT.gloss);
     R.door=new THREE.Group();R.door.add(b.mesh(RMAT.matte),kb);R.door.position.set(x1-0.03,0.02,dz-0.44);add(R.door);
     B.box(0.42,0.012,0.7,'#a88b6a',x1-0.33,0,dz,{soft:0.1});
@@ -1573,11 +1604,14 @@ function buildRoom(scene){
   /* life of the room */
   const ease=(a,b,dt,k=6)=>a+(b-a)*(1-Math.exp(-dt*k));
   R.tick=(t,dt,E)=>{
-    ct.offset.x=(t*0.004)%1;R.night.material.opacity=E.night;R.night.visible=E.night>0.01;R.clouds.material.opacity=1-0.85*E.night;R.sun.material.opacity=0.3*(1-E.night);
+    const wd0=R.wind||0;ct.offset.x=(t*0.004)%1;R.night.material.opacity=E.night;R.night.visible=E.night>0.01;R.clouds.material.opacity=1-0.85*E.night;R.sun.material.opacity=0.3*(1-E.night)*(1-0.6*(E.dusk||0));
+    {const o=0.92*(E.dusk||0)*(1-E.night);R.dusk.material.opacity=o;R.dusk.visible=o>0.01}
+    if(R.deco[1].visible){const b=R.deco[1];b.rotation.z=0.06*Math.sin(t*0.9)+0.1*wd0*Math.sin(t*2.3);b.rotation.x=0.04*Math.sin(t*0.7+1)}
     R.wind=(R.wind||0)+((E.wind||0)-(R.wind||0))*(1-Math.exp(-dt*2.5));const wd=R.wind;
     R.curtains.forEach((m,i)=>{m.rotation.z=(i?1:-1)*(0.012*Math.sin(t*0.8+i)+0.05*wd)+0.045*wd*Math.sin(t*3.1+i*1.7);m.scale.x=1+0.03*Math.sin(t*0.6+i*2)+0.07*wd*(0.6+0.4*Math.sin(t*2.3+i))});
-    const ck=Math.floor(Date.now()/1000);if(ck!==R.ck){R.ck=ck;const d=new Date(),sec=d.getSeconds(),min=d.getMinutes()+sec/60,hr=d.getHours()%12+min/60;
-      R.hands[0].rotation.z=-hr/12*TAU;R.hands[1].rotation.z=-min/60*TAU;R.hands[2].rotation.z=-sec/60*TAU}
+    /* the clock shows the room's own time (see gameHour): the hands run on quickly when the day jumps, as in a time-lapse */
+    {const gh=E.hour==null?9:E.hour;if(R.gh==null)R.gh=gh;const d=((gh-R.gh)%24+36)%24-12;R.gh=(R.gh+d*(1-Math.exp(-dt*1.6))+24)%24;
+      R.hands[0].rotation.z=-(R.gh%12)/12*TAU;R.hands[1].rotation.z=-(R.gh%1)*TAU;R.hands[2].rotation.z=-Math.floor(t%60)/60*TAU}
     const cab=R.objs.cabinet.s;cab.open=ease(cab.open,cab.want,dt,5);R.cdoors.forEach(m=>{m.rotation.y=m.userData.s*1.75*cab.open});
     const dr=R.objs.door.s;dr.open=ease(dr.open,dr.want,dt,4);dr.shake=Math.max(0,dr.shake-dt);R.door.rotation.y=-1.35*dr.open+0.02*Math.sin(t*38)*Math.min(1,dr.shake*3);
     const pl=R.objs.plant;pl.s.tilt=ease(pl.s.tilt,pl.s.want,dt,5);pl.s.shake=Math.max(0,pl.s.shake-dt);pl.g.rotation.z=-1.35*pl.s.tilt;pl.g.position.y=0.11*pl.s.tilt;
@@ -1768,7 +1802,7 @@ Object.assign(key.shadow.camera,{left:-3.3,right:3.3,top:3.0,bottom:-3.0,near:0.
 key.shadow.bias=-0.0004;key.shadow.normalBias=0.02;key.shadow.radius=3;scene.add(key,key.target);key.target.position.set(0,0.2,0);
 const hemi=new THREE.HemisphereLight('#eef3ff','#b9a58c',0.6);scene.add(hemi);
 const fill=new THREE.DirectionalLight('#dfe9ff',0.5);fill.position.set(3,2.2,3.5);scene.add(fill);
-const R=buildRoom(scene),E={night:0,wind:0,lamp:0,flash:0,hot:0};
+const R=buildRoom(scene),E={night:0,wind:0,lamp:0,flash:0,hot:0,dusk:0,hour:9};
 /* the lighter build: the lamp glows but does not light the room by itself (every point of every surface would pay for that light all day),
    and the glossy top coat is left off everything but the shine of the eyes */
 if(lite)R.lampLight.visible=false;
@@ -1872,6 +1906,13 @@ const today=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+
 const STATS=[['food','🍖','肚子'],['water','💧','喝水'],['clean','🫧','乾淨'],['fun','💛','心情'],['energy','⚡','精力']];
 /* points per second while awake: from full to the first reminder takes roughly 13 to 20 minutes of play */
 const RATE={food:0.06,water:0.08,clean:0.026,fun:0.055,energy:0.03};
+/* the room keeps its own time, tied to the pet's day: it wakes at 7 in the morning, the day runs on as it tires,
+   and while it sleeps the night runs on to the next morning. The real clock on the wall of the child's home is not used. */
+function gameHour(){if(!P)return 9;const k=P.ck||(P.ck={w:100,h:20,e:0}),e=clamp(P.s.energy,0,100);
+  if(P.sleep)return(k.h+(31-k.h)*clamp((e-k.e)/Math.max(1,100-k.e),0,1))%24;
+  return 7+13*clamp(1-e/Math.max(20,k.w),0,1)}
+/* hearts for caring (each kind of care counts five times a day), gifts for the room at these counts, one sticker for a full day */
+const LOVE_AT=[10,30,60],STK=['🌟','🐾','🎀','🌈','🍀','🎈','🏅','🌻','🍎','🦋','🌙','👑'];
 const TASKS=[['feed','餵牠吃東西',2],['water','給牠喝水',1],['clean','幫牠清潔',1],['play','陪牠玩',1],['poop','清理便便',1],['pet','摸摸牠',3],['sleep','讓牠睡覺',1],['card','抽一張事件卡',1]];
 function newPet(k,name){return{name,s:{food:65,water:60,clean:80,fun:70,energy:85},poop:[],sleep:false,t:Date.now(),poopAt:Date.now()+50000,cardAt:Date.now()+12000,seen:[],days:1,day:{d:today(),c:{}}}}
 function addPoop(p){if(p.poop.length>=4)return;p.poop.push({x:(Math.random()-0.5)*0.55,z:(Math.random()-0.5)*0.5,seed:Math.floor(Math.random()*999)})}
@@ -1879,7 +1920,7 @@ function catchUp(p){
   const now=Date.now(),el=Math.min(Math.max(0,(now-p.t)/1000),3*86400),v=el*0.06;
   if(!p.s)p.s={food:65,water:60,clean:80,fun:70,energy:85};if(!Array.isArray(p.poop))p.poop=[];if(!p.day||!p.day.c)p.day={d:today(),c:{}};if(!Array.isArray(p.seen))p.seen=[];for(const [n] of STATS)if(!isFinite(p.s[n]))p.s[n]=60;if(!(p.days>0))p.days=1;
   if(v>1){for(const [n] of STATS){if(n==='energy')continue;p.s[n]=Math.max(Math.min(p.s[n],25),p.s[n]-RATE[n]*v)}
-    if(p.sleep||el>1800){p.s.energy=100;p.sleep=false}}
+    if(p.sleep||el>1800){p.s.energy=100;p.sleep=false;p.ck=null}}
   if(p.day.d!==today()){p.day={d:today(),c:{}};p.days++;p.newDay=1;p.bw=Math.min(p.bw||0,0.3);if(!p.poop.length)addPoop(p)}
   if(p.poopAt&&now>p.poopAt+60000){addPoop(p);p.poopAt=0}
   if(!p.cardAt||p.cardAt>now+200000)p.cardAt=now+12000;
@@ -1904,6 +1945,7 @@ function tone(f,d,type='sine',v=0.12,at=0,f2){if(!AC||SAVE.sfx===false)return;tr
 const SFX={
   good:()=>{tone(660,0.18,'sine',0.12);tone(880,0.22,'sine',0.12,0.12);tone(1175,0.3,'sine',0.1,0.24)},
   bad:()=>{tone(260,0.22,'square',0.05);tone(200,0.3,'square',0.05,0.18)},
+  oops:()=>{tone(520,0.16,'sine',0.08);tone(415,0.26,'sine',0.08,0.15)},
   crunch:()=>{for(let i=0;i<6;i++)tone(180+Math.random()*120,0.06,'triangle',0.08,i*0.45)},
   drink:()=>{for(let i=0;i<7;i++)tone(900+Math.random()*300,0.07,'sine',0.07,i*0.38,600)},
   pour:()=>{for(let i=0;i<10;i++)tone(500+Math.random()*500,0.09,'sine',0.04,i*0.11,300)},
@@ -2267,7 +2309,7 @@ function* goSleep(){
   if(PK.bird)yield* flyTo(sp[0],sp[1],sp[2],{face:0});
   else{yield* goSpot(sp);if(cur!=='rabbit'){yield* turnTo(wrapA(pet.h+2.4),'walk');yield* turnTo(sp[3],'walk')}}
   pet.spot='bed';yield* pose('sleep',1.4,u=>{ctl.lid=u/1.4;ctl.ex.still=1});
-  P.sleep=true;SFX.snore();
+  {const h0=gameHour();P.ck={w:(P.ck&&P.ck.w)||100,h:Math.max(20,h0),e:P.s.energy}}P.sleep=true;SFX.snore();
 }
 const BIRDTUCK=2.2;
 function* sleeping(){
@@ -2326,9 +2368,12 @@ function* feed(){
   cab.s.want=0;if(i==null)return;
   const f=PK.foods[i],b=bowlTop(S.food);CAM.focus={p:b.clone(),t:2.5};
   fx(f.e,cab.at.clone(),'fly',0.9,{to:b,arc:0.5,size:40});yield* wait(0.9,hold);SFX.pop();S.food.bump=1;
-  if(!f.ok){fx(f.e,b,'hold',4.2,{size:30});yield* goSpot(S.food.spot);
+  if(!f.ok){const hf=fx(f.e,b,'hold',9,{size:30});yield* goSpot(S.food.spot);
     yield* pose('eat',1.3,u=>{const e=env(u,1.3);ctl.ex.p=e*PK.eat.p*0.7;ctl.nx=e*PK.eat.nx*0.7+0.05*Math.sin(u*14);ctl.ex.still=1;FWD(0.4,pet.y)});
-    yield* refuse(1.5);SFX.bad();fx('❌',b,'pop',1.1,{size:44});gain('fun',-4);tip('不能吃！',f.t,'bad');yield* wait(0.5,hold);return}
+    yield* refuse(1.5);SFX.oops();fx('🙅',b,'pop',1.1,{size:44});if(hf)hf.t=hf.dur;
+    cab.s.want=1;fx(f.e,b.clone(),'fly',0.8,{to:cab.at.clone(),arc:0.5,size:30});
+    const L=P.learn||(P.learn=[]),nw=!L.includes(f.n);if(nw){L.push(f.n);if(L.length>30)L.shift();addLove(1)}
+    tip((nw?'學到了：':'記得嗎？')+f.n+'不能吃',f.t,'warn');yield* wait(0.9,hold);cab.s.want=0;if(nw){SFX.sparkle();fx('⭐',headPos(),'rise',1.3,{size:34})}return}
   P.bf=1;P.bfq=f.ok===2?0.4:1;P.bfe=f.e;setBowl();
   if(P.s.food>92){mark('feed');tip('吃飽了',`${P.name}現在很飽，食物放在碗裡，餓了會自己去吃。`);return}
   yield* eatSeq();mark('feed');if(f.ok===2){tip('只能吃一點點',f.t,'warn')}else{SFX.good();tip('好吃！',f.t)}
@@ -2345,11 +2390,11 @@ function* cleanPoop(){
 }
 function* bedtime(){
   /* in the evening it goes to bed even when it is not worn out: bedtime is bedtime */
-  const h=new Date().getHours(),day=h>=6&&h<20;
+  const day=gameHour()<17;
   if(P.s.energy>88&&day){E.lampTap=1;yield* refuse(1.2);tip('還不想睡',`${P.name}現在精神很好，先陪牠玩一玩吧！`,'warn');return}
   say('晚安…');yield* goSleep();mark('sleep');tip('晚安',day?SLEEPTIP[cur]:`天黑了，該睡覺囉。每天固定時間睡覺，${P.name}會更健康。`);
 }
-function wakeUp(){P.sleep=false;SFX.pop();sayV('早安！')}
+function wakeUp(){P.sleep=false;P.ck={w:Math.max(20,P.s.energy),h:20,e:0};SFX.pop();sayV('早安！')}
 function* petting(){
   say(PK.pet);if(cur==='cat')tone(75,1.6,'sawtooth',0.025);else voice();let nh=0;
   yield* pose('pet',2.8,u=>{const e=env(u,2.8,0.4,0.5);ctl.lid=0.75*e;ctl.wag=1;ctl.nz=0.25*Math.sin(u*2.2)*e;ctl.nx=PK.bird?0.45*e:-0.1*e;ctl.ears=0.3*e;ctl.look=null;ctl.ex.still=1;ctl.swish=cur==='cat'?0.12:0.6;
@@ -2476,7 +2521,7 @@ function* clean(i,quiet){
   const c=PK.cleans[i],ob=S['clean'+i];CAM.focus={p:ob.at.clone(),t:1.2};
   const ok=yield* CLEAN[c.obj](ob,c);
   if(ok){gain('clean',c.obj==='brush'?32:45);gain('fun',4);if(!quiet){mark('clean');SFX.sparkle();tip(c.n,c.t)}}
-  else{gain('fun',-4);if(!quiet){SFX.bad();tip('不適合'+P.name,c.t,'bad')}}
+  else if(!quiet){SFX.oops();const L=P.learn||(P.learn=[]),nw=!L.includes(c.n);if(nw){L.push(c.n);if(L.length>30)L.shift();addLove(1);fx('⭐',headPos(),'rise',1.3,{size:34})}tip((nw?'學到了：':'記得嗎？')+c.n+'不適合'+P.name,c.t,'warn')}
 }
 
 /* ---------- the furniture ---------- */
@@ -2502,9 +2547,9 @@ function* react(ob){
     if(!PK.bird){const c=clearPt(AT.plant[0]-0.1,-0.78);yield* walkTo(c[0],c[1]);yield* facePt(AT.plant[0],AT.plant[2],'walk');yield* pose('walk',1.4,u=>{ctl.nx=-0.2+0.06*Math.sin(u*14);lookAt(AT.plant[0],0.6,AT.plant[2])})}
     else yield* rest(1.5,()=>{lookAt(AT.plant[0],0.7,AT.plant[2]);ctl.ex.still=1});
     tip('盆栽','有些植物對寵物有毒，像百合花對貓咪就很危險。盆栽要放在牠咬不到的地方。','warn')}
-  else if(id==='clock'){const d=new Date(),h=d.getHours(),m=d.getMinutes();SFX.ding();yield* rest(1.2,()=>{lookAt(AT.clock[0],AT.clock[1],AT.clock[2]);ctl.ex.still=1});
+  else if(id==='clock'){const gh=gameHour(),h=Math.floor(gh),m=Math.floor((gh-h)*12)*5;SFX.ding();yield* rest(1.2,()=>{lookAt(AT.clock[0],AT.clock[1],AT.clock[2]);ctl.ex.still=1});
     const pd=h<5?'半夜':h<11?'早上':h<13?'中午':h<18?'下午':'晚上';
-    tip('時鐘',`現在是${pd} ${h%12||12} 點${m?' '+m+' 分':'整'}。寵物喜歡每天在固定的時間吃飯和睡覺。`)}
+    tip('時鐘',`現在是${pd} ${h%12||12} 點${m?' '+m+' 分':'整'}。`+(P.sleep?`${P.name}睡飽了，天就亮了。`:h>=17?`天快黑了，該讓${P.name}睡覺囉。`:'寵物喜歡每天在固定的時間吃飯和睡覺。'))}
 }
 
 /* ---------- what a tap on each thing starts ---------- */
@@ -3150,7 +3195,7 @@ function clearTags(){for(const el of TAGS.values())el.remove();TAGS.clear();need
 
 /* speech bubble above the pet's head */
 const bubble=$('bubble');let bubT=0,bubW=0,bubH=0;
-function say(msg,sec=2.6){bubble.textContent=msg;bubble.className='bubble';bubT=sec;bubW=0;bubble.hidden=false}
+function say(msg,sec=2.6){bubble.textContent=msg;bubble.className='bubble';bubT=String(msg).length>2?Math.max(sec,2):sec;bubW=0;bubble.hidden=false}
 function wish(e){bubble.textContent=e+' ？';bubble.className='bubble big';bubT=3.2;bubW=0;bubble.hidden=false}
 /* a short hint that is also said out loud, for children who cannot read yet. It never talks over a sentence that is still being read */
 let sayVT=-9;
@@ -3163,15 +3208,19 @@ function updateBubble(dt){
   bubble.style.transform=`translate(${(clamp(x,w/2+8,CAM.W-w/2-8)-w/2).toFixed(1)}px,${clamp(y-h-8,70,CAM.H-120).toFixed(1)}px)`;bubble.style.opacity=ok?1:0;
 }
 /* a fact card at the bottom, read aloud */
-const tipEl=$('tip'),tipR=$('tipR');let tipTimer=0,tipN=0,tipTxt='';
+const tipEl=$('tip'),tipR=$('tipR');let tipTimer=0,tipN=0,tipTxt='',tipBusy=false,tipQ=null,tipHT=0;
 /* the card stays for as long as it takes to read it out; without a voice it goes by its length */
 function tipSay(){const n=tipTxt.length,ms=clamp(2200+n*130,3500,8000),id=++tipN,t0=performance.now(),hide=()=>{if(id===tipN)tipEl.hidden=true},u=speak(tipTxt);
   clearTimeout(tipTimer);tipR.hidden=!(SAVE.voice&&window.speechSynthesis);tipEl.classList.toggle('rp',!tipR.hidden);
   if(!u){tipTimer=setTimeout(hide,ms);return}
   tipTimer=setTimeout(hide,clamp(1500+n*260,6000,20000));
   u.onend=u.onerror=()=>{if(id!==tipN)return;clearTimeout(tipTimer);tipTimer=setTimeout(hide,Math.max(1800,ms-(performance.now()-t0)))}}
-function tip(head,text,kind){tipEl.className='tip card '+(kind||'');tipEl.querySelector('b').textContent=head;tipEl.querySelector('p').textContent=text;tipEl.hidden=false;tipTxt=head+'。'+text;tipSay()}
-tipEl.onclick=()=>{tipEl.hidden=true;tipN++;try{window.speechSynthesis&&speechSynthesis.cancel()}catch(e){}sayEnd=0};
+function tipShow(head,text,kind){tipEl.className='tip card '+(kind||'');tipEl.querySelector('b').textContent=head;tipEl.querySelector('p').textContent=text;tipEl.hidden=false;tipTxt=head+'。'+text;tipSay();
+  tipBusy=true;clearTimeout(tipHT);tipHT=setTimeout(()=>{tipBusy=false;if(tipQ){const q=tipQ;tipQ=null;tipShow(q[0],q[1],q[2])}},3000)}
+/* every card gets at least 3 seconds on screen: a newer one waits (only the newest waits), and a tap on the card brings it at once */
+function tip(head,text,kind){if(tipBusy&&!tipEl.hidden){tipQ=[head,text,kind];return}tipShow(head,text,kind)}
+function tipOff(){tipEl.hidden=true;tipQ=null;tipBusy=false;clearTimeout(tipHT)}
+tipEl.onclick=()=>{if(tipQ){const q=tipQ;tipQ=null;tipShow(q[0],q[1],q[2]);return}tipBusy=false;tipEl.hidden=true;tipN++;try{window.speechSynthesis&&speechSynthesis.cancel()}catch(e){}sayEnd=0};
 tipR.onclick=e=>{e.stopPropagation();SFX.tap();tipSay()};
 function banner(t){const b=$('banner');if(!t){b.hidden=true;return}b.textContent=t;b.hidden=false}
 /* a sheet of choices; the pet's script waits until one is picked */
@@ -3193,14 +3242,33 @@ function openCard(ev){const p=typeof ev.p==='function'?ev.p():ev.p;$('ecE').text
   const c=cardO.querySelector('.ecard');c.classList.remove('in');void c.offsetWidth;c.classList.add('in');speak(ev.t+'。'+p);try{$('ecGo').focus({preventScroll:true})}catch(e){}}
 function closeCard(){cardO.hidden=true}
 $('ecGo').onclick=()=>{SFX.tap();askRes=1;closeCard()};
-const uiOpen=()=>!sheet.hidden||!cardO.hidden||!$('pick').hidden||!$('name').hidden;
+/* a reward card: waits until the pet has finished what it was doing and nothing else is open */
+const rw=$('rw'),rwQ=[];let rwCur=null;
+function reward(o){rwQ.push(o)}
+function rwOff(){rwQ.length=0;rwCur=null;rw.hidden=true}
+function rwTick(){if(!rwQ.length||!rw.hidden||!A||!P||uiOpen()||MG||userScript)return;
+  const o=rwCur=rwQ.shift();$('rwK').textContent=o.k;$('rwE').textContent=o.e;$('rwT').textContent=o.t;$('rwP').textContent=o.p;rw.hidden=false;
+  const c=rw.querySelector('.ecard');c.classList.remove('in');void c.offsetWidth;c.classList.add('in');SFX.yay();speak(o.t+'。'+o.p);try{$('rwGo').focus({preventScroll:true})}catch(e){}}
+$('rwGo').onclick=()=>{SFX.tap();rw.hidden=true;const o=rwCur;rwCur=null;if(o&&o.fn&&A&&P)o.fn()};
+const uiOpen=()=>!sheet.hidden||!cardO.hidden||!rw.hidden||!$('pick').hidden||!$('name').hidden;
+const DECO=[{e:'⭐',p:'牆上多了一串星星！'},{e:'🎈',p:'房間裡多了一顆氣球！'},{e:'🏆',p:'櫃子上多了一座獎盃！'}];
+const decoN=()=>P?LOVE_AT.filter(v=>(P.love||0)>=v).length:0;
+function drawLove(up){const el=$('loveN');if(!P)return;el.textContent=P.love||0;if(up){el.classList.remove('up');void el.offsetWidth;el.classList.add('up')}}
+function addLove(n=1){if(!P)return;const a=P.love||0,b=P.love=a+n;drawLove(true);
+  const i=LOVE_AT.findIndex(v=>a<v&&b>=v);if(i<0)return;const d=DECO[i],k=cur;
+  reward({e:'🎁',k:'愛心禮物',t:`集滿 ${LOVE_AT[i]} 顆愛心！`,p:`謝謝你用心照顧${P.name}。${d.p}`,fn:()=>{if(cur!==k)return;R.setDeco(decoN());const at=V(...R.decoAt[i]);CAM.focus={p:at.clone(),t:2.6};SFX.sparkle();
+    for(let j=0;j<5;j++)setTimeout(()=>{if(A&&cur===k)fx(j%2?'✨':d.e,at.clone(),'rise',1.5,{dx:(Math.random()-0.5)*120,size:34})},j*140)}})}
 
 /* ---------- today's care tasks ---------- */
-function mark(k){if(!P)return;const c=P.day.c,all=()=>TASKS.every(([t,,n])=>(c[t]||0)>=n),before=all();c[k]=(c[k]||0)+1;
+function mark(k){if(!P)return;const c=P.day.c,all=()=>TASKS.every(([t,,n])=>(c[t]||0)>=n),before=all();c[k]=(c[k]||0)+1;if(c[k]<=5)addLove(1);
+  if(!before&&all()){const st=P.stk||(P.stk=[]),s=STK[(P.stkN||0)%STK.length];P.stkN=(P.stkN||0)+1;st.push(s);if(st.length>60)st.shift();
+    reward({e:s,k:'今日任務完成',t:'8 個任務全部完成！',p:`送你一張貼紙。這是你照顧${P.name}的第 ${P.days||1} 天。`})}
   if(!before&&all())setTimeout(()=>{if(!A)return;SFX.yay();for(let i=0;i<14;i++)setTimeout(()=>{if(A)fx(['🎉','⭐','💖','🌟'][i%4],headPos(),'rise',2.2,{dx:(Math.random()-0.5)*260,size:30})},i*90);
-    say('今天的任務全部完成！',4);speak(`好棒！今天的照顧任務全部完成了！這是你照顧${P.name}的第 ${P.days||1} 天。`)},1200);
+    say('今天的任務全部完成！',4)},1200);
   drawTasks();drawHUD()}
-function drawTasks(){if(!P)return;$('tlist').innerHTML=TASKS.map(([k,l,n])=>{const v=Math.min(P.day.c[k]||0,n);return`<li class="${v>=n?'ok':''}"><span aria-hidden="true">${v>=n?'✅':'⬜'}</span>${l}${n>1?`（${v}/${n}）`:''}</li>`}).join('')}
+function drawTasks(){if(!P)return;$('tlist').innerHTML=TASKS.map(([k,l,n])=>{const v=Math.min(P.day.c[k]||0,n);return`<li class="${v>=n?'ok':''}"><span aria-hidden="true">${v>=n?'✅':'⬜'}</span>${l}${n>1?`（${v}/${n}）`:''}</li>`}).join('');
+  const lv=P.love||0,nx=LOVE_AT.find(v=>v>lv);$('tlove').textContent='💗 '+lv+(nx?`　再 ${nx-lv} 顆有禮物 🎁`:'　禮物都拿到了 🎉');
+  $('tstk').textContent=P.stk&&P.stk.length?'貼紙　'+P.stk.slice(-10).join(' '):'8 個任務都完成，就有一張貼紙';drawLove()}
 /* one round button opens the small menu: tasks, how to play, voice, change pet */
 const menu=$('menu'),menuB=$('menuB');
 function closeMenu(){if(menu.hidden)return;if(resetT)drawReset();menu.hidden=true;menuB.setAttribute('aria-expanded','false')}
@@ -3238,7 +3306,7 @@ addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(!menu.hidden)closeM
 /* ---------- choosing, naming and meeting a pet ---------- */
 let pending=false,warm=false,warmTok=0;
 function leavePet(){
-  if(!A)return;run(null);resetWorld();A.box.visible=A.blob.visible=false;A.box.matrixWorldAutoUpdate=false;detach(S);clearTags();clearFX();bubble.hidden=true;bubT=0;tipEl.hidden=true;save();
+  if(!A)return;run(null);resetWorld();A.box.visible=A.blob.visible=false;A.box.matrixWorldAutoUpdate=false;detach(S);clearTags();clearFX();bubble.hidden=true;bubT=0;tipOff();rwOff();R.setDeco(0);save();
   A=null;P=null;S=null;cur=null;PK=null;MV=null;OBST=[];
 }
 function showPick(){
@@ -3270,7 +3338,7 @@ function enterPet(k){
   script=null;userScript=false;MV.snap(P.sleep?'sleep':null);settle();NAG.t=T+10;
   A.box.visible=A.blob.visible=true;setBowl();syncPoops();SH=-1;
   $('hud').hidden=false;$('hint').hidden=true;$('pname').textContent=P.name;$('mname').textContent=P.name+'・'+PK.type;drawHUD();drawTasks();save();
-  camHome();hintT=0;idleT=0;idleShown=false;missN=0;
+  camHome();hintT=0;idleT=0;idleShown=false;missN=0;R.gh=null;R.setDeco(decoN());drawLove();
   /* a pet met for the first time shows where to tap; after that only its own greeting */
   if(!P.sleep)setTimeout(()=>{if(A&&cur===k&&!P.sleep){say(PK.hi,2.6);voice();if(P.fresh){delete P.fresh;showHints(5);tip('你好，我是'+P.name,'點點房間裡的東西，就能照顧我！'+(store.mem?'這個瀏覽器不會記住我，關掉網頁就要重新養喔。':''))}
     else if(P.newDay)tip('第 '+P.days+' 天',`謝謝你又來照顧${P.name}！今天也要餵牠、陪牠玩喔。`);delete P.newDay}},700);
@@ -3314,21 +3382,22 @@ function onTap(px,py){
 }
 
 /* ---------- day and night, thunder, hot days ---------- */
-const KEYC=C('#fff0de'),HOTC=C('#ffcf8f');let hotK=0;
+const KEYC=C('#fff0de'),HOTC=C('#ffcf8f'),DUSKC=C('#ffb07a'),BGK=C('#e6b592');let hotK=0;
 function light(dt){
   const want=Math.max(P&&P.sleep?1:0,E.dark||0);E.night+=(want-E.night)*(1-Math.exp(-dt*1.5));E.flash=Math.max(0,E.flash-dt*3.5);
   hotK+=((E.hot?1:0)-hotK)*(1-Math.exp(-dt*1.5));
+  E.hour=gameHour();E.dusk+=((P&&!P.sleep?smooth(16.2,19.6,E.hour):0)-E.dusk)*(1-Math.exp(-dt*0.8));const dk=E.dusk*(1-E.night);
   E.lampTap=Math.max(0,(E.lampTap||0)-dt*1.4);
   const n=E.night,fl=E.flash;E.lamp=n*0.55+0.5*E.lampTap*(1-n);
-  key.intensity=lerp(2.4,0.3,n)*(1+0.3*hotK)+fl*4;key.color.copy(KEYC).lerp(HOTC,hotK);hemi.intensity=lerp(0.6,0.2,n)+fl*0.8+(fill.visible?0:0.16*(1-n))+(R.lampLight.visible?0:0.3*E.lamp);fill.intensity=lerp(0.5,0.15,n);
-  renderer.toneMappingExposure=lerp(0.95,0.78,n)+fl*0.2;BG.copy(BGD).lerp(BGN,n);
+  key.intensity=lerp(2.4,0.3,n)*(1+0.3*hotK)*(1-0.28*dk)+fl*4;key.color.copy(KEYC).lerp(HOTC,hotK).lerp(DUSKC,0.8*dk);hemi.intensity=lerp(0.6,0.2,n)+fl*0.8+(fill.visible?0:0.16*(1-n))+(R.lampLight.visible?0:0.3*E.lamp);fill.intensity=lerp(0.5,0.15,n);
+  renderer.toneMappingExposure=lerp(0.95,0.78,n)+fl*0.2;BG.copy(BGD).lerp(BGK,0.6*dk).lerp(BGN,n);
   const nt=n>0.5;if(nt!==light.on){light.on=nt;document.body.classList.toggle('night',nt)}
 }
 /* needs go down slowly while it is awake, sleep fills the energy back up */
 function stats(dt){
   const k=P.sleep?0.35:1;
   for(const [n] of STATS){if(n==='energy')continue;P.s[n]=Math.max(0,P.s[n]-RATE[n]*k*dt)}
-  if(P.sleep){P.s.energy=Math.min(100,P.s.energy+1.3*dt);if(P.s.energy>=100){P.sleep=false;say('睡飽了！早安！',3);SFX.good()}}
+  if(P.sleep){P.s.energy=Math.min(100,P.s.energy+1.3*dt);if(P.s.energy>=100){P.sleep=false;P.ck={w:100,h:20,e:0};say('睡飽了！早安！',3);SFX.good()}}
   else P.s.energy=Math.max(0,P.s.energy-RATE.energy*dt);
   P.t=Date.now();
 }
@@ -3407,7 +3476,7 @@ function measure(ms){qAcc+=ms;qN++;if(ms>40)qLong++;if(qAcc<2000)return;const av
 let T=0,hudT=0,first=true,last=performance.now(),fN=0;
 /* sim: what has to keep its real speed (the pet, its needs, things that fall). view: what is only shown (camera, labels, room details) */
 function sim(dt){
-  T+=dt;if(P)stats(dt);
+  T+=dt;if(P)stats(dt);rwTick();
   petFrame(dt,T);tickTmp(dt,T);
   if(S&&S.bed.s&&'squish' in S.bed.s){const on=A&&pet.y<0.1&&Math.hypot(pet.pos.x-AT.bed[0],pet.pos.z-AT.bed[2])<PK.bed*0.6?1:0;S.bed.s.squish+=(on-S.bed.s.squish)*Math.min(1,dt*6)}
   /* the room has things with weight in it (the ball, the hanging toys), so it steps with the pet */
@@ -3444,7 +3513,7 @@ document.addEventListener('visibilitychange',()=>{
   PT.clear();lead=-1;try{AC&&AC.state!=='running'&&AC.resume()}catch(e){}
   if(P&&A&&Date.now()-P.t>60000){const w=P.sleep;catchUp(P);delete P.newDay;syncPoops();setBowl();drawTasks();drawHUD();if(w&&!P.sleep)wakeUp()}});
 if(globalThis.__PETTEST)globalThis.__PETTEST({tick,shells,enterPet,leavePet,showPick,tapObj,tapPet,tapFloor,onTap,EVENTS,PET,KEYS,SAVE,newPet,R,E,pet,CAM,ANIM,scene,camera,M,PLAY,CLEAN,
-  get:()=>({A,P,S,cur,script,userScript,askRes,ctl,MV,OBST,FREE,T,qi,SH,MG,TMP,shL,qTop,qLock,fxCap,hintT,RATE,GL}),DEV,devClass,qPlan,measure,Q,sim,view,shadowTick,shadowList,shadowMoved,shadowKeep,petShadow,setQ,renderer,toScreen,floorAt,GAMES,setAsk:v=>{askRes=v;closeSheet();closeCard()},run,start,drawCard,play,clean,feed,giveWater,cleanPoop,bedtime,react,quiz,tip});
+  get:()=>({A,P,S,cur,script,userScript,askRes,ctl,MV,OBST,FREE,T,qi,SH,MG,TMP,shL,qTop,qLock,fxCap,hintT,RATE,GL,E,rwQ,rwCur,tipQ,tipBusy}),gameHour,addLove,mark,tip,LOVE_AT,DEV,devClass,qPlan,measure,Q,sim,view,shadowTick,shadowList,shadowMoved,shadowKeep,petShadow,setQ,renderer,toScreen,floorAt,GAMES,setAsk:v=>{askRes=v;closeSheet();closeCard()},run,start,drawCard,play,clean,feed,giveWater,cleanPoop,bedtime,react,quiz,tip});
 
 }
 </script>
