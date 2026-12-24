@@ -221,6 +221,9 @@ button { font-family: inherit; color: inherit; cursor: pointer; }
 .drift.hide-fish { opacity: 0; pointer-events: none; }
 .drift.caught { opacity: 0; transition: opacity .5s; }
 .drift.caught::after { content: '🥅'; position: absolute; inset: 0; }
+/* 漂流物靠行內 transform 定位：提示時只閃亮度，不可改 position、transform 或 scale，否則會跳走 */
+.drift.hint-pulse { position: absolute; border-radius: 50%; animation-name: hp-drift !important; }
+@keyframes hp-drift { 50% { filter: brightness(1.35); } }
 .drift.bonk { filter: drop-shadow(0 0 8px #e05a4a); }
 .river-meter { bottom: auto; top: 10px; left: auto; right: 12px; }
 
