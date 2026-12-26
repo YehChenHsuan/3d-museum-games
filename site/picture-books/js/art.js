@@ -31,7 +31,7 @@ A.wrap = fn => { const keep = defs; defs = []; const body = typeof fn === 'funct
 /* ---------- 基本形狀 ---------- */
 const at = o => { let s = ''; for (const k in o) if (o[k] !== undefined && o[k] !== null) s += ` ${k}="${typeof o[k] === 'number' ? f1(o[k] * 100) / 100 : o[k]}"`; return s; };
 A.P = (d, fill, o) => `<path d="${d}" fill="${fill || 'none'}"${at(o)}/>`;
-A.L = (d, stroke, w, o) => `<path d="${d}" fill="none" stroke="${stroke}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"${at(o)}/>`;
+A.L = (d, stroke, w, o) => `<path d="${d}" fill="none"${at(Object.assign({ stroke, 'stroke-width': w, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, o))}/>`;
 A.C = (x, y, r, fill, o) => `<circle cx="${f1(x)}" cy="${f1(y)}" r="${f1(r)}" fill="${fill}"${at(o)}/>`;
 A.E = (x, y, rx, ry, fill, o) => `<ellipse cx="${f1(x)}" cy="${f1(y)}" rx="${f1(rx)}" ry="${f1(ry)}" fill="${fill}"${at(o)}/>`;
 A.B = (x, y, w, h, r, fill, o) => `<rect x="${f1(x)}" y="${f1(y)}" width="${f1(w)}" height="${f1(h)}" rx="${r}" fill="${fill}"${at(o)}/>`;
