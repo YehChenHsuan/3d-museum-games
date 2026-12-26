@@ -30,6 +30,14 @@ button:focus-visible{outline:4px solid #6ec6ff;outline-offset:3px}
 .snav{position:absolute;z-index:5;top:56%;width:56px;height:76px;margin-top:-30px;border-radius:20px;background:#fffaf0;box-shadow:0 5px 0 #00000026;display:grid;place-items:center}
 .snav svg,.nav svg{width:min(60%,54px);fill:none;stroke:#8a5a3c;stroke-width:3.400;stroke-linecap:round;stroke-linejoin:round}
 #sprev{left:calc(6px + env(safe-area-inset-left))}#snext{right:calc(6px + env(safe-area-inset-right));animation:nud 1.600s ease-in-out infinite}
+#cats{position:relative;flex:none;display:flex;justify-content:center;gap:clamp(6px,1.400vw,16px);padding:4px 10px calc(10px + env(safe-area-inset-bottom));width:100%}
+#cats button{display:flex;align-items:center;gap:6px;height:46px;padding:0 clamp(10px,1.600vw,20px);border-radius:23px;background:#fffaf0;box-shadow:0 4px 0 #00000026;font-size:20px;letter-spacing:.06em;color:#8a5a3c;transition:transform .15s}
+#cats svg{width:27px;height:27px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#cats button[aria-pressed=true]{background:#ffd34d;color:#5b3626;transform:translateY(-3px) scale(1.05)}
+#cats button:active{transform:scale(.94)}
+@media (max-width:620px){#cats{gap:5px;padding-left:6px;padding-right:6px}#cats button{flex:1;flex-direction:column;justify-content:center;gap:0;height:56px;padding:0;border-radius:16px;font-size:14px;letter-spacing:0}}
+@media (max-height:519px){#shelf header{align-self:flex-start;margin-left:calc(14px + env(safe-area-inset-left));padding:6px 16px}#shelf h1{font-size:22px;letter-spacing:.06em}#cats{position:absolute;top:calc(8px + env(safe-area-inset-top));left:calc(170px + env(safe-area-inset-left));right:76px;width:auto;gap:6px;padding:0;z-index:2}#cats button{height:44px;padding:0 11px;font-size:16px;gap:3px}#cats svg{width:22px;height:22px}}
+@media (max-height:519px) and (max-width:760px){#cats span{display:none}}
 /* 閱讀器 */
 #reader{position:fixed;inset:0;z-index:10;background:radial-gradient(circle at 50% 35%,color-mix(in srgb,var(--c) 55%,#fff),var(--c));display:flex;align-items:center;justify-content:center;flex-direction:column}
 #stage{position:relative;flex:none;width:var(--sw);height:var(--sh);overflow:hidden;background:#fff3dc;touch-action:none;perspective:2400px;box-shadow:0 0 40px #2c1c5233}

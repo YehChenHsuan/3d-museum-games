@@ -21,7 +21,7 @@ const HATS = ['#ffc23c', '#ef6f5e', '#5aa9d6', '#7fc96a', '#c98fe0'];
 const carry = (n, ex = {}) => HATS.slice(0, n).map((h, i) => g(`translate(${-216 + i * 106},0) scale(.72)`, ant(Object.assign({ hat: h, up: 1, mood: 'happy' }, ex)))).join('');
 
 HB.book({
-  id: 'ant-cookie', title: '小螞蟻|搬餅乾', color: '#b5733c', intro: '哇，好大的餅乾！<br>一隻螞蟻搬不動，怎麼辦呢？', bye: '大家一起搬回家了！你得到一顆星星。', music: { key: 64, bpm: 104, prog: [0, 3, 4, 3], seed: 124 },
+  id: 'ant-cookie', cat: 'think', title: '小螞蟻|搬餅乾', color: '#b5733c', intro: '哇，好大的餅乾！<br>一隻螞蟻搬不動，怎麼辦呢？', bye: '大家一起搬回家了！你得到一顆星星。', music: { key: 64, bpm: 104, prog: [0, 3, 4, 3], seed: 124 },
   adult: { what: '數到五、把「抬、走、放」重複做三次（這就是程式裡的重複）、比長短、把東西平分。', talk: ['「抬、走、放」要重複幾次才會到家？', '六塊餅乾分給三個人，一個人可以拿幾塊？', '有什麼事，是大家一起做比較容易的？'] },
   cast: { dian: { draw: ant, o: { hat: '#ffc23c' }, voice: { pitch: 1.6 }, fx: 'squeak' }, team: { draw: p => carry(5, p), o: {}, voice: { pitch: 1.5, rate: 1.1 }, fx: 'giggle' }, lady: { draw: lady, o: {}, voice: { pitch: 1.3 }, fx: 'click' }, snail: { draw: snail, o: {}, voice: { pitch: .9, rate: .85 }, fx: 'boing' } },
   cover: () => B(-20, -20, 1240, 340, 0, '#8fd8ee') + g('translate(0,300) scale(.76,1.24)', lawn()) + g('translate(640,1250) scale(1.75)', cookie()) + [0, 1, 2, 3, 4].map(i => g(`translate(${150 + i * 205},1430) scale(.98)`, ant({ hat: HATS[i], up: 1, mood: i % 2 ? 'happy' : 'open', mouth: 'open' }))).join('') + g('translate(0,480)', fgr()) + S.vignette(.18),

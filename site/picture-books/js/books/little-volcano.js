@@ -18,7 +18,7 @@ const cryBub = (w, h) => solid(`M${-w},${-h}Q${-w},${-h - 40} ${-w + 40},${-h - 
 const potato = (d = 0) => solid('M-70,-10C-76,-50 -20,-60 20,-52S84,-20 70,8S20,40 -20,36S-66,24 -70,-10Z', mix('#c9688a', '#8a4a3c', d), { s: .4 }) + (d > .6 ? P('M-20,-52Q0,-20 -10,34H26Q36,-16 14,-52Z', '#ffc94d') : '');
 
 HB.book({
-  id: 'little-volcano', title: '小火山|咚咚生氣了', color: '#c9502f', intro: '咚咚的火氣越來越大……<br>怎麼辦？', bye: '生氣沒關係，慢慢呼吸就好。你得到一顆星星。', music: { key: 64, bpm: 84, prog: [0, 5, 3, 0], seed: 53 },
+  id: 'little-volcano', cat: 'heart', title: '小火山|咚咚生氣了', color: '#c9502f', intro: '咚咚的火氣越來越大……<br>怎麼辦？', bye: '生氣沒關係，慢慢呼吸就好。你得到一顆星星。', music: { key: 64, bpm: 84, prog: [0, 5, 3, 0], seed: 53 },
   adult: { what: '認識生氣：從平靜到爆發有順序；憋住沒有用，深呼吸和說出來才有用。故事裡的呼吸可以跟著孩子一起做。', talk: ['你生氣的時候，身體哪裡會熱熱的？', '咚咚把蓋子蓋住，為什麼沒有用？', '一起說說看：「我很生氣，因為……」'] },
   cast: { v: { draw: vol, o: {}, voice: { pitch: .95 }, fx: 'rumble' }, sheep: { o: { kind: 'sheep', c: '#a58a7c' }, voice: { pitch: 1.3 }, fx: 'baa' }, frog: { o: { kind: 'frog', c: '#6fbf5a' }, voice: { pitch: 1.1 }, fx: 'croak' }, duck: { o: { kind: 'duck', c: '#fff6e0' }, voice: { pitch: 1.5 }, fx: 'quack' } },
   cover: () => g('scale(.76,1.5)', S.sky(['#5b3a7a', '#c9507a', '#ff9a5a', '#ffd98a'], 860)) + S.cloud(200, 480, .8, '#ffd9c4', '#c96a7a') + S.cloud(1010, 420, .9, '#ffd9c4', '#c96a7a') + S.hill('M-20,1220Q600,1090 1220,1220V1540H-20Z', '#7fae5a', { y: 1200 }) + g('translate(600,1330) scale(1.7)', vol({ t: 3 })) + g('translate(190,1420) scale(.75)', A.critter({ kind: 'sheep', c: '#a58a7c', mood: 'wow', mouth: 'o', look: [1, -1] })) + g('translate(1010,1420) scale(.75)', A.critter({ kind: 'frog', c: '#6fbf5a', mood: 'wow', mouth: 'o', look: [-1, -1] })),

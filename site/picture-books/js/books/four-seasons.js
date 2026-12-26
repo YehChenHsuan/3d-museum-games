@@ -17,7 +17,7 @@ const bugs = { lady: () => solid('M-40,0C-42,-46 -20,-60 0,-60S42,-46 40,0Q0,14 
 const sq = p => A.critter(Object.assign({ kind: 'squirrel', c: '#d9834a', belly: '#fff0dc' }, p));
 
 HB.book({
-  id: 'four-seasons', title: '大樹和小鳥|的約定', color: '#5a9a5a', style: 'paper', ring: '#ff7a3c', intro: '春天、夏天、秋天、冬天，<br>大樹一直在這裡等你。', bye: '你陪大樹走過了四個季節！得到一顆星星。', music: { key: 60, bpm: 78, prog: [0, 5, 3, 4], three: 1, seed: 201 },
+  id: 'four-seasons', cat: 'nature', title: '大樹和小鳥|的約定', color: '#5a9a5a', style: 'paper', ring: '#ff7a3c', intro: '春天、夏天、秋天、冬天，<br>大樹一直在這裡等你。', bye: '你陪大樹走過了四個季節！得到一顆星星。', music: { key: 60, bpm: 78, prog: [0, 5, 3, 4], three: 1, seed: 201 },
   adult: { what: '春、夏、秋、冬的順序和每個季節的樣子。小鳥離開，也會再回來；想念一個人的時候，可以做點什麼呢？', talk: ['現在是什麼季節？你怎麼知道？', '小鳥飛走的時候，大樹心裡在想什麼？', '出門看看附近的樹，現在長什麼樣子？'] },
   cast: { tr: { draw: tree, o: {}, voice: { pitch: .75, rate: .86 }, fx: 'wind' }, bi: { draw: bird, o: {}, voice: { pitch: 1.7 }, fx: 'tweet' }, sq: { draw: sq, o: {}, voice: { pitch: 1.4 }, fx: 'squeak' } },
   cover: () => { const T = [['#a5dcf0', '#8fcc70'], ['#6fc6f0', '#74bc58'], ['#f0c08a', '#cf9a4a'], ['#a9bfdc', '#fff']]; return T.map((q, i) => B(i * 300 - (i ? 0 : 20), -20, 340, 1540, 0, lt(q[0], .1))).join('') + S.sun(930, 440, 70) + S.cloud(220, 420, .75) + T.map((q, i) => P(`M${i * 300 - (i ? 0 : 20)},1180Q${i * 300 + 150},${1150 + (i % 2) * 30} ${i * 300 + 320},1180V1520H${i * 300 - 20}Z`, q[1])).join('') + `<g ${A.clip(B(-20, 0, 620, 1500, 0, '#000'))}>${g('translate(600,1330) scale(1.45)', tree({ s: 'green', mood: 'happy' }))}</g><g ${A.clip(B(600, 0, 640, 1500, 0, '#000'))}>${g('translate(600,1330) scale(1.45)', tree({ s: 'fall', mood: 'happy' }))}</g>` + g('translate(330,1430) scale(1.7)', bird({ mood: 'happy' })); },

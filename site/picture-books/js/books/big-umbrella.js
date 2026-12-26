@@ -20,7 +20,7 @@ const HL = { circle: () => P(A.ell(0, 0, 44, 44), '#6f7f9a') + L(A.ell(0, 0, 50,
 let UC = '#ef5f5f', UP = 'dot';
 
 HB.book({
-  id: 'big-umbrella', title: '下雨天的|大傘', color: '#4f86b8', style: 'crayon', ring: '#ff7a3c', tc: '#2f4f78', ts: 'none', intro: '滴答滴答，下雨了。<br>一把小雨傘，可以躲幾個人？', bye: '一起撐傘，下雨天也很快樂！你得到一顆星星。', music: { key: 65, bpm: 92, prog: [0, 5, 3, 4], seed: 137 },
+  id: 'big-umbrella', cat: 'heart', title: '下雨天的|大傘', color: '#4f86b8', style: 'crayon', ring: '#ff7a3c', tc: '#2f4f78', ts: 'none', intro: '滴答滴答，下雨了。<br>一把小雨傘，可以躲幾個人？', bye: '一起撐傘，下雨天也很快樂！你得到一顆星星。', music: { key: 65, bpm: 92, prog: [0, 5, 3, 4], seed: 137 },
   adult: { what: '說「請進」和分享、從矮排到高、找一樣的形狀補洞。雨傘的顏色和花樣由孩子自己選，後面每一頁都會跟著變。', talk: ['傘太小了，大家想了什麼辦法？', '家裡誰最高？誰最矮？排排看。', '下雨天，你最喜歡做什麼？'] },
   cast: { jiu: { draw: jiu, o: {}, voice: { pitch: 1.6 }, fx: 'tweet' }, ci: { draw: ci, o: {}, voice: { pitch: 1.3 }, fx: 'squeak' }, tu: { draw: tu, o: {}, voice: { pitch: 1.45 }, fx: 'boing' }, xi: { draw: xiang, o: {}, voice: { pitch: .8, rate: .9 }, fx: 'horn' } },
   cover: () => g('scale(.76,1.5)', S.sky(['#a9c4de', '#c3d8ea', '#e4eef6'], 700)) + S.hill('M-20,1130Q600,1060 1220,1130V1520H-20Z', '#c9b28a', { y: 1130 }) + Array.from({ length: 34 }, () => { const x = R(1200), y = R(330, 1100); return L(`M${x.toFixed(0)},${y.toFixed(0)}l-10,40`, '#6fa8d8', 7, { opacity: .7 }); }).join('') + pud(960, 1390, 170) + pud(180, 1330, 120) + g('translate(600,1290)', umb({ w: 500, h: 420 })) + g('translate(330,1330) scale(1.05)', ci({ mood: 'happy' })) + g('translate(860,1330) scale(1.05)', tu({ mood: 'happy' })) + g('translate(600,1410) scale(1.1)', jiu({ mood: 'happy', mouth: 'open' })),
