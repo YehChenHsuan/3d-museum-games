@@ -69,11 +69,12 @@ class Page {
   hitOne(pt, tg, names, pad = 46) { let best = null, bd = 1e9; for (const n of names) { const e = this.q(n); if (!e || e.style.visibility === 'hidden') continue; const b = this.bb(n); if (tg && e.contains(tg)) { const d0 = Math.hypot(pt.x - b.cx, pt.y - b.cy) * .2; if (d0 < bd) { bd = d0; best = n; } continue; } const dx = Math.max(b.x - pt.x, 0, pt.x - b.x - b.w), dy = Math.max(b.y - pt.y, 0, pt.y - b.y - b.h), d = Math.hypot(dx, dy); if (d < pad && d + 500 < bd) { bd = d + 500; best = n; } } return best; }
   /* 點一點。names 可以是一個或很多個；n 次；all 全部點到；seq 要照順序 */
   tap(names, o = {}) {
-    names = [].concat(names).map(x => x.replace(/^#/, '')); const left = new Set(names); let cnt = 0; const need = o.n || 1; let seqI = 0;
-    const T = { type: 'tap', hot: () => (o.quiet ? [] : o.seq && !o.showAll ? [names[seqI]] : [...left]).map(n => ({ n })),
+    names = [].concat(names).map(x => x.replace(/^#/, '')); const left = new Set(names), dec = o.decoys || []; let cnt = 0; const need = o.n || 1; let seqI = 0;
+    const T = { type: 'tap', hot: () => (o.quiet ? [] : o.seq && !o.showAll ? [names[seqI]] : [...left, ...dec]).map(n => ({ n })),
       next: () => { const n = o.seq ? names[seqI] : [...left][0]; if (!n) return null; const b = this.bb(n); return { k: 'tap', x: b.cx, y: b.cy }; },
-      wrong: o.seq ? () => { const n = names[seqI + 1]; if (!n) return null; const b = this.bb(n); return { k: 'tap', x: b.cx, y: b.cy }; } : null,
-      down: async (pt, tg) => { const n = this.hitOne(pt, tg, o.seq ? names : [...left], o.pad); if (!n) return false; FX.hand = null;
+      wrong: o.seq ? () => { const n = names[seqI + 1]; if (!n) return null; const b = this.bb(n); return { k: 'tap', x: b.cx, y: b.cy }; } : dec.length ? () => { const b = this.bb(dec[0]); return { k: 'tap', x: b.cx, y: b.cy }; } : null,
+      down: async (pt, tg) => { const n = this.hitOne(pt, tg, o.seq ? names : [...left, ...dec], o.pad); if (!n) return false; FX.hand = null;
+        if (dec.includes(n)) { this.miss(); AU.fx('oops'); this.shake(n, 5); o.wrong && o.wrong(n); return true; }
         if (o.seq) { if (n !== names[seqI]) { if (names.indexOf(n) > seqI) { this.miss(); AU.fx('oops'); this.shake(n); o.wrong && o.wrong(n, seqI); } return true; } seqI++; AU.fx(o.fx || 'pop'); const p = o.on && o.on(n, seqI - 1); FX.rings = seqI < names.length ? T.hot() : []; if (seqI >= names.length) { this.task = null; await p; T.res(n); } return true; }
         cnt++; AU.fx(o.fx || 'pop'); if (names.length > 1 || o.all) { left.delete(n); FX.rings = T.hot(); const p = o.on && o.on(n, cnt - 1); if (o.all === false || !left.size) { this.task = null; await p; T.res(n); } } else { if (cnt >= need) this.task = null; const p = o.on ? o.on(n, cnt - 1) : this.pulse(n); if (cnt >= need) { FX.rings = []; await p; T.res(n); } } return true; } };
     return this.run(T);
