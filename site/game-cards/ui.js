@@ -136,7 +136,7 @@ function palette(){
 function palCard(c){
   const e=el('button',{type:'button',class:'pc'+(c.p?' pic':''),'aria-label':`放上 ${c.w}`},cardCanvas(c,1));e._k=c.k;let d=null,skip=false;
   e.addEventListener('click',()=>{if(skip){skip=false;return;}put(c.k);});
-  e.addEventListener('pointerdown',v=>{if(v.button)return;skip=false;d={x:v.clientX,y:v.clientY,g:null};});
+  e.addEventListener('pointerdown',v=>{if(v.button)return;skip=false;d={x:v.clientX,y:v.clientY,g:null};if(v.pointerType==='mouse')try{e.setPointerCapture(v.pointerId);}catch(x){}});
   e.addEventListener('pointermove',v=>{if(!d)return;const dx=v.clientX-d.x,dy=v.clientY-d.y;
     if(!d.g){if(Math.hypot(dx,dy)<8)return;const strip=window.matchMedia('(max-width:900px)').matches;if(v.pointerType!=='mouse'&&(strip?Math.abs(dy)<Math.abs(dx):Math.abs(dx)<Math.abs(dy))){d=null;return;}
       if(C.has(S.st,c.k)){d=null;return;}try{e.setPointerCapture(v.pointerId);}catch(x){}const r=$('board').getBoundingClientRect();d.g=el('div',{class:'ghost',style:`width:${C.size(c)[0]/M().w*r.width}px`},cardCanvas(c,1));document.body.append(d.g);}
