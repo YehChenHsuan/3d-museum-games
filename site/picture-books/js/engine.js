@@ -41,7 +41,7 @@ class Page {
   q(n) { return typeof n === 'string' ? (this.svg.querySelector('#' + CSS.escape(n.replace(/^#/, ''))) || uiS.querySelector('#' + CSS.escape(n.replace(/^#/, '')))) : n; }
   s(n) { const e = this.q(n); if (!e) throw new Error('找不到 ' + n); let s = this.st.get(e); if (!s) { s = { x: +(e.dataset.x || 0), y: +(e.dataset.y || 0), s: +(e.dataset.s || 1), sx: +(e.dataset.sx || 1), sy: 1, r: +(e.dataset.r || 0), o: e.hasAttribute('opacity') ? +e.getAttribute('opacity') : 1, e }; this.st.set(e, s); } return s; }
   ap(s) { const f = v => Math.round(v * 1000) / 1000; s.e.setAttribute('transform', `translate(${f(s.x)},${f(s.y)}) rotate(${f(s.r)}) scale(${f(s.s * s.sx)},${f(s.s * s.sy)})`); s.e.setAttribute('opacity', f(s.o)); s.e.style.visibility = s.o < .01 ? 'hidden' : ''; }
-  set(n, o) { const s = this.s(n); Object.assign(s, o); this.ap(s); return s; }
+  set(n, o) { const s = this.s(n); if (s.tk) for (const k in o) s.tk[k] = null; Object.assign(s, o); this.ap(s); return s; }
   /* 動畫：讓東西移動、放大、轉動、淡出 */
   to(n, o, ms = 600, ez = 'io') { const s = this.s(n), from = {}, t0 = performance.now(); ms *= TK; for (const k in o) from[k] = s[k]; const key = Object.keys(o); s.tk = s.tk || {}; const id = {}; key.forEach(k => s.tk[k] = id); return this.w(new Promise(res => { const f = () => { if (this.dead) return; const t = ms <= 0 ? 1 : clamp((performance.now() - t0) / ms, 0, 1), e = (ease[ez] || ease.io)(t); for (const k of key) if (s.tk[k] === id) s[k] = from[k] + (o[k] - from[k]) * e; this.ap(s); t < 1 ? requestAnimationFrame(f) : res(); }; f(); })); }
   wait(ms) { return this.w(new Promise(r => setTimeout(r, ms * TK))); }
