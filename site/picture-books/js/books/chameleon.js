@@ -14,7 +14,7 @@ const fr = (k, o = {}) => A.critter(Object.assign({ mo: { kind: 'cat', c: '#f2a0
 const RB = ['#ef6f6f', '#ffd34d', '#8fcf7a', '#6fb5e8', '#b58fe0'];
 
 HB.book({
-  id: 'chameleon', title: '變色龍|躲貓貓', color: '#3f9a7a', style: 'paper', ring: '#ff7a3c', intro: '變色龍綠綠會變顏色，<br>躲起來，誰都找不到。', bye: '你找到了綠綠最漂亮的樣子！得到一顆彩色的星星。', music: { key: 62, bpm: 108, prog: [0, 3, 0, 4], seed: 261 },
+  id: 'chameleon', cat: 'heart', title: '變色龍|躲貓貓', color: '#3f9a7a', style: 'paper', ring: '#ff7a3c', intro: '變色龍綠綠會變顏色，<br>躲起來，誰都找不到。', bye: '你找到了綠綠最漂亮的樣子！得到一顆彩色的星星。', music: { key: 62, bpm: 108, prog: [0, 3, 0, 4], seed: 261 },
   adult: { what: '顏色配對、條紋和點點、接著排規律（紅、黃、紅、黃……）。故事也說：躲起來很好玩，被朋友看見更開心。', talk: ['你躲貓貓的時候，最喜歡躲在哪裡？', '找找看，家裡有什麼東西是一條一條的？', '你有沒有想要被看見的時候？'] },
   cast: { ch: { draw: cham, o: {}, voice: { pitch: 1.45 }, fx: 'pop' }, mo: { draw: o => fr('mo', o), o: {}, voice: { pitch: 1.5 }, fx: 'meow' }, el: { draw: o => fr('el', o), o: {}, voice: { pitch: .85 }, fx: 'horn' }, fo: { draw: o => fr('fo', o), o: {}, voice: { pitch: 1.2 }, fx: 'boing' } },
   cover: () => g('scale(.76,1.45)', S.sky(['#8fd6e8', '#c9efe4', '#f2fbe0'], 1040)) + S.tree(120, 1010, 2.1, '#7cc56a') + S.tree(1110, 1010, 2, '#5fae6a') + S.hill('M-20,1000Q600,920 1220,1000V1520H-20Z', '#74bc62', { y: 1000 }) + leafB('#5fae5a', 610, 1270, 1.35, -4) + g('translate(520,1290) scale(1.95)', cham({ c: '#7cc56a', pat: 'rain', mood: 'happy' })),

@@ -19,7 +19,7 @@ const catT = p => A.critter(Object.assign({ kind: 'cat', c: '#8e97ad', belly: '#
 const cup = () => solid('M-60,-150H60L46,0H-46Z', '#6fb1d6', { s: .5 }), funnel = () => solid('M0,-190L80,0H-80Z', '#ff8f5a', { s: .5 }), blk = () => box(-90, -160, 180, 160, 14, '#8cc56a'), comb = () => solid('M-70,0V-120H-50V-86H-30V-120H-10V-86H10V-120H30V-86H50V-120H70V0Z', '#c98fe0', { s: .4 });
 
 HB.book({
-  id: 'blackout-night', title: '停電的|晚上', color: '#3f3f80', intro: '啪！燈全部熄了。<br>牆上有一個黑黑的影子……', bye: '黑黑的晚上也很好玩！你得到一顆星星。', music: { key: 58, bpm: 82, prog: [0, 5, 1, 4], seed: 71 },
+  id: 'blackout-night', cat: 'heart', title: '停電的|晚上', color: '#3f3f80', intro: '啪！燈全部熄了。<br>牆上有一個黑黑的影子……', bye: '黑黑的晚上也很好玩！你得到一顆星星。', music: { key: 58, bpm: 82, prog: [0, 5, 1, 4], seed: 71 },
   adult: { what: '光和影子：手電筒靠近，影子變大；離遠，影子變小。也有猜影子和自己編故事，圖卡怎麼排都是對的。', talk: ['關燈後，家裡什麼東西的影子最像怪獸？', '拿手電筒照玩具，試試看怎麼讓影子變大？', '用今天的四張圖，再編一個不一樣的故事。'] },
   cast: { mi: { draw: girl, o: {}, voice: { pitch: 1.4 }, fx: 'giggle' }, gran: { draw: gran, o: {}, voice: { pitch: .85, rate: .92 }, fx: 'ding' }, cat: { draw: catT, o: {}, voice: { pitch: 1.5 }, fx: 'meow' } },
   cover: () => B(-20, -20, 1240, 1540, 0, lg(['#2a2a5c', '#4a4a86', '#5a4a80'])) + lit(620, 720, 420) + g('translate(620,1110) scale(.98)', sil(rack(), .85)) + B(-20, 1190, 1240, 340, 0, lg(['#6a5068', '#43304a'])) + g('translate(330,1430) scale(1.35)', girl({ mood: 'wow', mouth: 'o', look: [1, -1] })) + g('translate(860,1430) scale(1.1)', catT({ mood: 'wow', look: [-1, -1], arms: [[-60, -130], [60, -130]] })) + S.vignette(.25),

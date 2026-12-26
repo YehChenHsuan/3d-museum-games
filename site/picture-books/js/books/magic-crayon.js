@@ -19,7 +19,7 @@ const house = () => solid('M-190,-250H190V0H-190Z', '#ffe9b8', { s: .5 }) + soli
 const RND = 'M800,330C1010,330 1090,480 1080,600C1064,760 930,840 800,836C650,832 530,730 526,590C524,450 620,340 780,330';
 
 HB.book({
-  id: 'magic-crayon', title: '神奇的|蠟筆', color: '#ef6f5f', style: 'crayon', ring: '#3f8fd9', tc: '#c9403f', ts: 'none', intro: '朵朵撿到一枝蠟筆，<br>畫什麼，就會變成真的！', bye: '你畫出了一個新世界！得到一顆星星。', music: { key: 65, bpm: 104, prog: [0, 4, 3, 4], seed: 231 },
+  id: 'magic-crayon', cat: 'dream', title: '神奇的|蠟筆', color: '#ef6f5f', style: 'crayon', ring: '#3f8fd9', tc: '#c9403f', ts: 'none', intro: '朵朵撿到一枝蠟筆，<br>畫什麼，就會變成真的！', bye: '你畫出了一個新世界！得到一顆星星。', music: { key: 65, bpm: 104, prog: [0, 4, 3, 4], seed: 231 },
   adult: { what: '用手指畫圓圈、折線、波浪和彎彎的線，這些都是寫字以前的練習。畫歪了沒關係，慢慢畫就好。', talk: ['如果你有一枝神奇的蠟筆，想畫什麼？', '圓圈還可以變成什麼？', '拿一張紙，我們一起畫一個新朋友吧！'] },
   cast: { du: { draw: kid, o: {}, voice: { pitch: 1.45 }, fx: 'giggle' }, bee: { draw: bee, o: {}, voice: { pitch: 1.6 }, fx: 'squeak' }, dog: { draw: dog, o: {}, voice: { pitch: 1.2 }, fx: 'bark' }, bl: { draw: blob, o: {}, voice: { pitch: .9 }, fx: 'growl' } },
   cover: () => B(-40, -40, 1300, 1600, 0, '#fffdf6') + S.hill('M-20,1250Q600,1180 1220,1250V1520H-20Z', '#a5dc86', { y: 1250 }) + L('M110,1210C40,1010 230,1010 200,890S180,730 318,800', '#ef5f6f', 34) + g('translate(330,540) scale(.9)', P(S.starPath(0, 0, 90), '#ffd34d')) + g('translate(960,470)', L(A.ell(0, 0, 66, 66), '#8fcf7a', 24)) + g('translate(790,1410) scale(2)', kid({ mood: 'happy', mouth: 'open', arms: [[-150, -190], [130, -110]] })) + g('translate(330,806) rotate(109) scale(1.35)', cray(1)),

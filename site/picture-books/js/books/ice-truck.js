@@ -20,7 +20,7 @@ const end = () => S.vignette(.18) + S.paper(.3);
 const pop = c => box(-8, 40, 16, 74, 6, '#e9c48a') + solid('M-48,50V-60C-48,-120 48,-120 48,-60V50Q0,66 -48,50Z', c, { s: .6, inner: L('M-18,-70V24M18,-70V24', lt(c, .5), 9, { opacity: .7 }) });
 
 HB.book({
-  id: 'ice-truck', title: '北極熊的|冰淇淋車', color: '#e06f8f', intro: '叮鈴鈴！冰淇淋車來了。<br>你可以幫忙記住大家要什麼嗎？', bye: '你是最會做冰淇淋的小幫手！得到一顆星星。', music: { key: 67, bpm: 118, prog: [0, 5, 3, 4], seed: 197 },
+  id: 'ice-truck', cat: 'life', title: '北極熊的|冰淇淋車', color: '#e06f8f', intro: '叮鈴鈴！冰淇淋車來了。<br>你可以幫忙記住大家要什麼嗎？', bye: '你是最會做冰淇淋的小幫手！得到一顆星星。', music: { key: 67, bpm: 118, prog: [0, 5, 3, 4], seed: 197 },
   adult: { what: '記住順序（先放下面，再放上面）、數錢幣、把顏色混在一起。最後一頁可以自由創作，怎麼疊都可以。', talk: ['冰淇淋要先放哪一球？為什麼下面的要先放？', '你想發明什麼口味？會是什麼顏色？', '冰淇淋為什麼會融化？'] },
   cast: { bi: { draw: bing, o: {}, voice: { pitch: .95 }, fx: 'growl' }, ra: { draw: rab, o: {}, voice: { pitch: 1.5 }, fx: 'boing' }, gi: { draw: gir, o: {}, voice: { pitch: 1.1 }, fx: 'tweet' }, el: { draw: ele, o: {}, voice: { pitch: .8, rate: .92 }, fx: 'horn' } },
   cover: () => g('scale(.76,1)', S.sky(['#6fc6f0', '#bfe8f4', '#fff3cf'], 1000)) + S.sun(1000, 440, 84) + S.cloud(200, 440, .8, '#fff', '#b5d3e6') + S.hill('M-20,900Q600,800 1220,890V1520H-20Z', '#a9da8a', { y: 900, n: 0 }) + S.hill('M-20,1130Q600,1090 1220,1130V1520H-20Z', '#e9d5b0', { y: 1130, n: 0 }) + g('translate(600,1360) scale(1.12)', truck({ inside: g('translate(-160,-50) scale(.92)', bing({ noShadow: 1, mood: 'happy', mouth: 'open', arms: [[-150, -230], [150, -230]] })) + B(-424, -200, 528, 4, 0, '#fff') })) + S.vignette(.12),
