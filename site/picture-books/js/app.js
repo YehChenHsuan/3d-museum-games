@@ -6,10 +6,10 @@ const ST = (() => { try { return JSON.parse(localStorage.getItem('hb-set')) || {
 Object.assign(AU.set, { voice: ST.voice !== false, music: ST.music !== false, sfx: ST.sfx !== false }); if (ST.zy === false) document.body.classList.add('nozy');
 const save = () => { try { localStorage.setItem('hb-set', JSON.stringify(ST)); } catch (e) { /* */ } };
 HB.markRead = id => { read[id] = 1; try { localStorage.setItem('hb-read', JSON.stringify(read)); } catch (e) { /* */ } };
-const starSVG = () => `<svg viewBox="-60 -60 120 120">${A.wrap(() => S.star(0, 2, 44, '#ffd34d') + A.E(-10, 2, 4, 6, '#5a3b00') + A.E(10, 2, 4, 6, '#5a3b00') + A.L('M-7,12Q0,18 7,12', '#5a3b00', 3.4))}</svg>`;
+const starSVG = () => (A.mode = '', `<svg viewBox="-60 -60 120 120">${A.wrap(() => S.star(0, 2, 44, '#ffd34d') + A.E(-10, 2, 4, 6, '#5a3b00') + A.E(10, 2, 4, 6, '#5a3b00') + A.L('M-7,12Q0,18 7,12', '#5a3b00', 3.4))}</svg>`);
 const load = b => new Promise(r => { const s = document.createElement('script'); s.src = `js/books/${b.f}.js?v=${b.v}`; s.onload = () => r(1); s.onerror = () => r(0); document.head.appendChild(s); });
 const vars = b => `--c:${b.color};--tc:${b.tc || '#fff'};--ts:${b.ts || '#0006'}`;
-const drawCover = (b, cv, w) => { A.seed(77); return HB.raster(A.wrap(b.cover), cv, Math.round(w), Math.round(w * 1.25), 1200, 1500); };
+const drawCover = (b, cv, w) => { A.seed(77); A.mode = b.style || ''; const art = A.wrap(b.cover); A.mode = ''; return HB.raster(art, cv, Math.round(w), Math.round(w * 1.25), 1200, 1500); };
 const title = b => `<span class="ttl">${b.title.replace('|', '<br>')}</span>`;
 const covers = {};
 const layout = () => {
@@ -30,7 +30,7 @@ HB.showEnd = b => { const c = $('#endcard'), i = HB.BOOKS.findIndex(x => x.id ==
 $('#home').onclick = () => { AU.unlock(); AU.fx('tap'); HB.closeBook(); };
 $('#gear').onclick = () => { AU.unlock(); const s = $('#sett'); s.hidden = !s.hidden; if (s.hidden) return; const rows = [['voice', '唸故事'], ['music', '音樂'], ['sfx', '音效'], ['zy', '注音']]; s.innerHTML = rows.map(r => `<button data-k="${r[0]}" aria-pressed="${ST[r[0]] !== false}">${r[1]}</button>`).join('') + (AU.hasVoice() ? '' : '<small>這台裝置找不到中文語音，故事會用亮字的方式慢慢往前走。</small>'); s.querySelectorAll('button').forEach(e => { e.onclick = () => { const k = e.dataset.k, v = ST[k] === false; ST[k] = v; save(); e.setAttribute('aria-pressed', v); if (k === 'zy') { document.body.classList.toggle('nozy', !v); HB.fit(); } else { AU.set[k] = v; if (k === 'voice' && !v) AU.hush(); if (k === 'music') { v && HB.R ? AU.music(HB.R.b.music) : AU.stopMusic(); } AU.fx('tap'); } }; }); };
 document.addEventListener('pointerdown', e => { if (!$('#sett').hidden && !e.target.closest('#sett,#gear')) $('#sett').hidden = true; });
-const bg = () => { A.seed(21); const s = A.wrap(() => S.room('#c98e62', '#9a6238', { stripe: '#d9a274', y: 880 }) + S.window(1180, 90, 300, 300, S.sky(['#8fd0ee', '#fff0cf'], 700) + S.cloud(1290, 210, .5) + S.hill('M1100,360Q1300,290 1500,350V500H1100Z', '#8cc56a', { n: 0 }), '#f2d7ac') + A.glow(1330, 240, 620, '#fff1c4', .5) + S.rays(1330, 240, 5, 1300, '#fff1c4', .2, 95, 165) + S.lamp(150, 900, 1.6) + A.B(0, 0, 1600, 1000, 0, '#5b3626', { opacity: .16 }) + S.vignette(.6, '#3a1d12')); return HB.raster(s, $('#shelfbg'), 1600, 1000); };
+const bg = () => { A.mode = ''; A.seed(21); const s = A.wrap(() => S.room('#c98e62', '#9a6238', { stripe: '#d9a274', y: 880 }) + S.window(1180, 90, 300, 300, S.sky(['#8fd0ee', '#fff0cf'], 700) + S.cloud(1290, 210, .5) + S.hill('M1100,360Q1300,290 1500,350V500H1100Z', '#8cc56a', { n: 0 }), '#f2d7ac') + A.glow(1330, 240, 620, '#fff1c4', .5) + S.rays(1330, 240, 5, 1300, '#fff1c4', .2, 95, 165) + S.lamp(150, 900, 1.6) + A.B(0, 0, 1600, 1000, 0, '#5b3626', { opacity: .16 }) + S.vignette(.6, '#3a1d12')); return HB.raster(s, $('#shelfbg'), 1600, 1000); };
 let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { if (!$('#shelf').hidden) layout(); }, 160); });
 (async () => { HB.initReader(); bg(); const n = HB.BOOKS.length; await Promise.all(HB.BOOKS.map(load)); layout(); HB.ready = true; const h = decodeURIComponent(location.hash.slice(1)); if (HB.books[h]) open(h); })();
 })();

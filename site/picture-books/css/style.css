@@ -114,3 +114,4 @@ body.nozy .zy{display:none}body.nozy .ch{margin:0 .02em}
 .march{animation:mr 1s linear infinite}@keyframes mr{to{stroke-dashoffset:-36}}
 .cards{transition:opacity .4s}
 @media (prefers-reduced-motion:reduce){.fg,.round,.go,#snext,.ready #next{animation:none}}
+.flapL{transform-box:fill-box;transform-origin:100% 60%;animation:fp .5s ease-in-out infinite}@keyframes fp{50%{transform:scaleX(.45)}}
