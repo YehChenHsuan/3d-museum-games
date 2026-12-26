@@ -6,6 +6,7 @@
 <meta name="claude:search" content="遊戲設計卡工作坊：給 7 到 12 歲孩子和老師用的 vibe coding 教學網頁。六關依序解鎖：認識玩法、下載列印卡片、線上拖曳紙牌拍成照片、複製規格提示詞並開啟 Gemini 或 ChatGPT 等聊天 AI、把規格貼到 Pillowfort 等工具做出電腦遊戲、試玩後再修改。黃色標題列、彩色紙牌和虛線組合墊。">
 <meta name="description" content="用卡片設計遊戲，拍照請 AI 寫成規格，再做出能玩的電腦遊戲。適合 7–12 歲，由老師或家長陪同。">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23FFC93C'/%3E%3Crect x='11' y='15' width='25' height='34' rx='5' fill='%233346C4' transform='rotate(-12 23 32)'/%3E%3Crect x='27' y='14' width='26' height='36' rx='5' fill='%23fff' stroke='%231f1a3d' stroke-width='3'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Huninn&display=swap">
 <style>
 :root{color-scheme:light;--bg:#fff;--ink:#1f1a3d;--soft:#55506e;--sun:#FFC93C;--on:#1f1a3d;--blue:#3346C4;--btn:#3346C4;--panel:#eef2fc;--line:#c9d0e6;--ok:#17693f;--warn:#9a3412;--field:#fff}
@@ -23,6 +24,7 @@ p{margin:0}a{color:var(--blue)}small{font-size:14px;color:var(--soft)}
 .brandline{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding-block:12px;font-weight:700}
 .brandline button{background:none;border:0;color:var(--on);font:inherit;font-size:15px;font-weight:400;text-decoration:underline;min-height:44px;cursor:pointer;padding:0 6px}
 .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:24px;align-items:center;padding-block:8px 28px}
+.nb{display:inline-block}
 .hero p{font-size:19px;margin-top:14px;max-width:26em}
 .hero canvas{width:100%;height:auto;display:block}
 nav{position:sticky;top:0;z-index:20;background:var(--sun);color:var(--on);border-bottom:3px solid var(--on)}
@@ -136,7 +138,7 @@ nav .w{padding-inline:3px}nav button{font-size:13px;padding-inline:0}.file{grid-
 <main>
 <!-- 1 -->
 <section role="tabpanel" id="p0" aria-labelledby="t0" tabindex="-1">
- <div class="band" style="margin-top:-28px"><div class="w hero"><div><h1>用卡片設計遊戲，請 AI 做出來</h1><p>選卡、排卡、拍照，讓 AI 寫成規格，再做成電腦、平板、手機都能玩的遊戲。適合 7–12 歲，AI 工具請大人操作。</p></div><canvas id="fan" width="1200" height="640" role="img" aria-label="五張遊戲設計卡：接物遊戲、美食王國、小廚師、收集成套、粉彩糖果"></canvas></div></div>
+ <div class="band" style="margin-top:-28px"><div class="w hero"><div><h1><span class="nb">用卡片設計遊戲，</span><span class="nb">請 AI 做出來</span></h1><p>選卡、排卡、拍照，讓 AI 寫成規格，再做成電腦、平板、手機都能玩的遊戲。適合 7–12 歲，AI 工具請大人操作。</p></div><canvas id="fan" width="1200" height="640" role="img" aria-label="五張遊戲設計卡：接物遊戲、美食王國、小廚師、收集成套、粉彩糖果"></canvas></div></div>
  <div class="w">
  <div class="blk"><h2>從卡片到遊戲，一共六步</h2>
  <ol class="steps">

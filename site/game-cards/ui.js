@@ -62,7 +62,8 @@ function refresh(){if(S.tab===2)board();if(S.tab===3)specTab();if(S.tab===4)buil
 
 /* ---------- 第 1 關 ---------- */
 const QUIZ=[{q:'想決定「故事發生在哪裡」，要選哪一類卡？',o:['主題世界','遊戲目標','操作畫面'],a:0},{q:'想決定「怎樣才算贏」，要選哪一類卡？',o:['遊戲角色','遊戲目標','美術風格'],a:1},{q:'「陷阱」「如果…就」「暫停 3 秒」排在一起，是什麼意思？',o:['暫停以後會出現陷阱','遊戲裡只有 3 個陷阱','踩到陷阱，就會停 3 秒'],a:2}];
-function quiz(){const b=clear($('quiz'));QUIZ.forEach((q,i)=>b.append(el('fieldset',{},el('legend',{},`${i+1}. ${q.q}`),el('div',{class:'opts'},...q.o.map((t,j)=>{const on=S.quiz[i]===j;return el('button',{type:'button',class:'opt'+(on?(j===q.a?' right':' wrong'):''),'aria-pressed':String(on),onclick:()=>{S.quiz[i]=j;toast(j===q.a?'答對了！':'再想想看，可以再選一次');quiz();gates();keep();}},(on?(j===q.a?'✓ ':'✗ '):'')+t);})))));}
+const hold=(id,fn)=>{const q=()=>{const b=$(id);return b.querySelectorAll?[...b.querySelectorAll('button')]:[];},n=q().indexOf(document.activeElement);fn();const e=n<0?null:q()[n];if(e)e.focus({preventScroll:true});}; // 重畫按鈕後，鍵盤焦點留在原位
+function quiz(){const b=clear($('quiz'));QUIZ.forEach((q,i)=>b.append(el('fieldset',{},el('legend',{},`${i+1}. ${q.q}`),el('div',{class:'opts'},...q.o.map((t,j)=>{const on=S.quiz[i]===j;return el('button',{type:'button',class:'opt'+(on?(j===q.a?' right':' wrong'):''),'aria-pressed':String(on),onclick:()=>{S.quiz[i]=j;toast(j===q.a?'答對了！':'再想想看，可以再選一次');hold('quiz',quiz);gates();keep();}},(on?(j===q.a?'✓ ':'✗ '):'')+t);})))));}
 const GROUPS=[['給誰玩、在哪裡玩','WYP'],['玩什麼、怎樣贏','ABCDESX'],['怎麼玩','FGHIN'],['學什麼、做成什麼樣子','JKLMV'],['排好以後和試玩以後','TR']];
 const L=(l)=>el('span',{class:'L',style:`background:${C.CAT[l].c}`},l);
 function intro(){
@@ -71,7 +72,7 @@ function intro(){
   const row=(c,ks,o={})=>{const g=c.getContext('2d');g.clearRect(0,0,c.width,c.height);if(o.bg){g.fillStyle=o.bg;g.fillRect(0,0,c.width,c.height);}ks.forEach(([k,x,y,s,r])=>{const cd=C.CARD[k],[w,h]=C.size(cd);g.save();g.translate(x,y);g.rotate((r||0)*Math.PI/180);g.shadowColor='rgba(20,20,60,.3)';g.shadowBlur=16;g.shadowOffsetY=6;g.fillStyle='#fff';g.fillRect(-w*s/2+8,-h*s/2+8,w*s-16,h*s-16);g.shadowColor='transparent';C.drawCard(g,cd,-w*s/2,-h*s/2,s,img);g.restore();});};
   const l3=clear($('links3'));[['D-03','T-01','C-02','故事在外太空，所以主角選太空人。'],['C-07','T-02','E-03','有了農場，才有作物可以收集。'],['I-02','T-03','I-10','踩到陷阱會停住，這就是一條規則。']].forEach(([a,t,b,why])=>{const c=mk(760,250);c.setAttribute('role','img');const st={custom:{}},txt=C.relText(st,{left:{k:a},link:{k:t},right:{k:b}});c.setAttribute('aria-label',txt);l3.append(el('div',{},c,el('p',{},el('b',{},txt),'。'+why)));ready([a,b]).then(()=>row(c,[[a,130,125,1],[t,380,125,1],[b,630,125,1]]));});
   ready(['M-06','M-01']).then(()=>{
-    row($('fan'),[['B-11',190,370,1.42,-13],['M-06',1010,340,1.3,12],['C-06',400,335,1.42,-6],['E-03',800,335,1.42,6],['D-05',600,315,1.55,0]]);
+    row($('fan'),[['B-11',190,370,1.42,-13],['M-06',960,345,1.22,12],['C-06',400,335,1.42,-6],['E-03',800,335,1.42,6],['D-05',600,315,1.55,0]]);
     row($('sc0'),[['B-11',250,320,1.35,-8],['D-05',710,320,1.35,8],['C-06',480,295,1.45,0]],{bg:'#DCE8F7'});
     row($('sc2'),[['I-02',175,300,1.25],['T-03',480,300,1.25],['I-10',785,300,1.25]],{bg:'#FFE9AE'});
     const st=C.newState('starter');C.demo(st);const s1=$('sc1'),g=s1.getContext('2d');g.save();g.scale(960/1050,960/1050);C.drawMat(g,st);C.drawItems(g,st,img);g.restore();
@@ -87,7 +88,7 @@ function filesTab(){
     !inClaude&&u.endsWith('.pdf')?el('a',{class:'btn alt',href:'files/'+u,target:'_blank',rel:'noopener'},'打開列印'):null)))));
   ways();
 }
-function ways(){const w=clear($('ways'));[['real','印出實體卡','全班圍著桌子一起排，再用手機拍照'],['web','線上排卡','用滑鼠或手指拖曳，不用列印'],['both','兩種都用','先排實體卡，再到線上排一次，字更清楚']].forEach(([k,t,d])=>w.append(el('button',{type:'button',class:'opt','aria-pressed':String(S.way===k),onclick:()=>{S.way=k;ways();gates();keep();}},el('b',{},t),d)));$('printedrow').hidden=!S.way||S.way==='web';}
+function ways(){const w=clear($('ways'));[['real','印出實體卡','全班圍著桌子一起排，再用手機拍照'],['web','線上排卡','用滑鼠或手指拖曳，不用列印'],['both','兩種都用','先排實體卡，再到線上排一次，字更清楚']].forEach(([k,t,d])=>w.append(el('button',{type:'button',class:'opt','aria-pressed':String(S.way===k),onclick:()=>{S.way=k;hold('ways',ways);gates();keep();}},el('b',{},t),d)));$('printedrow').hidden=!S.way||S.way==='web';}
 
 /* ---------- 第 3 關：桌面 ---------- */
 const M=()=>C.MATS[S.st.mat], push=()=>{undo.push(JSON.stringify(S.st));if(undo.length>40)undo.shift();};
@@ -125,7 +126,7 @@ function drop(i){S.st.items=S.st.items.filter(x=>x!==i);if(sel===i.id)sel=0;chan
 function put(k,x,y){if(C.has(S.st,k)){toast('這張卡已經在桌上了');return;}const was=JSON.stringify(S.st),it=C.add(S.st,k,x,y);if(!it){toast('桌上放滿了，請換成空白大桌面，或先拿掉幾張');return;}undo.push(was);sel=it.id;changed();}
 function palette(){
   const q=$('find').value.trim().toLowerCase(),cs=clear($('cats'));
-  for(const c of C.D.CATS){if(S.easy&&!C.D.CARDS.some(k=>k.L===c.L&&(k.t===1||c.L==='T')))continue;cs.append(el('button',{type:'button',class:'L',style:`background:${c.c}`,'aria-label':`${c.L} ${c.n}`,title:c.n,'aria-pressed':String(!q&&S.cat===c.L),onclick:()=>{S.cat=c.L;$('find').value='';palette();$('cards').scrollTop=0;$('cards').scrollLeft=0;keep();}},c.L));}
+  for(const c of C.D.CATS){if(S.easy&&!C.D.CARDS.some(k=>k.L===c.L&&(k.t===1||c.L==='T')))continue;cs.append(el('button',{type:'button',class:'L',style:`background:${c.c}`,'aria-label':`${c.L} ${c.n}`,title:c.n,'aria-pressed':String(!q&&S.cat===c.L),onclick:()=>{S.cat=c.L;$('find').value='';hold('cats',palette);$('cards').scrollTop=0;$('cards').scrollLeft=0;keep();}},c.L));}
   const cat=C.CAT[S.cat];$('catname').textContent=q?`找「${$('find').value.trim()}」`:`${cat.n}：${cat.q}`;
   const list=C.D.CARDS.concat(Object.values(S.st.custom)).filter(c=>q?(c.w+c.d+c.e+c.k).toLowerCase().includes(q):c.L===S.cat&&(!S.easy||c.t===1||c.L==='T'||c.custom));
   const sig=JSON.stringify([q,S.cat,S.easy,list.length,Object.keys(S.st.custom)]),box=$('cards');
@@ -181,7 +182,7 @@ const CHECKS=['按開始就能玩','用選好的設備能操作（手機、平�
 const fixText=()=>C.promptFix(S.good,C.CARD[S.fix],S.why);
 function fixTab(){
   const b=clear($('checks'));CHECKS.forEach((t,i)=>b.append(el('label',{class:'tick'},el('input',{type:'checkbox',checked:!!S.checks[i],onchange:e=>{S.checks[i]=e.currentTarget.checked;gates();keep();}}),el('span',{},t))));
-  const f=clear($('fix'));C.D.CARDS.filter(c=>c.L==='R').forEach(c=>f.append(el('button',{type:'button','aria-label':`${c.w}：${c.d}`,'aria-pressed':String(S.fix===c.k),onclick:()=>{S.fix=S.fix===c.k?'':c.k;S.copied.fix=0;fixTab();gates();keep();}},cardCanvas(c,1.1))));
+  const f=clear($('fix'));C.D.CARDS.filter(c=>c.L==='R').forEach(c=>f.append(el('button',{type:'button','aria-label':`${c.w}：${c.d}`,'aria-pressed':String(S.fix===c.k),onclick:()=>{S.fix=S.fix===c.k?'':c.k;S.copied.fix=0;hold('fix',fixTab);gates();keep();}},cardCanvas(c,1.1))));
   $('good').value=S.good;$('why').value=S.why;$('fixtext').textContent=fixText();$('end').hidden=!S.done[5];
 }
 
