@@ -81,6 +81,8 @@ class Page {
   }
   /* 選一個：每個答案都可以，故事會不一樣 */
   pick(names) { return this.tap(names, { all: false }); }
+  /* 臨時跳出幾張圖讓孩子選一張：cards:[{id,x,y,art}]，回傳 id */
+  async pickCards(cards, o = {}) { const L = document.createElementNS(NS, 'g'); this.svg.appendChild(L); L.innerHTML = A.wrap(() => cards.map(c => A.actor('pc_' + c.id, c.x, c.y, .01, c.art(), 'data-nopoke="1"')).join('')); cards.forEach((c, i) => { this.wait(i * 90).then(() => { AU.fx('pop'); this.to('pc_' + c.id, { s: o.s || 1.2 }, 320, 'back'); }); }); await this.wait(cards.length * 90 + 200); const n = await this.pick(cards.map(c => 'pc_' + c.id)); this.fxs(n, 0, 'star', 14); this.pulse(n, 1.15); cards.forEach(c => { if ('pc_' + c.id !== n) this.hide('pc_' + c.id, 220); }); this.wait(1500).then(() => this.hide(n, 300)); return n.slice(3); }
   /* 拖到對的地方。items: {名字: 目標名字 或 [目標們] 或 [x,y]} */
   drag(items, o = {}) {
     const left = new Set(Object.keys(items)); let cur = null, st = null, off, used = {}; const tp = t => Array.isArray(t) && typeof t[0] === 'number' ? { cx: t[0], cy: t[1], w: 0, h: 0 } : this.bb(t); const tg = n => { const t = items[n]; return Array.isArray(t) && typeof t[0] === 'string' ? t.filter(q => !used[q]) : [t]; };
