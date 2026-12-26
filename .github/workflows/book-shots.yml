@@ -1,0 +1,43 @@
+name: Picture books check
+
+# 互動繪本館：在真的瀏覽器裡把繪本從頭玩到尾並截圖。截圖放到 book-shots 分支。
+on:
+  push:
+    branches: ['books-*']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: books-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Syntax
+        run: for f in site/picture-books/js/*.js site/picture-books/js/books/*.js; do node --check "$f"; done
+      - name: Install playwright (uses the Chrome already on the runner)
+        timeout-minutes: 3
+        run: |
+          PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm i --no-save playwright@1
+          timeout 50 sudo apt-get install -y fonts-noto-cjk || true
+      - name: Play the books
+        run: |
+          mkdir -p root/3d-museum-games && cp -r site/picture-books root/3d-museum-games/
+          (cd root && python3 -m http.server 8080 >/dev/null 2>&1 &)
+          sleep 1
+          node tools/book-check.mjs http://127.0.0.1:8080/3d-museum-games/ shots "$(cat tools/books-only.txt 2>/dev/null)"
+      - name: Publish screenshots
+        if: always()
+        run: |
+          cd shots && git init -q && git checkout -q --orphan book-shots && git add -A
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -qm "Picture book checks for ${GITHUB_SHA::7}"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" book-shots

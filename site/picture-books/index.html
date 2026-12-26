@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>互動繪本館｜點一點、排一排，故事就動起來</title>
+<meta name="description" content="給 3 到 7 歲孩子的互動繪本。點畫面、拖東西、排順序，故事就會往前走。">
+<meta name="theme-color" content="#8a5a3c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Huninn&display=swap">
+<link rel="stylesheet" href="css/style.css?v=bdc22bb0">
+</head>
+<body>
+<main id="shelf">
+  <canvas id="shelfbg"></canvas>
+  <header><h1>互動繪本館</h1><p>點一本，開始聽故事</p></header>
+  <div id="rows" aria-label="書架"></div>
+  <button id="sprev" class="snav" aria-label="上一頁書架" hidden><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <button id="snext" class="snav" aria-label="下一頁書架" hidden><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+</main>
+<section id="reader" hidden>
+  <div id="stage"><div id="pages"></div><svg id="ui" viewBox="0 0 1600 1000" xmlns="http://www.w3.org/2000/svg"></svg><canvas id="fx"></canvas></div>
+  <div id="bar">
+    <button id="prev" class="nav" aria-label="上一頁"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <div id="mid"><div id="text" role="button" tabindex="0" aria-live="polite" aria-label="故事文字，點一下再聽一次"></div><div id="dots" aria-hidden="true"></div></div>
+    <button id="next" class="nav" aria-label="下一頁"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+  </div>
+  <div id="cover" hidden></div>
+  <div id="endcard" hidden></div>
+  <button id="home" class="round" aria-label="回書架"><svg viewBox="0 0 24 24"><path d="M4 5h4v14H4zM10 5h4v14h-4zM16 6l4-1 3 13-4 1z"/></svg></button>
+</section>
+<button id="gear" class="round" aria-label="聲音和注音設定"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 5V4L8 9zM16 8a5 5 0 010 8M18.500 5a9 9 0 010 14"/></svg></button>
+<div id="sett" hidden></div>
+<div id="modal" hidden></div>
+<noscript>這個網頁需要開啟 JavaScript。</noscript>
+<script>window.HB={BOOKS:[{"id":"star-letter","f":"star-letter","v":"672e94d4"},{"id":"big-soup","f":"big-soup","v":"f4310d0e"},{"id":"robot-home","f":"robot-home","v":"bd87eda4"},{"id":"whale-hiccup","f":"whale-hiccup","v":"25b8c1ca"}]};</script>
+<script src="js/art.js?v=b93bfed2"></script>
+<script src="js/scene.js?v=1fe8879f"></script>
+<script src="js/audio.js?v=c2b3d7b1"></script>
+<script src="js/zhuyin.js?v=cbc9cfad"></script>
+<script src="js/engine.js?v=98fb101f"></script>
+<script src="js/app.js?v=227f6db8"></script>
+</body>
+</html>
