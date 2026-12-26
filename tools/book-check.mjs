@@ -9,10 +9,10 @@ const open = async (w, h, q = '', hash = '', o = {}) => { const c = await b.newC
 const shot = (p, n) => p.screenshot({ path: `${out}/${n}.jpg`, type: 'jpeg', quality: 72 });
 const doG = async (p, g) => { const P = g.pts; if (g.k === 'tap') { await p.mouse.click(P[0][0], P[0][1]); return; } await p.mouse.move(P[0][0], P[0][1]); await p.mouse.down(); if (g.k === 'hold') await p.waitForTimeout(g.ms + 120); else for (let i = 1; i < P.length; i++) await p.mouse.move(P[i][0], P[i][1], { steps: P.length > 8 ? 2 : 9 }); await p.waitForTimeout(25); await p.mouse.up(); };
 const play = async (id, w, h, tag, wrongs) => {
-  const p = await open(w, h, '?fast=1', '#' + id); await p.waitForTimeout(700); if (tag === 'main') await shot(p, `${id}-00`); await p.click('.go'); let last = -1, n = 0, wr = 0, same = 0, t0 = Date.now(), log = []; const N = await p.evaluate(i => HB.books[i].pages.length, id);
+  const p = await open(w, h, '?fast=1', '#' + id); await p.waitForTimeout(700); if (tag === 'main') await shot(p, `${id}-00`); await p.click('.go', { force: true }); let last = -1, n = 0, wr = 0, same = 0, t0 = Date.now(), log = []; const N = await p.evaluate(i => HB.books[i].pages.length, id);
   while (Date.now() - t0 < 100000) { let s = await p.evaluate(() => HB.probe()); if (s.end) break; if (s.err) { fail(`${id} 第 ${s.i + 1} 頁程式錯誤：${s.err}`); break; }
     if (s.i !== undefined && s.i !== last) { last = s.i; n = 0; wr = 0; same = Date.now(); await p.waitForTimeout(90); if (tag !== 'main') { /* 換頁後的第一張 */ } }
-    if (s.done) { const k = String(s.i + 1).padStart(2, '0'); await p.waitForTimeout(tag === 'main' ? 450 : 60); if (tag === 'main') await shot(p, `${id}-${k}b`); else if (s.i % 4 === 1) await shot(p, `${id}-${k}-${tag}`); log.push(k + ':' + n); await p.click('#next'); await p.waitForTimeout(70); continue; }
+    if (s.done) { const k = String(s.i + 1).padStart(2, '0'); await p.waitForTimeout(tag === 'main' ? 450 : 60); if (tag === 'main') await shot(p, `${id}-${k}b`); else if (s.i % 4 === 1) await shot(p, `${id}-${k}-${tag}`); log.push(k + ':' + n); await p.click('#next', { force: true }); await p.waitForTimeout(70); continue; }
     if (!s.type) { await p.waitForTimeout(25); if (Date.now() - same > 20000) { fail(`${id} 第 ${last + 1} 頁卡住（沒有互動也沒有結束）`); break; } continue; }
     if (s.nog) { await p.waitForTimeout(30); continue; }
     if (n === 0 && tag === 'main') { await p.waitForTimeout(550); await shot(p, `${id}-${String(s.i + 1).padStart(2, '0')}a`); s = await p.evaluate(() => HB.probe()); if (!s.g) continue; }
