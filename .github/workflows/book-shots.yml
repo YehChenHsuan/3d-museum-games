@@ -17,6 +17,11 @@ jobs:
   check:
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    # 全部重測時分成 8 份同時跑；只測幾本時，只有第 0 份真的跑
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -34,9 +39,11 @@ jobs:
           mkdir -p root/3d-museum-games && cp -r site/picture-books root/3d-museum-games/
           (cd root && python3 -m http.server 8080 >/dev/null 2>&1 &)
           sleep 1
-          node tools/book-check.mjs http://127.0.0.1:8080/3d-museum-games/ shots "$(cat tools/books-only.txt 2>/dev/null)"
+          only="$(cat tools/books-only.txt 2>/dev/null)"
+          if [ -n "$only" ] && [ "${{ matrix.shard }}" != 0 ]; then echo skip; exit 0; fi
+          SHARD=${{ matrix.shard }} SHARDS=$([ -z "$only" ] && echo 8 || echo 1) node tools/book-check.mjs http://127.0.0.1:8080/3d-museum-games/ shots "$only"
       - name: Publish screenshots
-        if: always()
+        if: always() && matrix.shard == 0
         run: |
           cd shots && git init -q && git checkout -q --orphan book-shots && git add -A
           git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -qm "Picture book checks for ${GITHUB_SHA::7}"

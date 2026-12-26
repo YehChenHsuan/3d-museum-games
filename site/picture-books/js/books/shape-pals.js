@@ -17,7 +17,7 @@ const cook = () => ball(0, 0, 70, '#dca266') + [[-26, -20], [22, -30], [30, 20],
 const btn = () => ball(0, 0, 60, '#7fc0e8') + [[-16, -16], [16, -16], [-16, 16], [16, 16]].map(q => C(q[0], q[1], 7, '#3f6f94')).join('');
 
 HB.book({
-  id: 'shape-pals', cat: 'think', title: '圓圓|方方|尖尖', style: 'crayon', color: '#e88a5f', ts: '#5a2f3a', ring: '#8f5fd0', intro: '圓圓會滾，方方很穩，尖尖會轉。<br>三個好朋友，一起玩！', bye: '你把形狀都認出來了！得到一顆有五個角的星星。', music: { key: 67, bpm: 112, prog: [0, 3, 4, 0], seed: 521 },
+  id: 'shape-pals', cat: 'think', title: '圓圓方方|尖尖', style: 'crayon', color: '#e88a5f', ts: '#5a2f3a', ring: '#8f5fd0', intro: '圓圓會滾，方方很穩，尖尖會轉。<br>三個好朋友，一起玩！', bye: '你把形狀都認出來了！得到一顆有五個角的星星。', music: { key: 67, bpm: 112, prog: [0, 3, 4, 0], seed: 521 },
   adult: { what: '認識圓形、正方形、三角形：看外形、找規律、轉方向、用手指描邊。第九頁是自由拼貼，沒有標準答案，可以翻回去再玩。', talk: ['我們家裡，有哪些東西是圓形的？', '為什麼輪子是圓的，不是方的？', '用紙剪幾個形狀，拼一個你喜歡的東西吧！'] },
   cast: { ya: { draw: pal, o: { t: 'c' }, voice: { pitch: 1.6 }, fx: 'boing' }, fa: { draw: pal, o: { t: 's' }, voice: { pitch: .95 }, fx: 'knock' }, ji: { draw: pal, o: { t: 't' }, voice: { pitch: 1.9 }, fx: 'ding' } },
   cover: () => g('scale(.76,1.45)', S.sky(['#ffe3b8', '#fff3d6', '#fffdf6'], 1040)) + S.hill(S.wave(1290, 20, 2, 1, 1560), '#a5d088', { y: 1280 }) + g('translate(330,1420) scale(1.75)', pal({ t: 's', mood: 'happy', up: 1 })) + g('translate(880,1420) scale(1.75)', pal({ t: 'c', mood: 'happy', mouth: 'open', up: 1 })) + g('translate(600,1060) scale(1.6)', pal({ t: 't', mood: 'happy', mouth: 'open' })),
