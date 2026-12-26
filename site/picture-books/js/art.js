@@ -43,7 +43,10 @@ const rrect = A.rrect = (x, y, w, h, r) => `M${x + r},${y}h${w - 2 * r}a${r},${r
 
 /* 立體感的核心：一個形狀 → 漸層＋右下暗部＋左上亮邊 */
 A.vol = (c, k = 1) => rg([[0, lt(c, .42 * k)], [.45, c], [1, dk(c, .3 * k)]], .36, .26, .86);
+/* 畫風：'' 是立體卡通；'paper' 是一層一層的剪紙 */
+A.mode = '';
 A.solid = (d, c, o = {}) => {
+  if (A.mode === 'paper') { const s = Math.max(.35, o.s || 1); return `<g>${P(d, '#2c1c52', { opacity: .1, transform: `translate(${f1(7 * s)},${f1(12 * s)})` })}${P(d, '#2c1c52', { opacity: .16, transform: `translate(${f1(3 * s)},${f1(6 * s)})` })}${P(d, o.flat || c)}${o.inner || o.over ? `<g ${clip(P(d))}>${o.inner || ''}${o.over || ''}</g>` : ''}${L(d, lt(c, .5), 2.6, { opacity: .55 })}</g>`; }
   const k = o.k === undefined ? 1 : o.k, s = o.s || 1, inner = o.inner || '';
   const cl = clip(P(d));
   const sh = dk(c, .62), li = lt(c, .8);
@@ -56,9 +59,9 @@ A.ball = (x, y, r, c, o) => A.solid(ell(x, y, r, r), c, Object.assign({ s: Math.
 A.oval = (x, y, rx, ry, c, o) => A.solid(ell(x, y, rx, ry), c, Object.assign({ s: Math.min(1, Math.min(rx, ry) / 70) }, o));
 A.box = (x, y, w, h, r, c, o) => A.solid(rrect(x, y, w, h, r), c, Object.assign({ s: Math.min(1, Math.min(w, h) / 160) }, o));
 /* 手腳：一條胖胖的彎線，加亮面和暗面 */
-A.limb = (x1, y1, cx, cy, x2, y2, w, c) => { const d = `M${f1(x1)},${f1(y1)}Q${f1(cx)},${f1(cy)} ${f1(x2)},${f1(y2)}`; return L(d, dk(c, .26), w) + L(d, c, w * .82, { transform: `translate(${-w * .05},${-w * .06})` }) + L(d, lt(c, .3), w * .34, { transform: `translate(${-w * .17},${-w * .2})`, opacity: .55 }); };
+A.limb = (x1, y1, cx, cy, x2, y2, w, c) => { const d = `M${f1(x1)},${f1(y1)}Q${f1(cx)},${f1(cy)} ${f1(x2)},${f1(y2)}`; if (A.mode === 'paper') return L(d, '#2c1c52', w, { opacity: .16, transform: 'translate(3,6)' }) + L(d, c, w); return L(d, dk(c, .26), w) + L(d, c, w * .82, { transform: `translate(${-w * .05},${-w * .06})` }) + L(d, lt(c, .3), w * .34, { transform: `translate(${-w * .17},${-w * .2})`, opacity: .55 }); };
 A.shadow = (x, y, rx, ry, o = .28, c = '#1d1440') => E(x, y, rx, ry, rg([[0, c, o], [.55, c, o * .6], [1, c, 0]]));
-A.glow = (x, y, r, c, o = .8) => C(x, y, r, rg([[0, c, o], [.35, c, o * .45], [1, c, 0]]));
+A.glow = (x, y, r, c, o = .8) => A.mode === 'paper' ? C(x, y, r * .62, c, { opacity: o * .16 }) + C(x, y, r * .46, c, { opacity: o * .2 }) + C(x, y, r * .32, c, { opacity: o * .26 }) : C(x, y, r, rg([[0, c, o], [.35, c, o * .45], [1, c, 0]]));
 
 /* ---------- 眼睛、嘴巴 ---------- */
 A.eye = (x, y, rx, ry, m, look = [0, 0], col = '#3a2116') => {
@@ -66,6 +69,7 @@ A.eye = (x, y, rx, ry, m, look = [0, 0], col = '#3a2116') => {
   const lk = [look[0] * rx * .22, look[1] * ry * .2];
   if (m === 'happy') return L(`M${x - rx},${y + ry * .3}Q${x},${y - ry * .95} ${x + rx},${y + ry * .3}`, ink, rx * .46);
   if (m === 'closed') return L(`M${x - rx},${y}Q${x},${y + ry * .75} ${x + rx},${y}`, ink, rx * .4);
+  if (A.mode === 'paper') { const k = m === 'wow' ? 1.25 : 1; return `<g class="blink">${m === 'wow' ? E(x, y, rx * 1.35, ry * 1.25, '#fff') : ''}${E(x + lk[0], y + lk[1], rx * .72 * k, ry * .78 * k, ink)}${C(x + lk[0] - rx * .2, y + lk[1] - ry * .28, rx * .24, '#fff')}</g>`; }
   const R2 = m === 'wow' ? 1.18 : 1, ax = rx * R2, ay = ry * R2;
   const iris = rg([[0, mix(col, '#ffb366', .55)], [.5, col], [1, ink]], .5, .85, .75);
   let s = E(x, y, ax * 1.22, ay * 1.16, '#fff') + E(x, y + ay * .1, ax * 1.22, ay * 1.06, '#d9d3ea', { opacity: .35 });
@@ -76,7 +80,7 @@ A.eye = (x, y, rx, ry, m, look = [0, 0], col = '#3a2116') => {
 };
 A.lid = (x, y, rx, ry, c, t) => { const yy = y - ry * 1.2 + ry * 2.4 * t, d = `M${x - rx * 1.5},${y - ry * 1.5}h${rx * 3}V${yy}Q${x},${yy + ry * .3} ${x - rx * 1.5},${yy}Z`; return `<g ${clip(E(x, y, rx * 1.3, ry * 1.24, '#000'))}>${P(d, c)}</g>` + L(`M${x - rx * 1.2},${yy + ry * .04}Q${x},${yy + ry * .34} ${x + rx * 1.2},${yy + ry * .04}`, '#2a1710', rx * .22); };
 /* 毛茸茸的短線，全部併成一條路徑 */
-A.fur = (cx, cy, rx, ry, c, n, len, o = .3, sd = 7) => { const keep = seed; seed = sd; let d = ''; for (let i = 0; i < n; i++) { const a = R(6.283), q = Math.sqrt(R(.1, 1)), x = cx + Math.cos(a) * rx * q, y = cy + Math.sin(a) * ry * q, l = len * R(.6, 1.2), dx = Math.cos(a) * .55, dy = .8 + Math.sin(a) * .35; d += `M${f1(x)},${f1(y)}q${f1(dx * l * .5 + 2)},${f1(dy * l * .4)} ${f1(dx * l)},${f1(dy * l)}`; } seed = keep; return L(d, c, 2.6, { opacity: o }); };
+A.fur = (cx, cy, rx, ry, c, n, len, o = .3, sd = 7) => { if (A.mode === 'paper') return ''; const keep = seed; seed = sd; let d = ''; for (let i = 0; i < n; i++) { const a = R(6.283), q = Math.sqrt(R(.1, 1)), x = cx + Math.cos(a) * rx * q, y = cy + Math.sin(a) * ry * q, l = len * R(.6, 1.2), dx = Math.cos(a) * .55, dy = .8 + Math.sin(a) * .35; d += `M${f1(x)},${f1(y)}q${f1(dx * l * .5 + 2)},${f1(dy * l * .4)} ${f1(dx * l)},${f1(dy * l)}`; } seed = keep; return L(d, c, 2.6, { opacity: o }); };
 A.mouth = (x, y, w, m) => `<g class="mouth">${mouth(x, y, w, m)}</g>`;
 const mouth = (x, y, w, m) => {
   const ink = '#4a1f1c', li = w * .13;
@@ -175,7 +179,7 @@ A.critter = (o = {}) => {
   const furry = !['frog', 'kid', 'elephant', 'pig', 'penguin', 'duck', 'chick'].includes(K);
   if (furry && !o.hat && !o.hair && K !== 'sheep') hd.push(P(`M-26,${H - 98}Q-24,${H - 128} -40,${H - 134}Q-12,${H - 134} -6,${H - 116}Q0,${H - 138} 18,${H - 146}Q10,${H - 126} 16,${H - 114}Q28,${H - 126} 42,${H - 126}Q28,${H - 112} 28,${H - 96}Z`, lg([lt(c, .15), c])));
   const furS = furry ? A.fur(0, H - 14, 126, 88, dk(c, .4), 46, 15, .2) + A.fur(0, H - 20, 126, 88, lt(c, .6), 46, 15, .3, 31) : '';
-  hd.push(A.solid(headD, c, { inner: inn + furS, over: E(-52, H - 70, 60, 26, '#fff', { opacity: .13, transform: `rotate(-24,-52,${H - 70})` }) }));
+  hd.push(A.solid(headD, c, { inner: inn + furS, over: A.mode === 'paper' ? '' : E(-52, H - 70, 60, 26, '#fff', { opacity: .13, transform: `rotate(-24,-52,${H - 70})` }) }));
   if (k.ear === 'flop') for (const s of [-1, 1]) hd.push(g(s < 0 ? '' : 'scale(-1,1)', `<g class="ear${s < 0 ? 0 : 1}">${A.solid(`M-92,${H - 92}C-150,${H - 92} -182,${H - 20} -170,${H + 40}C-162,${H + 74} -122,${H + 70} -112,${H + 30}C-106,${H - 10} -84,${H - 40} -70,${H - 70}Z`, c2, { s: .6 })}</g>`));
   if (K === 'sheep') { let s = ''; for (const q of [[-92, -62, 36], [92, -62, 36], [-54, -96, 42], [54, -96, 42], [0, -108, 46], [-24, -70, 34], [26, -72, 34]]) s += A.ball(q[0], H + q[1], q[2], o.wool || '#fff6ea', { k: .55 }); hd.push(s); }
   if (o.hair) hd.push(o.hair);

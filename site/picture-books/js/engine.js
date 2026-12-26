@@ -30,7 +30,7 @@ class Page {
     const el = this.el = document.createElement('div'); el.className = 'page'; el.innerHTML = '<div class="cam"><canvas class="bg"></canvas><svg class="act" viewBox="0 0 1600 1000" xmlns="' + NS + '"></svg><canvas class="fg"></canvas></div>';
     this.camEl = $('.cam', el); this.svg = $('.act', el); HB.cur = this;
     const d = this.def, w = clamp(Math.round(stage.clientWidth * Math.min(2, devicePixelRatio || 1)), 640, 2000), h = Math.round(w * H / W);
-    A.seed(d.seed || 11 + this.i * 7); const bg = A.wrap(d.bg); A.seed(3); this.svg.innerHTML = A.wrap(d.act || '') ; A.seed(5); const fg = d.fg ? A.wrap(d.fg) : '';
+    A.mode = this.b.style || ''; A.seed(d.seed || 11 + this.i * 7); const bg = A.wrap(d.bg); A.seed(3); this.svg.innerHTML = A.wrap(d.act || '') ; A.seed(5); const fg = d.fg ? A.wrap(d.fg) : '';
     pagesEl.prepend(el); if (d.cam0) this.cam(d.cam0[0], d.cam0[1], d.cam0[2], 0);
     this.svg.querySelectorAll('.in').forEach((e, k) => e.style.setProperty('--d', `${-k * 1.37 - .4}s`));
     await Promise.all([HB.raster(bg, $('.bg', el), w, h), fg ? HB.raster(fg, $('.fg', el), w, h) : 0]);
