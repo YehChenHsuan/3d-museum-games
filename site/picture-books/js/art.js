@@ -192,7 +192,7 @@ A.critter = (o = {}) => {
   if (mood === 'sad') F.push(L(`M${-ex - 20},${by + 10}Q${-ex},${by - 4} ${-ex + 20},${by - 8}`, br, 8), L(`M${ex + 20},${by + 10}Q${ex},${by - 4} ${ex - 20},${by - 8}`, br, 8));
   if (mood === 'angry') F.push(L(`M${-ex - 22},${by - 8}L${-ex + 20},${by + 12}`, br, 10), L(`M${ex + 22},${by - 8}L${ex - 20},${by + 12}`, br, 10));
   if (mood === 'wow') F.push(L(`M${-ex - 16},${by - 8}Q${-ex},${by - 22} ${-ex + 16},${by - 8}`, br, 7), L(`M${ex + 16},${by - 8}Q${ex},${by - 22} ${ex - 16},${by - 8}`, br, 7));
-  const ny = H + 36, mm = o.mouth || (k.muzzle === 1 ? 'cat' : 'smile');
+  const ny = H + 36, mm = o.mouth || (mood === 'sad' ? 'sad' : k.muzzle === 1 ? 'cat' : 'smile');
   if (k.muzzle === 'snout') F.push(A.oval(0, H + 42, 44, 32, dk(c, .1), { k: .8 }), E(-15, H + 42, 7, 11, dk(c, .5)), E(15, H + 42, 7, 11, dk(c, .5)), A.mouth(0, H + 80, 42, mm));
   else if (k.muzzle === 'trunk') F.push(A.mouth(34, H + 72, 40, mm), `<g class="trunk">${A.limb(0, H + 22, 4, H + 90, o.trunk ? o.trunk[0] : -40, H + (o.trunk ? o.trunk[1] : 128), 50, c)}${[0, 1, 2].map(i => L(`M${-22 - i * 6},${H + 52 + i * 22}q22,10 42,${-2 - i * 2}`, dk(c, .3), 4, { opacity: .6 })).join('')}</g>`);
   else if (k.muzzle === 'beak') F.push(A.solid(`M-22,${H + 26}Q0,${H + 12} 22,${H + 26}Q16,${H + 58} 0,${H + 66}Q-16,${H + 58} -22,${H + 26}Z`, '#f7a03b', { s: .3 }), mm === 'open' || mm === 'yell' || mm === 'o' ? P(`M-14,${H + 60}Q0,${H + 92} 14,${H + 60}Z`, '#a8432f') : '');

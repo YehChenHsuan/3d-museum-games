@@ -4,7 +4,7 @@ import { chromium } from 'playwright';
 import { mkdirSync, writeFileSync } from 'node:fs';
 const [,, base, out, only] = process.argv; mkdirSync(out, { recursive: true });
 const rep = []; const say = s => { rep.push(s); console.log(s); }; let bad = 0; const fail = s => { bad++; say('✗ ' + s); };
-const b = await chromium.launch(); const url = base + 'picture-books/index.html';
+const b = await chromium.launch({ channel: 'chrome' }); const url = base + 'picture-books/index.html';
 const open = async (w, h, q = '', hash = '', o = {}) => { const c = await b.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: 1, ...o }); const p = await c.newPage(); p.errs = []; p.on('pageerror', e => p.errs.push(String(e))); p.on('console', m => { if (m.type() === 'error' && !/fonts\.g|ERR_|Failed to load/.test(m.text())) p.errs.push(m.text()); }); await p.goto(url + q + hash); await p.waitForFunction(() => window.HB && HB.ready, null, { timeout: 20000 }); return p; };
 const shot = (p, n) => p.screenshot({ path: `${out}/${n}.jpg`, type: 'jpeg', quality: 72 });
 const doG = async (p, g) => { const P = g.pts; if (g.k === 'tap') { await p.mouse.click(P[0][0], P[0][1]); return; } await p.mouse.move(P[0][0], P[0][1]); await p.mouse.down(); if (g.k === 'hold') await p.waitForTimeout(g.ms + 120); else for (let i = 1; i < P.length; i++) await p.mouse.move(P[i][0], P[i][1], { steps: P.length > 8 ? 2 : 9 }); await p.waitForTimeout(25); await p.mouse.up(); };

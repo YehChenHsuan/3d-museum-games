@@ -24,12 +24,11 @@ jobs:
           node-version: 22
       - name: Syntax
         run: for f in site/picture-books/js/*.js site/picture-books/js/books/*.js; do node --check "$f"; done
-      - name: Install browser
-        timeout-minutes: 8
+      - name: Install playwright (uses the Chrome already on the runner)
+        timeout-minutes: 3
         run: |
-          npm i --no-save playwright@1
-          npx playwright install --with-deps chromium
-          sudo apt-get install -y fonts-noto-cjk
+          PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm i --no-save playwright@1
+          timeout 50 sudo apt-get install -y fonts-noto-cjk || true
       - name: Play the books
         run: |
           mkdir -p root/3d-museum-games && cp -r site/picture-books root/3d-museum-games/
