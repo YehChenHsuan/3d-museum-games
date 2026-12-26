@@ -1,0 +1,2118 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<title>小廚師的美食王國</title>
+<meta name="claude:search" content="《小廚師的美食王國》是給 7 到 12 歲孩子玩的接物小遊戲。電腦、平板、手機都能玩：用方向鍵，或按住畫面上的箭頭按鈕移動小廚師，接住天空掉下來的海綿蛋糕和草莓，兩樣都接到就會自動合成草莓蛋糕。90 秒內做出 3 個就過關，踩到黑色圓洞要停 3 秒。">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+  :root {
+    --ink: #5b2f45;
+    --ink-soft: #7d4d62;
+    --cream: #fffaf1;
+    --pink: #f27a9e;
+    --pink-deep: #c23b68;
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html, body {
+    margin: 0;
+    height: 100%;
+    overflow: hidden;
+    background: #ffdfe0;
+    color: var(--ink);
+    touch-action: manipulation;          /* 連點時不會放大畫面 */
+    -webkit-tap-highlight-color: transparent;
+    font-family: "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", sans-serif;
+  }
+  #stage {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    outline: none;
+  }
+
+  /* 聲音按鈕 */
+  #mute {
+    position: fixed;
+    top: 12px;
+    right: 12px;
+    width: 52px;
+    height: 52px;
+    padding: 9px;
+    border: 3px solid #fff;
+    border-radius: 50%;
+    background: linear-gradient(#fff3f6, #ffc6d6);
+    box-shadow: 0 4px 0 #e79ab2, 0 8px 14px rgba(150, 70, 100, .25);
+    color: var(--ink);
+    cursor: pointer;
+    z-index: 3;
+  }
+  #mute svg { display: block; width: 100%; height: 100%; }
+  #mute .off { display: none; }
+  #mute[aria-pressed="true"] .on { display: none; }
+  #mute[aria-pressed="true"] .off { display: inline; }
+
+  /* 平板和手機用的箭頭按鈕。位置由程式排，見 placePad() */
+  #pad {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    -webkit-user-select: none;
+    user-select: none;
+  }
+  #pad button {
+    position: absolute;
+    padding: 0;
+    border: 4px solid #fff;
+    border-radius: 26%;
+    background: linear-gradient(#fff3f6, #ffbfd1);
+    box-shadow: 0 5px 0 #e08aa6, 0 9px 14px rgba(140, 60, 95, .28);
+    color: #8e2f55;
+    pointer-events: auto;
+    touch-action: none;
+    -webkit-touch-callout: none;
+  }
+  #pad button.down { background: linear-gradient(#ffb3c8, #f583a4); box-shadow: 0 1px 0 #e08aa6; transform: translateY(4px); }
+  #pad svg { display: block; width: 62%; height: 62%; margin: auto; pointer-events: none; }
+
+  /* 開始、過關、失敗畫面。裡面的大小都用 em，整張一起放大縮小。 */
+  .screen {
+    position: fixed;
+    inset: 0;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background: rgba(255, 226, 232, .38);
+  }
+  .panel {
+    font-size: min(calc(100vw / 50), calc(100vh / 33.5));
+    font-size: min(calc(100vw / 50), calc(100dvh / 33.5));
+    width: 46em;
+    padding: 1.3em 1.7em 1.5em;
+    text-align: center;
+    background: linear-gradient(#fffdf8, #fff3ea);
+    border: .45em solid #ffc2d3;
+    border-radius: 2.6em;
+    box-shadow:
+      inset 0 0 0 .22em #fff,
+      inset 0 -.8em 1.2em rgba(247, 170, 190, .28),
+      0 .5em 0 #eda0b8,
+      0 1.3em 2.4em rgba(140, 60, 95, .32);
+  }
+  .panel h1, .panel h2 {
+    margin: 0;
+    font-size: 3em;
+    line-height: 1.25;
+    font-weight: 900;
+    letter-spacing: .04em;
+    color: var(--pink-deep);
+    text-shadow: 0 .045em 0 #fff, 0 .09em 0 #ffc3d3;
+  }
+  .how { display: flex; gap: 1.2em; align-items: center; margin: .6em 0 .9em; }
+  .how .hero { flex: none; width: 12.5em; height: 16.5em; }
+  .how ul { flex: 1; margin: 0; padding: 0; list-style: none; display: grid; gap: .4em; }
+  .how li {
+    display: flex;
+    align-items: center;
+    gap: .7em;
+    min-height: 4em;
+    padding: .1em .8em .1em .3em;
+    text-align: left;
+    background: #fff;
+    border-radius: 1.3em;
+    box-shadow: 0 .18em 0 #f6d3da;
+  }
+  .how li canvas { flex: none; width: 8.4em; height: 3.8em; }
+  .how li span { font-size: 1.42em; line-height: 1.28; font-weight: 700; }
+  .end .hero { display: block; width: 27.9em; height: 13em; margin: .3em auto .2em; }
+  .end p { margin: .15em 0; font-size: 1.7em; line-height: 1.4; font-weight: 700; }
+  .end button { margin-top: .5em; }
+  .big {
+    font: inherit;
+    font-size: 1.95em;
+    font-weight: 900;
+    letter-spacing: .1em;
+    min-width: 8em;
+    padding: .38em 1.4em .44em;
+    color: #fff;
+    background: linear-gradient(#e0588a, #b8376a);
+    border: .12em solid #fff;
+    border-radius: 2em;
+    box-shadow: inset 0 .22em .2em rgba(255, 255, 255, .45), 0 .2em 0 #8f2450, 0 .45em .7em rgba(140, 40, 80, .35);
+    cursor: pointer;
+  }
+  .big:hover { background: linear-gradient(#e96797, #c54276); }
+  .big:active { transform: translateY(.12em); }
+  button:focus-visible { outline: 4px solid #6a3fb5; outline-offset: 4px; }
+
+  /* 視窗比較窄時，改成直的排法 */
+  @media (max-aspect-ratio: 11/10) {
+    .panel { font-size: min(calc(100vw / 28), calc(100vh / 36)); font-size: min(calc(100vw / 28), calc(100dvh / 36)); width: 26em; padding: 1.1em 1em 1.3em; border-radius: 2em; }
+    .panel h1, .panel h2 { font-size: 2.35em; }
+    .how .hero { display: none; }
+    .how li { min-height: 4.4em; }
+    .how li canvas { width: 7.4em; height: 3.35em; }
+    .how li span { font-size: 1.25em; }
+    .end .hero { width: 23em; height: 10.7em; }
+    .end p { font-size: 1.35em; }
+  }
+  .sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+</style>
+</head>
+<body>
+<canvas id="stage" tabindex="-1" role="img" aria-label="遊戲畫面：小廚師在蛋糕山下接食材"></canvas>
+<p id="say" class="sr" aria-live="polite"></p>
+
+<button id="mute" type="button" aria-pressed="false" aria-label="關掉聲音" title="聲音">
+  <svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M5 12.5h5l6.5-5.5v18L10 19.5H5z" fill="currentColor"/>
+    <g class="on"><path d="M21 12.2c2 2 2 5.6 0 7.6"/><path d="M25 8.6c4 4 4 10.8 0 14.8"/></g>
+    <g class="off"><path d="M22 12.5l7 7M29 12.5l-7 7"/></g>
+  </svg>
+</button>
+
+<div id="pad" hidden>
+  <button id="pad-up" type="button" tabindex="-1" aria-label="往上走"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6l8 12H4z" fill="currentColor" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/></svg></button>
+  <button id="pad-down" type="button" tabindex="-1" aria-label="往下走"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 18L4 6h16z" fill="currentColor" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/></svg></button>
+  <button id="pad-left" type="button" tabindex="-1" aria-label="往左走"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12l12-8v16z" fill="currentColor" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/></svg></button>
+  <button id="pad-right" type="button" tabindex="-1" aria-label="往右走"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 12L6 20V4z" fill="currentColor" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/></svg></button>
+</div>
+
+<section id="screen-start" class="screen" aria-labelledby="t-start">
+  <div class="panel">
+    <h1 id="t-start">小廚師的美食王國</h1>
+    <div class="how">
+      <canvas class="hero" data-art="hello" data-w="250" data-h="330" aria-hidden="true"></canvas>
+      <ul>
+        <li><canvas data-art="keys" data-w="210" data-h="95" aria-hidden="true"></canvas><span id="how-keys">按方向鍵，<br>上下左右走。</span><span id="how-touch" hidden>按住箭頭按鈕，<br>上下左右走。</span></li>
+        <li><canvas data-art="recipe" data-w="210" data-h="95" aria-hidden="true"></canvas><span>接住兩樣食材，<br>自動合成草莓蛋糕。</span></li>
+        <li><canvas data-art="goal" data-w="210" data-h="95" aria-hidden="true"></canvas><span>90 秒內做出 3 個，<br>就過關！</span></li>
+        <li><canvas data-art="trap" data-w="210" data-h="95" aria-hidden="true"></canvas><span>小心黑色圓洞！<br>踩到要停 3 秒。</span></li>
+      </ul>
+    </div>
+    <button id="btn-start" class="big" type="button">開始</button>
+  </div>
+</section>
+
+<section id="screen-win" class="screen end" aria-labelledby="t-win" hidden>
+  <div class="panel">
+    <h2 id="t-win">過關了！</h2>
+    <canvas class="hero" data-art="win" data-w="600" data-h="280" aria-hidden="true"></canvas>
+    <p>你做出 3 個草莓蛋糕！</p>
+    <p>你是最棒的小廚師！</p>
+    <button id="btn-win" class="big" type="button">重新玩</button>
+  </div>
+</section>
+
+<section id="screen-lose" class="screen end" aria-labelledby="t-lose" hidden>
+  <div class="panel">
+    <h2 id="t-lose">時間到！</h2>
+    <canvas class="hero" data-art="lose" data-w="600" data-h="280" aria-hidden="true"></canvas>
+    <p id="lose-count">你做出 0 個草莓蛋糕。</p>
+    <p>沒關係，再試一次，你可以的！</p>
+    <button id="btn-lose" class="big" type="button">重新玩</button>
+  </div>
+</section>
+
+<script>
+'use strict';
+
+/* ============================================================
+   1. 設定：想調整難易度，改這裡就可以
+   ============================================================ */
+const RULES = {
+  // 這三個是遊戲提示詞指定的
+  timeLimit: 90,        // 遊戲時間（秒）
+  cakesToWin: 3,        // 要做出幾個草莓蛋糕
+  freezeTime: 3,        // 踩到陷阱停幾秒
+  // 下面這些提示詞沒有寫，是做遊戲時決定的
+  trapCount: 3,         // 地上有幾個陷阱
+  chefSpeed: 270,       // 小廚師每秒走多遠
+  fallSpeed: 165,       // 食材每秒掉多遠
+  spawnEvery: 3,        // 每隔幾秒掉一個食材
+  restTime: 0.9,        // 食材落地後，多久會消失（秒）
+  spawnGap: 300         // 食材至少掉在離小廚師多遠的地方
+};
+
+// 遊戲世界的大小。畫面會自動放大或縮小。
+// 直的畫面（手機）空地比較窄，東西才不會太小。
+const SHAPE = { wide: 1200, tall: 760 };
+const WORLD = { w: SHAPE.wide, h: 690 };
+// 小廚師可以走的範圍（腳的位置）
+const FIELD = { left: 62, right: 1138, top: 436, bottom: 648 };
+// 陷阱：看起來的大小，和踩到的範圍
+const TRAP = { rx: 62, ry: 33, hitX: 50, hitY: 25 };
+const ITEM_RADIUS = 34;
+const STEP = 1 / 60;
+const FONT = '"Microsoft JhengHei","PingFang TC","Noto Sans TC",sans-serif';
+const NAMES = { sponge: '海綿蛋糕', strawberry: '草莓' };
+
+/* ============================================================
+   2. 小工具
+   ============================================================ */
+const TAU = Math.PI * 2;
+const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+const lerp = (a, b, t) => a + (b - a) * t;
+const rand = (a, b) => a + Math.random() * (b - a);
+const easeOut = t => 1 - Math.pow(1 - clamp(t, 0, 1), 3);
+const easeInOut = t => { t = clamp(t, 0, 1); return t * t * (3 - 2 * t); };
+const easeBack = t => { t = clamp(t, 0, 1) - 1; return 1 + 2.4 * t * t * t + 1.4 * t * t; };
+const $ = id => document.getElementById(id);
+
+// 固定順序的亂數，只給背景裝飾用，讓背景每次都一樣
+function makeSeeded(seed) {
+  return () => {
+    seed = (seed * 16807) % 2147483647;
+    return seed / 2147483647;
+  };
+}
+
+/* ============================================================
+   3. 遊戲狀態和規則
+   ============================================================ */
+const game = { state: 'start' };   // start、play、won、lost
+const keys = { up: false, down: false, left: false, right: false };
+const fingers = new Map();         // 每根手指正按著哪個箭頭按鈕
+
+function resetGame() {
+  game.timeLeft = RULES.timeLimit;
+  game.sponge = 0;
+  game.strawberry = 0;
+  game.cakes = 0;
+  // shown 是收集欄看到的數字，會等動畫飛到才改變
+  game.shown = { sponge: 0, strawberry: 0, cakes: 0 };
+  game.bump = { sponge: 0, strawberry: 0, cakes: 0, time: 0 };
+  game.chef = {
+    x: WORLD.w / 2, y: 560,
+    faceX: 0, faceY: 1, walk: 0, moving: false,
+    frozen: 0, trap: null, slideX: 0, slideY: 0, happy: 0, hop: 0
+  };
+  game.items = [];
+  game.traps = [];
+  game.effects = [];
+  game.bits = [];
+  game.spawnIn = 0.5;
+  game.lastKind = null;
+  game.sameInRow = 0;
+  game.endIn = 0;
+  for (let i = 0; i < RULES.trapCount; i++) {
+    const trap = { x: 0, y: 0, age: 1, closing: null };
+    placeTrap(trap);
+    game.traps.push(trap);
+  }
+}
+
+// 幫陷阱找一個新位置：離小廚師、其他陷阱和食材都要夠遠
+function placeTrap(trap) {
+  const old = { x: trap.x, y: trap.y };
+  let best = null;
+  for (let i = 0; i < 60; i++) {
+    const spot = { x: rand(135, WORLD.w - 135), y: rand(FIELD.top + 26, FIELD.bottom - 18) };
+    let room = groundGap(spot, game.chef) - 230;
+    room = Math.min(room, groundGap(spot, old) - 170);
+    for (const other of game.traps) {
+      if (other !== trap) room = Math.min(room, groundGap(spot, other) - 230);
+    }
+    for (const item of game.items) {
+      room = Math.min(room, groundGap(spot, { x: item.x, y: item.landY }) - 130);
+    }
+    if (!best || room > best.room) best = { spot, room };
+    if (room >= 0) break;
+  }
+  trap.x = best.spot.x;
+  trap.y = best.spot.y;
+}
+
+// 地面是斜斜看過去的，所以上下的距離要多算一點
+function groundGap(a, b) {
+  return Math.hypot(a.x - b.x, (a.y - b.y) * 1.6);
+}
+
+// 決定下一個掉什麼。缺的那一樣很快就會出現，同一樣最多連續掉兩個。
+function nextKind() {
+  const need = game.sponge > game.strawberry ? 'strawberry'
+    : game.strawberry > game.sponge ? 'sponge' : null;
+  if (need) {
+    if (game.lastKind !== need) return need;
+    if (game.sameInRow >= 2) return otherKind(need);
+    return Math.random() < 0.6 ? need : otherKind(need);
+  }
+  if (!game.lastKind) return Math.random() < 0.5 ? 'sponge' : 'strawberry';
+  if (game.sameInRow >= 2) return otherKind(game.lastKind);
+  return Math.random() < 0.8 ? otherKind(game.lastKind) : game.lastKind;
+}
+function otherKind(kind) { return kind === 'sponge' ? 'strawberry' : 'sponge'; }
+
+// 掉下一個食材。不會掉在頭上（要自己走過去接），也不會掉進洞裡。
+function spawnItem() {
+  const chef = game.chef;
+  let best = null;
+  for (let i = 0; i < 60; i++) {
+    const x = rand(FIELD.left + 30, FIELD.right - 30);
+    const landY = rand(FIELD.top + 24, FIELD.bottom - 6);
+    const far = Math.abs(x - chef.x);
+    let room = Math.min(far - RULES.spawnGap, RULES.spawnGap + 400 - far);
+    for (const trap of game.traps) room = Math.min(room, groundGap({ x, y: landY }, trap) - 135);
+    for (const item of game.items) room = Math.min(room, Math.abs(x - item.x) - 120);
+    if (far < 170) room -= 1000;      // 一定不會直接掉到小廚師身上
+    if (!best || room > best.room) best = { x, landY, room };
+    if (room >= 0) break;
+  }
+  const kind = nextKind();
+  game.sameInRow = kind === game.lastKind ? game.sameInRow + 1 : 1;
+  game.lastKind = kind;
+  game.items.push({
+    kind, x: best.x, landY: best.landY,
+    y: Math.max(view.top, -330) - 50,
+    age: 0, rest: 0, landed: false, spin: rand(0, TAU)
+  });
+}
+
+// 小廚師的身體有沒有碰到食材
+function touches(chef, item) {
+  const bodyX = clamp(item.x, chef.x - 42, chef.x + 42);
+  const bodyY = clamp(item.y, chef.y - 160, chef.y - 8);
+  return Math.hypot(item.x - bodyX, item.y - bodyY) < ITEM_RADIUS;
+}
+
+function catchItem(item) {
+  const kind = item.kind;
+  game[kind]++;
+  game.shown[kind]++;
+  game.bump[kind] = 1;
+  game.chef.happy = 0.7;
+  sparkle(item.x, item.y, kind === 'sponge' ? '#ffd978' : '#ff8fa8', 10);
+  playSound('catch');
+  if (game.sponge > 0 && game.strawberry > 0) {
+    combine();
+  } else {
+    game.effects.push({ type: 'fly', kind, x: item.x, y: item.y, t: 0, life: 0.55 });
+    say('接到' + NAMES[kind]);
+  }
+}
+
+// 小廚師的能力：把兩樣東西合成一樣
+function combine() {
+  game.sponge--;
+  game.strawberry--;
+  game.cakes++;
+  game.effects.push({ type: 'merge', t: 0, life: 1.55, number: game.cakes, popped: false });
+  say('合成草莓蛋糕！現在有 ' + game.cakes + ' 個');
+  if (game.cakes >= RULES.cakesToWin) {
+    game.state = 'won';
+    game.endIn = 2.3;
+    if (game.chef.trap) leaveTrap();    // 在洞裡過關，也要跳出來慶祝
+  }
+}
+
+function stepInTrap(trap) {
+  const chef = game.chef;
+  chef.slideX = chef.x - trap.x;
+  chef.slideY = chef.y - trap.y;
+  chef.x = trap.x;
+  chef.y = trap.y;
+  chef.frozen = RULES.freezeTime;
+  chef.trap = trap;
+  chef.moving = false;
+  chef.happy = 0;
+  playSound('trap');
+  say('踩到陷阱，停 3 秒');
+}
+
+function leaveTrap() {
+  const chef = game.chef;
+  const trap = chef.trap;
+  chef.frozen = 0;
+  chef.trap = null;
+  chef.hop = 0.35;
+  game.effects.push({ type: 'close', x: trap.x, y: trap.y, t: 0, life: 0.4 });
+  placeTrap(trap);
+  trap.age = 0;
+  playSound('free');
+}
+
+// 頭上要顯示的數字：3、2、1
+function countdownNumber() {
+  return game.chef.frozen > 0 ? Math.ceil(game.chef.frozen - 1e-6) : 0;
+}
+
+function moveChef(dt) {
+  const chef = game.chef;
+  if (chef.frozen > 0) {
+    const before = countdownNumber();
+    chef.frozen -= dt;
+    if (chef.frozen <= 1e-6) leaveTrap();
+    else if (countdownNumber() !== before) playSound('tick');
+    return;
+  }
+  let dx = (pressed('right') ? 1 : 0) - (pressed('left') ? 1 : 0);
+  let dy = (pressed('down') ? 1 : 0) - (pressed('up') ? 1 : 0);
+  chef.moving = dx !== 0 || dy !== 0;
+  if (!chef.moving) return;
+  const length = Math.hypot(dx, dy);
+  dx /= length;
+  dy /= length;
+  chef.x = clamp(chef.x + dx * RULES.chefSpeed * dt, FIELD.left, FIELD.right);
+  chef.y = clamp(chef.y + dy * RULES.chefSpeed * 0.8 * dt, FIELD.top, FIELD.bottom);
+  chef.faceX = Math.sign(dx);
+  chef.faceY = dx ? 1 : Math.sign(dy);
+  chef.walk += dt * 11;
+  for (const trap of game.traps) {
+    if (trap.age < 0.7) continue;     // 洞還在打開時，不算踩到
+    const nx = (chef.x - trap.x) / TRAP.hitX;
+    const ny = (chef.y - trap.y) / TRAP.hitY;
+    if (nx * nx + ny * ny < 1) {
+      stepInTrap(trap);
+      break;
+    }
+  }
+}
+
+function moveItems(dt) {
+  for (const item of game.items) {
+    item.age += dt;
+    if (item.landed) {
+      item.rest += dt;
+    } else {
+      item.y += RULES.fallSpeed * dt;
+      if (item.y >= item.landY - 26) {
+        item.y = item.landY - 26;
+        item.landed = true;
+      }
+    }
+    if (game.state === 'play' && touches(game.chef, item)) {
+      item.gone = true;
+      catchItem(item);
+    } else if (item.rest > RULES.restTime) {
+      item.gone = true;
+    }
+  }
+  game.items = game.items.filter(item => !item.gone);
+}
+
+// 每 1/60 秒算一次
+function update(dt) {
+  animateExtras(dt);
+  if (game.state === 'play') {
+    const secondBefore = Math.ceil(game.timeLeft);
+    moveChef(dt);
+    game.spawnIn -= dt;
+    if (game.spawnIn <= 0) {
+      spawnItem();
+      game.spawnIn += RULES.spawnEvery;
+    }
+    moveItems(dt);
+    if (game.state !== 'play') return;   // 剛剛過關了，時間停住
+    game.timeLeft = Math.max(0, game.timeLeft - dt);
+    const second = Math.ceil(game.timeLeft - 1e-6);
+    if (second !== secondBefore && second <= 10 && second > 0) {
+      game.bump.time = 1;
+      playSound('tick');
+    }
+    if (game.timeLeft <= 1e-6) {
+      game.timeLeft = 0;
+      game.state = 'lost';
+      game.endIn = 0.9;
+      playSound('lose');
+    }
+  } else if (game.endIn > 0) {
+    game.endIn -= dt;
+    if (game.endIn <= 0) showEnd();
+  }
+}
+
+// 只跟畫面有關的小動畫
+function animateExtras(dt) {
+  game.clock = (game.clock || 0) + dt;
+  const chef = game.chef;
+  chef.happy = Math.max(0, chef.happy - dt);
+  chef.hop = Math.max(0, chef.hop - dt);
+  const slide = Math.pow(0.0005, dt);
+  chef.slideX *= slide;
+  chef.slideY *= slide;
+  for (const name in game.bump) game.bump[name] = Math.max(0, game.bump[name] - dt * 2.4);
+  for (const trap of game.traps) trap.age += dt;
+
+  for (const fx of game.effects) {
+    fx.t += dt;
+    if (fx.type !== 'merge') continue;
+    if (!fx.popped && fx.t >= 0.6) {
+      fx.popped = true;
+      game.shown.sponge--;
+      game.shown.strawberry--;
+      const at = mergePoint();
+      sparkle(at.x, at.y, '#ffb3c6', 18);
+      playSound('combine');
+      if (fx.number >= RULES.cakesToWin) playSound('win');
+    }
+    if (fx.t >= fx.life) {
+      game.shown.cakes++;
+      game.bump.cakes = 1;
+    }
+  }
+  game.effects = game.effects.filter(fx => fx.t < fx.life);
+
+  if (game.state === 'won' && game.bits.length < 150 && Math.random() < 0.7) {
+    game.bits.push(makeBit(rand(0, WORLD.w), -30, rand(-30, 30), rand(120, 230), 3.4,
+      ['#f79ab3', '#ffd978', '#a9dcb0', '#c5a9ea', '#ffb98d'][Math.floor(rand(0, 5))], 30));
+  }
+  for (const bit of game.bits) {
+    bit.life -= dt;
+    bit.vy += bit.pull * dt;
+    bit.x += bit.vx * dt;
+    bit.y += bit.vy * dt;
+    bit.turn += bit.vturn * dt;
+  }
+  game.bits = game.bits.filter(bit => bit.life > 0);
+}
+
+function makeBit(x, y, vx, vy, life, color, pull) {
+  return { x, y, vx, vy, life, full: life, color, pull, turn: rand(0, TAU), vturn: rand(-5, 5), size: rand(5, 9) };
+}
+function sparkle(x, y, color, count) {
+  for (let i = 0; i < count; i++) {
+    const angle = rand(0, TAU);
+    const speed = rand(60, 210);
+    game.bits.push(makeBit(x, y, Math.cos(angle) * speed, Math.sin(angle) * speed - 60, rand(0.4, 0.8),
+      i % 3 ? color : '#ffffff', 320));
+  }
+}
+function mergePoint() {
+  return { x: clamp(game.chef.x, 90, WORLD.w - 90), y: game.chef.y - 232 };
+}
+
+/* ============================================================
+   4. 開始、結束和重新玩
+   ============================================================ */
+function startGame() {
+  resetGame();
+  releaseKeys();
+  game.state = 'play';
+  $('screen-start').hidden = true;
+  $('screen-win').hidden = true;
+  $('screen-lose').hidden = true;
+  $('pad').hidden = !view.touch;
+  lastTime = null;
+  openSound();
+  playSound('start');
+  $('stage').focus({ preventScroll: true });
+  say('開始！');
+}
+
+function showEnd() {
+  releaseKeys();
+  const won = game.state === 'won';
+  if (!won) $('lose-count').textContent = '你做出 ' + game.cakes + ' 個草莓蛋糕。';
+  $('pad').hidden = true;
+  $(won ? 'screen-win' : 'screen-lose').hidden = false;
+  drawPictures();
+  $(won ? 'btn-win' : 'btn-lose').focus({ preventScroll: true });
+}
+
+function say(text) { $('say').textContent = text; }
+
+/* ============================================================
+   5. 鍵盤、滑鼠和手指
+   ============================================================ */
+const KEY_NAMES = { ArrowUp: 'up', ArrowDown: 'down', ArrowLeft: 'left', ArrowRight: 'right' };
+
+function releaseKeys() {
+  keys.up = keys.down = keys.left = keys.right = false;
+  fingers.clear();
+  showPressed();
+}
+function pressed(name) {
+  if (keys[name]) return true;
+  for (const held of fingers.values()) if (held === name) return true;
+  return false;
+}
+window.addEventListener('keydown', event => {
+  if (event.altKey || event.ctrlKey || event.metaKey) { releaseKeys(); return; }
+  const name = KEY_NAMES[event.key] || KEY_NAMES[event.code];
+  if (!name) return;
+  event.preventDefault();             // 不讓網頁跟著捲動
+  keys[name] = true;
+});
+window.addEventListener('keyup', event => {
+  const name = KEY_NAMES[event.key] || KEY_NAMES[event.code];
+  if (name) keys[name] = false;
+});
+window.addEventListener('blur', releaseKeys);
+document.addEventListener('visibilitychange', () => {
+  releaseKeys();
+  lastTime = null;                    // 分頁藏起來的時間不算
+});
+
+/* 箭頭按鈕：按住就走，手指滑到旁邊的按鈕也算 */
+const WAYS = ['up', 'down', 'left', 'right'];
+function showPressed() {
+  for (const name of WAYS) $('pad-' + name).className = [...fingers.values()].includes(name) ? 'down' : '';
+}
+// 這個位置在哪個按鈕上（多算一點邊邊，比較好按）
+function buttonAt(x, y) {
+  let best = null;
+  for (const name of WAYS) {
+    const b = view.pad[name];
+    if (!b) continue;
+    const out = Math.max(Math.abs(x - b.x - b.size / 2), Math.abs(y - b.y - b.size / 2)) - b.size / 2;
+    if (out < 14 && (!best || out < best.out)) best = { name, out };
+  }
+  return best && best.name;
+}
+for (const name of WAYS) {
+  $('pad-' + name).addEventListener('pointerdown', event => {
+    event.preventDefault();
+    fingers.set(event.pointerId, name);
+    showPressed();
+  });
+  $('pad-' + name).addEventListener('contextmenu', event => event.preventDefault());
+}
+window.addEventListener('pointermove', event => {
+  if (!fingers.has(event.pointerId)) return;
+  fingers.set(event.pointerId, buttonAt(event.clientX, event.clientY));
+  showPressed();
+});
+for (const type of ['pointerup', 'pointercancel']) {
+  window.addEventListener(type, event => {
+    if (fingers.delete(event.pointerId)) showPressed();
+  });
+}
+// 電腦也可能有觸控螢幕：第一次用手指碰，就把箭頭按鈕放出來
+window.addEventListener('pointerdown', event => {
+  if (event.pointerType !== 'touch' || view.touch) return;
+  view.touch = true;
+  resize();
+});
+$('stage').addEventListener('pointerdown', () => $('stage').focus({ preventScroll: true }));
+$('btn-start').addEventListener('click', startGame);
+$('btn-win').addEventListener('click', startGame);
+$('btn-lose').addEventListener('click', startGame);
+$('mute').addEventListener('click', () => {
+  sound.muted = !sound.muted;
+  $('mute').setAttribute('aria-pressed', String(sound.muted));
+  $('mute').setAttribute('aria-label', sound.muted ? '打開聲音' : '關掉聲音');
+  if (!sound.muted) { openSound(); playSound('catch'); }
+  if (game.state === 'play') $('stage').focus({ preventScroll: true });
+});
+
+/* ============================================================
+   6. 聲音：按了按鈕才會打開，不能用聲音也能玩
+   ============================================================ */
+const sound = { box: null, muted: false };
+
+function openSound() {
+  try {
+    const Box = window.AudioContext || window.webkitAudioContext;
+    if (!sound.box && Box) sound.box = new Box();
+    if (sound.box && sound.box.state === 'suspended') {
+      const waiting = sound.box.resume();
+      if (waiting && waiting.catch) waiting.catch(() => {});
+    }
+  } catch (error) {
+    sound.box = null;
+  }
+}
+// 每個聲音由幾個音組成：[頻率, 幾秒後開始, 長度]
+const TUNES = {
+  start:   [[523, 0, .12], [659, .1, .12], [784, .2, .2]],
+  catch:   [[784, 0, .09], [1047, .07, .14]],
+  combine: [[659, 0, .1], [784, .08, .1], [988, .16, .1], [1319, .24, .25]],
+  trap:    [[330, 0, .16], [262, .14, .24]],
+  tick:    [[587, 0, .08]],
+  free:    [[523, 0, .08], [698, .08, .14]],
+  win:     [[523, .5, .16], [659, .65, .16], [784, .8, .16], [1047, .95, .5], [784, .95, .5]],
+  lose:    [[523, 0, .2], [440, .2, .2], [392, .4, .2], [523, .62, .35]]
+};
+function playSound(name) {
+  if (!sound.box || sound.muted) return;
+  try {
+    const now = sound.box.currentTime;
+    for (const [pitch, wait, length] of TUNES[name]) {
+      const tone = sound.box.createOscillator();
+      const volume = sound.box.createGain();
+      tone.type = name === 'trap' ? 'sine' : 'triangle';
+      tone.frequency.value = pitch;
+      volume.gain.setValueAtTime(0.0001, now + wait);
+      volume.gain.exponentialRampToValueAtTime(name === 'tick' ? 0.07 : 0.14, now + wait + 0.015);
+      volume.gain.exponentialRampToValueAtTime(0.0001, now + wait + length + 0.12);
+      tone.connect(volume);
+      volume.connect(sound.box.destination);
+      tone.start(now + wait);
+      tone.stop(now + wait + length + 0.15);
+    }
+  } catch (error) { /* 沒有聲音也沒關係 */ }
+}
+
+/* ============================================================
+   7. 畫圖工具：讓東西看起來圓圓的，像軟糖
+   ============================================================ */
+// 每組顏色：亮、中間、暗
+const CANDY = {
+  pink:   ['#fff0f3', '#ffc4d2', '#ee91ad'],
+  rose:   ['#ffd9e2', '#f993af', '#d65f86'],
+  mint:   ['#f5fff0', '#cdebc6', '#92c79b'],
+  lilac:  ['#faf3ff', '#dcc8f4', '#ab8fd4'],
+  butter: ['#fffbe3', '#ffe6a1', '#ebb95d'],
+  peach:  ['#fff3e8', '#ffd2b2', '#eea57e'],
+  cream:  ['#ffffff', '#fff5e8', '#e9cdb9'],
+  sky:    ['#f2fcff', '#c5e6f2', '#8dbfd6'],
+  skin:   ['#fff0de', '#ffd9b8', '#eda882'],
+  hair:   ['#c98f63', '#a0653f', '#6f4029'],
+  cloth:  ['#ffffff', '#fdf6f3', '#dcc3cf']
+};
+
+function gradient(c, kind, numbers, stops) {
+  const g = kind === 'line' ? c.createLinearGradient(...numbers) : c.createRadialGradient(...numbers);
+  for (const [at, color] of stops) g.addColorStop(at, color);
+  return g;
+}
+function oval(c, x, y, rx, ry, turn) {
+  c.beginPath();
+  c.ellipse(x, y, rx, ry, turn || 0, 0, TAU);
+}
+function roundBox(c, x, y, w, h, r) {
+  r = Math.min(r, w / 2, h / 2);
+  const k = r * 0.448;
+  c.beginPath();
+  c.moveTo(x + r, y);
+  c.lineTo(x + w - r, y);
+  c.bezierCurveTo(x + w - k, y, x + w, y + k, x + w, y + r);
+  c.lineTo(x + w, y + h - r);
+  c.bezierCurveTo(x + w, y + h - k, x + w - k, y + h, x + w - r, y + h);
+  c.lineTo(x + r, y + h);
+  c.bezierCurveTo(x + k, y + h, x, y + h - k, x, y + h - r);
+  c.lineTo(x, y + r);
+  c.bezierCurveTo(x, y + k, x + k, y, x + r, y);
+  c.closePath();
+}
+// 柔柔的影子
+function softShadow(c, x, y, rx, ry, dark) {
+  c.save();
+  c.translate(x, y);
+  c.scale(1, ry / rx);
+  c.fillStyle = gradient(c, 'round', [0, 0, 0, 0, 0, rx], [
+    [0, 'rgba(110,60,95,' + dark + ')'], [0.55, 'rgba(110,60,95,' + dark * 0.6 + ')'], [1, 'rgba(110,60,95,0)']
+  ]);
+  oval(c, 0, 0, rx, rx);
+  c.fill();
+  c.restore();
+}
+// 一顆軟糖球：左上亮、右下暗、有反光
+function ball(c, x, y, rx, ry, candy, shine) {
+  c.save();
+  c.translate(x, y);
+  c.scale(1, ry / rx);
+  c.fillStyle = gradient(c, 'round', [-rx * 0.35, -rx * 0.42, rx * 0.05, 0, 0, rx * 1.04], [
+    [0, candy[0]], [0.5, candy[1]], [0.93, candy[2]], [1, candy[1]]
+  ]);
+  oval(c, 0, 0, rx, rx);
+  c.fill();
+  if (shine !== 0) {
+    c.fillStyle = 'rgba(255,255,255,' + (shine || 0.6) + ')';
+    oval(c, -rx * 0.4, -rx * 0.52, rx * 0.2, rx * 0.11, -0.6);
+    c.fill();
+  }
+  c.restore();
+}
+
+/* ---------- 食材 ---------- */
+function berryShape(c, grow) {
+  const g = grow || 0;
+  c.beginPath();
+  c.moveTo(0, 36 + g);
+  c.bezierCurveTo(-13 - g, 34 + g, -35 - g, 8, -32 - g, -11);
+  c.bezierCurveTo(-30 - g, -27 - g, -12, -28 - g, 0, -23 - g);
+  c.bezierCurveTo(12, -28 - g, 30 + g, -27 - g, 32 + g, -11);
+  c.bezierCurveTo(35 + g, 8, 13 + g, 34 + g, 0, 36 + g);
+  c.closePath();
+}
+function drawStrawberry(c, x, y, size, outline) {
+  c.save();
+  c.translate(x, y);
+  c.scale(size, size);
+  if (outline) {
+    c.fillStyle = 'rgba(255,255,255,.95)';
+    berryShape(c, 5);
+    c.fill();
+    oval(c, 0, -27, 26, 13);
+    c.fill();
+  }
+  c.fillStyle = gradient(c, 'round', [-12, -14, 2, 2, 2, 44], [
+    [0, '#ffa3ad'], [0.32, '#fb6079'], [0.75, '#e23a5c'], [1, '#b32249']
+  ]);
+  berryShape(c);
+  c.fill();
+  // 右下的反射光
+  c.save();
+  berryShape(c);
+  c.clip();
+  c.fillStyle = gradient(c, 'round', [16, 26, 1, 16, 26, 20], [[0, 'rgba(255,170,170,.55)'], [1, 'rgba(255,170,170,0)']]);
+  oval(c, 16, 26, 20, 20);
+  c.fill();
+  c.restore();
+  // 種子
+  const seeds = [[-17, -4], [0, -9], [17, -4], [-9, 8], [9, 8], [-20, 9], [21, 9], [0, 21], [-11, 22], [11, 22]];
+  for (const [sx, sy] of seeds) {
+    c.fillStyle = 'rgba(150,20,55,.45)';
+    oval(c, sx, sy + 1.2, 2.6, 3.7);
+    c.fill();
+    c.fillStyle = '#ffe9a8';
+    oval(c, sx, sy, 2, 3.1);
+    c.fill();
+  }
+  c.fillStyle = 'rgba(255,255,255,.7)';
+  oval(c, -20, -13, 4, 7.5, 0.5);
+  c.fill();
+  // 葉子
+  for (const [lx, ly, turn, long] of [[-15, -24, -0.35, 13], [15, -24, 0.35, 13], [-7, -21, 0.7, 11], [7, -21, -0.7, 11]]) {
+    c.save();
+    c.translate(lx, ly);
+    c.rotate(turn);
+    c.fillStyle = gradient(c, 'line', [0, -7, 0, 7], [[0, '#b9e8a4'], [1, '#5fa869']]);
+    oval(c, 0, 0, long, 6);
+    c.fill();
+    c.restore();
+  }
+  ball(c, 0, -26, 8, 6, ['#d9f5c5', '#93cf88', '#5fa869']);
+  c.strokeStyle = '#6fb574';
+  c.lineWidth = 5;
+  c.lineCap = 'round';
+  c.beginPath();
+  c.moveTo(0, -28);
+  c.quadraticCurveTo(1, -35, 6, -38);
+  c.stroke();
+  c.restore();
+}
+
+function drumShape(c, w, top, bottom, ry) {
+  c.beginPath();
+  c.moveTo(-w, top);
+  c.bezierCurveTo(-w - 2, top + (bottom - top) * 0.4, -w, bottom, -w + 3, bottom + 2);
+  c.bezierCurveTo(-w * 0.6, bottom + ry * 1.25, w * 0.6, bottom + ry * 1.25, w - 3, bottom + 2);
+  c.bezierCurveTo(w, bottom, w + 2, top + (bottom - top) * 0.4, w, top);
+  c.bezierCurveTo(w, top - ry * 1.3, -w, top - ry * 1.3, -w, top);
+  c.closePath();
+}
+function drawSponge(c, x, y, size, outline) {
+  c.save();
+  c.translate(x, y);
+  c.scale(size, size);
+  if (outline) {
+    c.strokeStyle = 'rgba(255,255,255,.95)';
+    c.lineWidth = 10;
+    c.lineJoin = 'round';
+    drumShape(c, 37, -14, 20, 13);
+    c.stroke();
+  }
+  c.fillStyle = gradient(c, 'line', [-38, 0, 38, 0], [
+    [0, '#eeb04a'], [0.28, '#ffe08a'], [0.6, '#fbc95f'], [1, '#d08a35']
+  ]);
+  drumShape(c, 37, -14, 20, 13);
+  c.fill();
+  // 海綿的小洞
+  for (const [hx, hy, r] of [[-26, 8, 2.6], [-15, 17, 3.2], [-6, 7, 2.2], [5, 19, 2.6], [14, 9, 3], [25, 14, 2.4], [-20, 23, 2], [17, 23, 2], [28, 3, 1.8], [-32, 0, 1.7]]) {
+    c.fillStyle = 'rgba(176,106,30,.5)';
+    oval(c, hx, hy, r, r * 0.8);
+    c.fill();
+    c.fillStyle = 'rgba(255,245,200,.75)';
+    oval(c, hx + 0.5, hy + r * 0.8, r * 0.8, r * 0.3);
+    c.fill();
+  }
+  // 烤得金黃的上面
+  c.fillStyle = '#d9913d';
+  oval(c, 0, -13, 38, 14.5);
+  c.fill();
+  c.fillStyle = gradient(c, 'round', [-12, -20, 2, 0, -15, 40], [[0, '#fff3c0'], [0.55, '#ffd67a'], [1, '#eaa94c']]);
+  oval(c, 0, -15.5, 36, 12.5);
+  c.fill();
+  c.fillStyle = 'rgba(255,255,255,.65)';
+  oval(c, -15, -20, 10, 3, -0.12);
+  c.fill();
+  c.restore();
+}
+function creamShape(c) {
+  c.beginPath();
+  c.moveTo(-40, -14);
+  c.bezierCurveTo(-41, 4, -31, 8, -29, -2);
+  c.bezierCurveTo(-27, 14, -13, 20, -12, 4);
+  c.bezierCurveTo(-9, -2, -4, 0, -3, 5);
+  c.bezierCurveTo(-1, 21, 13, 19, 13, 4);
+  c.bezierCurveTo(16, -3, 20, -1, 21, 2);
+  c.bezierCurveTo(24, 14, 40, 6, 40, -14);
+  c.bezierCurveTo(40, -32, -40, -32, -40, -14);
+  c.closePath();
+}
+function drawCake(c, x, y, size, outline) {
+  c.save();
+  c.translate(x, y);
+  c.scale(size, size);
+  if (outline) {
+    c.strokeStyle = 'rgba(255,255,255,.95)';
+    c.lineWidth = 12;
+    c.lineJoin = 'round';
+    drumShape(c, 39, -14, 21, 13);
+    c.stroke();
+    c.save();
+    c.translate(0, -37);
+    c.scale(0.62, 0.62);
+    berryShape(c, 8);
+    c.fillStyle = 'rgba(255,255,255,.95)';
+    c.fill();
+    c.restore();
+  }
+  c.fillStyle = gradient(c, 'line', [-38, 0, 38, 0], [
+    [0, '#eeb04a'], [0.28, '#ffe39a'], [0.6, '#fbce6e'], [1, '#d3933f']
+  ]);
+  drumShape(c, 38, -14, 20, 13);
+  c.fill();
+  // 中間的草莓夾心
+  c.save();
+  drumShape(c, 38, -14, 20, 13);
+  c.clip();
+  c.strokeStyle = '#f58fa9';
+  c.lineWidth = 6;
+  c.beginPath();
+  c.moveTo(-42, 11);
+  c.quadraticCurveTo(0, 28, 42, 11);
+  c.stroke();
+  c.restore();
+  // 鮮奶油
+  c.save();
+  c.translate(0, 3);
+  c.fillStyle = 'rgba(160,80,60,.25)';
+  creamShape(c);
+  c.fill();
+  c.restore();
+  c.fillStyle = gradient(c, 'line', [-40, -26, 34, 18], [[0, '#ffffff'], [0.5, '#fff3f5'], [1, '#f6bccb']]);
+  creamShape(c);
+  c.fill();
+  c.fillStyle = 'rgba(255,255,255,.9)';
+  oval(c, 0, -18, 32, 8);
+  c.fill();
+  for (const [bx, by] of [[-25, -19], [25, -19], [-14, -13], [14, -13]]) ball(c, bx, by, 8, 7, CANDY.pink);
+  c.restore();
+  drawStrawberry(c, x, y - 37 * size, size * 0.62);
+}
+function drawItem(c, kind, x, y, size, outline) {
+  if (kind === 'sponge') drawSponge(c, x, y, size, outline);
+  else if (kind === 'strawberry') drawStrawberry(c, x, y, size, outline);
+  else drawCake(c, x, y, size, outline);
+}
+
+/* ---------- 陷阱：顏色很深的圓洞 ---------- */
+function drawTrap(c, x, y, size) {
+  if (size <= 0) return;
+  c.save();
+  c.translate(x, y);
+  c.scale(size, size);
+  softShadow(c, 0, 5, 84, 46, 0.38);
+  // 巧克力色的洞口
+  c.fillStyle = gradient(c, 'line', [-60, -34, 50, 38], [[0, '#8f6076'], [0.5, '#5d3850'], [1, '#3d2238']]);
+  oval(c, 0, 0, TRAP.rx + 6, TRAP.ry + 6);
+  c.fill();
+  c.fillStyle = gradient(c, 'line', [0, -TRAP.ry, 0, TRAP.ry], [[0, '#0d0610'], [0.6, '#1c0f20'], [1, '#3a2340']]);
+  oval(c, 0, 1, TRAP.rx - 4, TRAP.ry - 4);
+  c.fill();
+  c.strokeStyle = 'rgba(255,215,230,.55)';
+  c.lineWidth = 3;
+  c.lineCap = 'round';
+  c.beginPath();
+  c.ellipse(0, 0, TRAP.rx + 2, TRAP.ry + 2, 0, Math.PI * 1.08, Math.PI * 1.42);
+  c.stroke();
+  c.restore();
+}
+
+/* ---------- 小廚師 ---------- */
+// pose：faceX、faceY 看的方向；step 走路；mood 是 smile、happy、oops
+function drawChef(c, x, y, size, pose) {
+  const fx = pose.faceX || 0;
+  const back = pose.faceY < 0 && !fx;
+  const step = pose.step || 0;
+  const swing = Math.sin(step);
+  const bob = pose.moving ? Math.abs(Math.cos(step)) * 4 : Math.sin(pose.breath || 0) * 1.2;
+  const mood = pose.mood || 'smile';
+
+  c.save();
+  c.translate(x, y);
+  c.scale(size, size);
+
+  // 腿和鞋子
+  for (const side of [-1, 1]) {
+    const lift = pose.moving ? Math.max(0, swing * side) * 8 : 0;
+    const reach = pose.moving ? swing * side * 8 * fx : 0;
+    c.strokeStyle = gradient(c, 'line', [0, -36, 0, -6], [[0, '#b59be0'], [1, '#d5c1f3']]);
+    c.lineWidth = 18;
+    c.lineCap = 'round';
+    c.beginPath();
+    c.moveTo(side * 13, -34 - bob);
+    c.lineTo(side * 14 + reach, -14 - lift);
+    c.stroke();
+    ball(c, side * 15 + reach + fx * 4, -7 - lift, 16, 9.5, ['#ffc7a8', '#dd8a70', '#a9574f']);
+  }
+  c.translate(0, -bob);
+
+  const arm = side => {
+    const wave = pose.arms === 'up' ? 1 : 0;
+    const handX = side * (wave ? 63 : 43) + (pose.moving && !wave ? swing * side * 5 : 0);
+    const handY = wave ? -106 - Math.sin((pose.breath || 0) * 2 + side) * 4
+      : -42 - (pose.moving ? swing * side * 7 : 0);
+    for (const [wide, color] of [[21, '#dcbfcd'], [17, '#fffafa']]) {
+      c.strokeStyle = color;
+      c.lineWidth = wide;
+      c.lineCap = 'round';
+      c.beginPath();
+      c.moveTo(side * 25, -66);
+      c.quadraticCurveTo(side * (wave ? 58 : 41), wave ? -66 : -64, handX - (wave ? side * 2 : 0), handY + (wave ? 9 : -5));
+      c.stroke();
+    }
+    ball(c, handX, handY, 10, 9.5, CANDY.skin, 0.4);
+  };
+  arm(-1);
+  arm(1);
+
+  // 白色廚師服
+  c.fillStyle = gradient(c, 'round', [-14, -66, 4, 0, -50, 48], [[0, '#ffffff'], [0.55, '#fff7f5'], [1, '#dfc2ce']]);
+  c.beginPath();
+  c.moveTo(-26, -76);
+  c.bezierCurveTo(-42, -60, -42, -30, -31, -23);
+  c.bezierCurveTo(-16, -17, 16, -17, 31, -23);
+  c.bezierCurveTo(42, -30, 42, -60, 26, -76);
+  c.closePath();
+  c.fill();
+  if (!back) {
+    // 薄荷色圍裙
+    c.fillStyle = gradient(c, 'line', [-20, -46, 22, -18], [[0, '#dcf5d6'], [0.5, '#b7e0b5'], [1, '#8cc497']]);
+    c.beginPath();
+    c.moveTo(-27 + fx * 5, -47);
+    c.quadraticCurveTo(fx * 5, -42, 27 + fx * 5, -47);
+    c.quadraticCurveTo(33 + fx * 3, -30, 25 + fx * 5, -20);
+    c.quadraticCurveTo(fx * 5, -13, -25 + fx * 5, -20);
+    c.quadraticCurveTo(-33 + fx * 3, -30, -27 + fx * 5, -47);
+    c.closePath();
+    c.fill();
+    ball(c, -8 + fx * 7, -54, 3.4, 3.4, CANDY.rose, 0);
+    ball(c, 8 + fx * 7, -54, 3.4, 3.4, CANDY.rose, 0);
+    // 圍裙口袋上的小愛心
+    c.fillStyle = '#f7839f';
+    c.beginPath();
+    c.moveTo(fx * 7, -25);
+    c.bezierCurveTo(-11 + fx * 7, -33, -6 + fx * 7, -41, fx * 7, -35);
+    c.bezierCurveTo(6 + fx * 7, -41, 11 + fx * 7, -33, fx * 7, -25);
+    c.closePath();
+    c.fill();
+  } else {
+    // 背後的蝴蝶結
+    ball(c, -10, -44, 11, 7, CANDY.mint);
+    ball(c, 10, -44, 11, 7, CANDY.mint);
+    ball(c, 0, -44, 5, 5, CANDY.mint, 0);
+  }
+  // 粉紅領巾
+  ball(c, 0, -72, 25, 8.5, CANDY.rose, 0);
+  if (!back) {
+    ball(c, -8 + fx * 9, -65, 8, 6, CANDY.rose, 0);
+    ball(c, 8 + fx * 9, -65, 8, 6, CANDY.rose, 0);
+    ball(c, fx * 9, -69, 5.5, 5, CANDY.rose);
+  }
+
+  // 頭
+  const headY = -104;
+  if (back) {
+    ball(c, 0, headY, 40, 35, CANDY.hair, 0.2);
+    for (const hx of [-28, -10, 10, 28]) ball(c, hx, headY + 25 - Math.abs(hx) * 0.2, 12, 10, CANDY.hair, 0.15);
+  } else {
+    ball(c, -35 - fx * 3, headY - 3, 13, 17, CANDY.hair, 0);
+    ball(c, 35 - fx * 3, headY - 3, 13, 17, CANDY.hair, 0);
+    ball(c, -37 + fx * 3, headY + 8, 8, 9, CANDY.skin, 0);
+    ball(c, 37 + fx * 3, headY + 8, 8, 9, CANDY.skin, 0);
+    ball(c, 0, headY, 39, 34, CANDY.skin, 0);
+    // 前面捲捲的頭髮
+    for (const [hx, hy, r] of [[-26, -19, 13], [-8, -23, 14], [11, -23, 14], [27, -19, 12]]) {
+      ball(c, hx + fx * 3, headY + hy, r, r * 0.8, CANDY.hair, 0.25);
+    }
+    const mx = fx * 11;
+    const my = headY + 3;
+    // 紅紅的臉頰
+    for (const side of [-1, 1]) {
+      const cx = side * 24 + mx * 0.8;
+      c.fillStyle = gradient(c, 'round', [cx, my + 10, 0, cx, my + 10, 11], [[0, 'rgba(250,120,135,.75)'], [1, 'rgba(250,120,135,0)']]);
+      oval(c, cx, my + 10, 11, 8);
+      c.fill();
+    }
+    // 眼睛
+    for (const side of [-1, 1]) {
+      const ex = side * 14 + mx;
+      if (mood === 'happy') {
+        c.strokeStyle = '#4b2a2f';
+        c.lineWidth = 4;
+        c.lineCap = 'round';
+        c.beginPath();
+        c.arc(ex, my + 3, 7, Math.PI * 1.12, Math.PI * 1.88);
+        c.stroke();
+      } else {
+        const tall = pose.blink ? 1.2 : mood === 'oops' ? 9.5 : 8.6;
+        c.fillStyle = '#4b2a2f';
+        oval(c, ex, my, mood === 'oops' ? 7 : 6.2, tall);
+        c.fill();
+        if (!pose.blink) {
+          c.fillStyle = 'rgba(170,100,90,.8)';
+          oval(c, ex, my + 4.4, 3.6, 2.8);
+          c.fill();
+          c.fillStyle = '#ffffff';
+          oval(c, ex - 2, my - 3.4, 2.6, 3);
+          c.fill();
+          oval(c, ex + 2.4, my + 2.2, 1.1, 1.2);
+          c.fill();
+        }
+      }
+      // 眉毛
+      c.strokeStyle = '#8a5436';
+      c.lineWidth = 2.8;
+      c.lineCap = 'round';
+      const tilt = mood === 'oops' ? -4 : -1.5;
+      c.beginPath();
+      c.moveTo(ex - side * 5, my - 13 + tilt);
+      c.quadraticCurveTo(ex + side, my - 17.5, ex + side * 7, my - 11.5);
+      c.stroke();
+    }
+    ball(c, mx * 1.35, my + 8, 5, 4.2, ['#ffe4cf', '#ffbf9c', '#e8936f'], 0.7);
+    // 嘴巴
+    if (mood === 'oops') {
+      c.fillStyle = '#9b3b4c';
+      oval(c, mx * 1.1, my + 20, 5, 5.5);
+      c.fill();
+      // 一滴汗
+      c.fillStyle = gradient(c, 'line', [0, headY - 16, 0, headY + 4], [[0, '#e5f8ff'], [1, '#86cbe8']]);
+      c.beginPath();
+      c.moveTo(43, headY - 20);
+      c.bezierCurveTo(52, headY - 6, 49, headY + 2, 43, headY + 2);
+      c.bezierCurveTo(37, headY + 2, 34, headY - 6, 43, headY - 20);
+      c.closePath();
+      c.fill();
+    } else {
+      const wide = mood === 'happy' ? 12 : 9;
+      const deep = mood === 'happy' ? 15 : 10;
+      c.fillStyle = '#9b3b4c';
+      c.beginPath();
+      c.moveTo(mx - wide, my + 15);
+      c.quadraticCurveTo(mx, my + 18, mx + wide, my + 15);
+      c.bezierCurveTo(mx + wide - 2, my + 15 + deep, mx - wide + 2, my + 15 + deep, mx - wide, my + 15);
+      c.closePath();
+      c.fill();
+      c.save();
+      c.clip();
+      c.fillStyle = '#ff9aa8';
+      oval(c, mx, my + 15 + deep * 0.75, wide * 0.7, deep * 0.4);
+      c.fill();
+      c.restore();
+    }
+  }
+
+  // 高高的廚師帽
+  c.save();
+  c.translate(fx * 2, headY - 26);
+  c.rotate(fx * -0.05 + (pose.moving ? swing * 0.03 : 0) + 0.03);
+  ball(c, -25, -23, 21, 19, CANDY.cloth, 0);
+  ball(c, 26, -22, 20, 18, CANDY.cloth, 0);
+  ball(c, 1, -33, 27, 23, CANDY.cloth, 0.95);
+  c.fillStyle = gradient(c, 'line', [-30, 0, 30, 0], [[0, '#f3e4ea'], [0.35, '#ffffff'], [1, '#dcc3cf']]);
+  roundBox(c, -30, -20, 60, 22, 7);
+  c.fill();
+  c.strokeStyle = 'rgba(200,160,180,.55)';
+  c.lineWidth = 2;
+  for (const px of [-15, 0, 15]) {
+    c.beginPath();
+    c.moveTo(px, -21);
+    c.quadraticCurveTo(px * 1.15, -29, px * 1.35, -34);
+    c.stroke();
+  }
+  c.fillStyle = gradient(c, 'line', [-32, 0, 32, 0], [[0, '#f28dab'], [0.35, '#ffc0d0'], [1, '#d9688e']]);
+  roundBox(c, -32, -5, 64, 11, 5.5);
+  c.fill();
+  c.restore();
+  c.restore();
+}
+
+/* ============================================================
+   8. 背景：蛋糕山、果汁河和空地
+   ============================================================ */
+// 一層蛋糕，上面有滴下來的糖霜
+function cakeLayer(c, w, top, h, candy, icing, dice) {
+  const half = w / 2;
+  const ry = w * 0.1;
+  c.fillStyle = gradient(c, 'line', [-half, 0, half, 0], [
+    [0, candy[2]], [0.16, candy[1]], [0.36, candy[0]], [0.68, candy[1]], [1, candy[2]]
+  ]);
+  c.beginPath();
+  c.moveTo(-half, top);
+  c.bezierCurveTo(-half - 6, top + h * 0.5, -half - 2, top + h, -half + 8, top + h + 2);
+  c.bezierCurveTo(-half * 0.55, top + h + ry * 1.3, half * 0.55, top + h + ry * 1.3, half - 8, top + h + 2);
+  c.bezierCurveTo(half + 2, top + h, half + 6, top + h * 0.5, half, top);
+  c.closePath();
+  c.fill();
+  // 中間的奶油夾心
+  c.save();
+  c.clip();
+  c.strokeStyle = 'rgba(255,255,255,.75)';
+  c.lineWidth = Math.max(5, h * 0.12);
+  c.beginPath();
+  c.moveTo(-half - 6, top + h * 0.6);
+  c.quadraticCurveTo(0, top + h * 0.6 + ry * 2, half + 6, top + h * 0.6);
+  c.stroke();
+  c.restore();
+  // 糖霜
+  const count = Math.max(4, Math.round(w / 42));
+  const drips = [];
+  for (let i = 0; i < count; i++) drips.push(h * (0.12 + dice() * 0.42));
+  const edge = x => top + ry * Math.sqrt(Math.max(0, 1 - (x / (half + 5)) ** 2));
+  const icingShape = () => {
+    const wide = w + 10;
+    c.beginPath();
+    c.moveTo(-half - 5, top);
+    for (let i = 0; i < count; i++) {
+      const a = -half - 5 + wide * (i / count);
+      const m = a + (wide / count) * 0.72;
+      const b = a + wide / count;
+      const long = drips[i];
+      c.bezierCurveTo(a + 1, edge(a) + long * 1.35 + 8, m - 1, edge(m) + long * 1.35 + 8, m, edge(m) + 4);
+      if (i < count - 1) c.bezierCurveTo(m + 1, edge(m) - 3, b - 1, edge(b) - 3, b, edge(b) + 4);
+      else c.quadraticCurveTo(b, edge(m), half + 5, top);
+    }
+    c.ellipse(0, top, half + 5, ry, 0, 0, Math.PI, true);
+    c.closePath();
+  };
+  c.save();
+  c.translate(3, 6);
+  c.fillStyle = 'rgba(150,70,100,.18)';
+  icingShape();
+  c.fill();
+  c.restore();
+  c.fillStyle = gradient(c, 'line', [-half, top - ry, half, top + h * 0.5], [[0, icing[0]], [0.45, icing[0]], [0.75, icing[1]], [1, icing[2]]]);
+  icingShape();
+  c.fill();
+  c.fillStyle = 'rgba(255,255,255,.55)';
+  oval(c, -half * 0.35, top - ry * 0.3, half * 0.35, ry * 0.3, -0.05);
+  c.fill();
+}
+
+function cakeMountain(c, x, base, layers, seed) {
+  const dice = makeSeeded(seed);
+  c.save();
+  c.translate(x, 0);
+  let bottom = base;
+  for (const layer of layers) {
+    const top = bottom - layer.h;
+    softShadow(c, 0, bottom + layer.w * 0.03, layer.w * 0.62, layer.w * 0.12, 0.22);
+    cakeLayer(c, layer.w, top, layer.h, CANDY[layer.cake], CANDY[layer.icing], dice);
+    // 糖珠
+    const beads = Math.round(layer.w / 36);
+    for (let i = 0; i <= beads; i++) {
+      const bx = lerp(-layer.w / 2 + 8, layer.w / 2 - 8, i / beads);
+      const by = bottom + layer.w * 0.1 * Math.sqrt(Math.max(0, 1 - (bx / (layer.w / 2)) ** 2)) - 1;
+      ball(c, bx, by, 7, 6.4, CANDY[layer.icing], 0.5);
+    }
+    bottom = top;
+  }
+  // 山頂的鮮奶油
+  ball(c, 0, bottom - 6, 25, 15, CANDY.cream);
+  ball(c, 0, bottom - 20, 16, 12, CANDY.cream);
+  ball(c, 0, bottom - 32, 9, 9, CANDY.cream);
+  c.restore();
+}
+
+function cottonTree(c, x, y, size, candy) {
+  c.save();
+  c.translate(x, y);
+  c.scale(size, size);
+  softShadow(c, 0, 2, 46, 12, 0.25);
+  c.fillStyle = gradient(c, 'line', [-7, 0, 7, 0], [[0, '#f3cdb0'], [0.4, '#fff3e2'], [1, '#d9a685']]);
+  roundBox(c, -7, -62, 14, 64, 6);
+  c.fill();
+  for (const [px, py, r] of [[-30, -72, 25], [30, -74, 26], [0, -66, 26], [-19, -100, 27], [20, -102, 26], [0, -122, 23], [2, -88, 27]]) {
+    ball(c, px, py, r, r * 0.92, candy, 0.3);
+  }
+  c.restore();
+}
+function lollipop(c, x, y, size, candy) {
+  c.save();
+  c.translate(x, y);
+  c.scale(size, size);
+  softShadow(c, 0, 1, 22, 6, 0.28);
+  c.fillStyle = gradient(c, 'line', [-4, 0, 4, 0], [[0, '#f0d3d9'], [0.4, '#ffffff'], [1, '#d6adb9']]);
+  roundBox(c, -4, -72, 8, 73, 4);
+  c.fill();
+  ball(c, 0, -90, 29, 29, candy, 0);
+  c.strokeStyle = 'rgba(255,255,255,.8)';
+  c.lineWidth = 5.5;
+  c.lineCap = 'round';
+  c.beginPath();
+  for (let i = 0; i <= 44; i++) {
+    const a = i * 0.29;
+    const r = 1 + i * 0.52;
+    if (i) c.lineTo(Math.cos(a) * r, -90 + Math.sin(a) * r);
+    else c.moveTo(Math.cos(a) * r, -90 + Math.sin(a) * r);
+  }
+  c.stroke();
+  c.fillStyle = 'rgba(255,255,255,.65)';
+  oval(c, -13, -107, 8, 4, -0.6);
+  c.fill();
+  c.restore();
+}
+function macaron(c, x, y, size, candy) {
+  c.save();
+  c.translate(x, y);
+  c.scale(size, size);
+  softShadow(c, 0, 3, 52, 13, 0.32);
+  const shell = (py, up) => {
+    c.fillStyle = gradient(c, 'round', [-14, py - 16, 3, 0, py, 46], [[0, candy[0]], [0.5, candy[1]], [1, candy[2]]]);
+    c.beginPath();
+    c.moveTo(-40, py);
+    c.bezierCurveTo(-41, py - 24 * up, -22, py - 30 * up, 0, py - 30 * up);
+    c.bezierCurveTo(22, py - 30 * up, 41, py - 24 * up, 40, py);
+    c.bezierCurveTo(38, py + 6 * up, -38, py + 6 * up, -40, py);
+    c.closePath();
+    c.fill();
+    for (let i = 0; i < 10; i++) ball(c, -36 + i * 8, py + 1 * up, 5.2, 4.2, candy, 0);
+  };
+  shell(-17, -0.62);
+  ball(c, 0, -23, 38, 7, CANDY.cream, 0);
+  shell(-29, 1);
+  c.fillStyle = 'rgba(255,255,255,.6)';
+  oval(c, -17, -49, 10, 4, -0.35);
+  c.fill();
+  c.restore();
+}
+function gumdrop(c, x, y, size, candy) {
+  c.save();
+  c.translate(x, y);
+  c.scale(size, size);
+  softShadow(c, 0, 1, 34, 9, 0.3);
+  c.fillStyle = gradient(c, 'round', [-8, -30, 3, 0, -16, 38], [[0, candy[0]], [0.5, candy[1]], [1, candy[2]]]);
+  c.beginPath();
+  c.moveTo(-26, -5);
+  c.bezierCurveTo(-24, -30, -16, -46, 0, -46);
+  c.bezierCurveTo(16, -46, 24, -30, 26, -5);
+  c.bezierCurveTo(22, 5, -22, 5, -26, -5);
+  c.closePath();
+  c.fill();
+  c.fillStyle = 'rgba(255,255,255,.75)';
+  for (const [px, py] of [[-12, -14], [2, -8], [14, -18], [6, -28], [-3, -20], [16, -6], [-18, -5]]) {
+    oval(c, px, py, 1.7, 1.7);
+    c.fill();
+  }
+  oval(c, -8, -35, 5.5, 3, -0.6);
+  c.fill();
+  c.restore();
+}
+function cloud(c, x, y, size) {
+  c.save();
+  c.translate(x, y);
+  c.scale(size, size);
+  const candy = ['#ffffff', '#fff3f4', '#f8cfd9'];
+  for (const [px, py, r] of [[-52, 8, 24], [50, 9, 25], [-24, -8, 32], [22, -10, 34], [0, 8, 32]]) ball(c, px, py, r, r * 0.85, candy, 0);
+  c.restore();
+}
+function orangeSlice(c, x, y, size) {
+  c.save();
+  c.translate(x, y);
+  c.scale(size, size * 0.42);
+  c.fillStyle = '#ef8a3c';
+  oval(c, 0, 6, 26, 26);
+  c.fill();
+  c.fillStyle = '#ffb45e';
+  oval(c, 0, 0, 26, 26);
+  c.fill();
+  c.fillStyle = '#fff3d6';
+  oval(c, 0, 0, 22, 22);
+  c.fill();
+  c.fillStyle = '#ffb45e';
+  for (let i = 0; i < 8; i++) {
+    const a = i * TAU / 8;
+    c.beginPath();
+    c.moveTo(Math.cos(a + 0.39) * 4, Math.sin(a + 0.39) * 4);
+    c.arc(0, 0, 19, a + 0.09, a + TAU / 8 - 0.09);
+    c.closePath();
+    c.fill();
+  }
+  c.restore();
+}
+
+// 把不會動的背景畫好一次，之後直接貼上去
+function drawBackground(c, area) {
+  const { left, top, right, bottom } = area;
+  const wide = right - left;
+  // 天空
+  c.fillStyle = gradient(c, 'line', [0, Math.min(top, -30), 0, 360], [[0, '#ffd3de'], [0.45, '#ffe3da'], [1, '#fff3d9']]);
+  c.fillRect(left, top, wide, bottom - top);
+  c.fillStyle = gradient(c, 'round', [600, 250, 20, 600, 250, 620], [[0, 'rgba(255,250,220,.95)'], [1, 'rgba(255,250,220,0)']]);
+  c.fillRect(left, top, wide, bottom - top);
+  for (const [x, y, s] of [[130, 60, 0.95], [420, 128, 0.7], [800, 120, 0.72], [1085, 58, 1], [-130, 120, 0.9], [1340, 130, 0.9],
+    [300, -150, 1.2], [900, -210, 1.3], [560, -390, 1.4], [150, -560, 1.2], [1000, -620, 1.3]]) {
+    if (y > top - 60) cloud(c, x, y, s);
+  }
+
+  // 遠遠的小山丘
+  for (const [x, r, candy] of [[-60, 210, CANDY.lilac], [205, 170, CANDY.mint], [470, 190, CANDY.pink], [745, 170, CANDY.lilac], [985, 180, CANDY.mint], [1260, 220, CANDY.pink], [-330, 200, CANDY.pink], [1530, 200, CANDY.lilac]]) {
+    ball(c, x, 372, r, r * 0.62, candy, 0);
+  }
+  c.fillStyle = 'rgba(255,240,228,.42)';
+  c.fillRect(left, 200, wide, 200);
+
+  // 蛋糕山
+  cakeMountain(c, 1015, 340, [
+    { w: 270, h: 62, cake: 'butter', icing: 'lilac' }, { w: 196, h: 56, cake: 'peach', icing: 'cream' }, { w: 122, h: 48, cake: 'lilac', icing: 'pink' }
+  ], 77);
+  cakeMountain(c, 178, 340, [
+    { w: 250, h: 58, cake: 'peach', icing: 'mint' }, { w: 176, h: 52, cake: 'butter', icing: 'pink' }, { w: 108, h: 44, cake: 'pink', icing: 'cream' }
+  ], 41);
+  cakeMountain(c, 560, 346, [
+    { w: 380, h: 66, cake: 'butter', icing: 'pink' }, { w: 286, h: 58, cake: 'pink', icing: 'cream' }, { w: 190, h: 50, cake: 'butter', icing: 'rose' }, { w: 108, h: 40, cake: 'lilac', icing: 'cream' }
+  ], 19);
+
+  // 山邊的棉花糖樹和棒棒糖
+  for (const [x, y, s, candy] of [[338, 350, 0.72, CANDY.pink], [392, 352, 0.52, CANDY.lilac], [756, 345, 0.55, CANDY.lilac], [22, 350, 0.7, CANDY.lilac], [1186, 350, 0.75, CANDY.pink], [-90, 352, 0.85, CANDY.pink], [1290, 352, 0.85, CANDY.lilac], [-230, 352, 0.8, CANDY.lilac], [1430, 352, 0.8, CANDY.pink]]) {
+    cottonTree(c, x, y, s, candy);
+  }
+  // 讓遠方淡一點，掉下來的食材才清楚
+  c.fillStyle = gradient(c, 'line', [0, 60, 0, 360], [[0, 'rgba(255,240,234,.30)'], [1, 'rgba(255,240,226,.36)']]);
+  c.fillRect(left, top, wide, 360 - top);
+  lollipop(c, 300, 352, 0.62, CANDY.butter);
+  lollipop(c, 700, 352, 0.6, CANDY.mint);
+
+  // 果汁河：從山谷流下來，再流過空地前面
+  const waveTop = x => 346 + Math.sin(x / 95) * 5;
+  const juice = gradient(c, 'line', [0, 262, 0, 408], [[0, '#ffe3a8'], [0.5, '#ffcf80'], [0.75, '#ffb95f'], [1, '#ff9f4c']]);
+  const stream = grow => {
+    c.beginPath();
+    c.moveTo(792 - grow, 262);
+    c.bezierCurveTo(770 - grow, 284, 828 - grow, 296, 806 - grow, 318);
+    c.bezierCurveTo(792 - grow, 336, 742 - grow, 340, 706 - grow, 362);
+    c.lineTo(930 + grow, 362);
+    c.bezierCurveTo(884 + grow, 342, 862 + grow, 332, 860 + grow, 314);
+    c.bezierCurveTo(860 + grow, 292, 806 + grow, 286, 812 + grow, 262);
+    c.closePath();
+  };
+  c.fillStyle = '#fffaf0';
+  stream(7);
+  c.fill();
+  c.fillStyle = juice;
+  stream(0);
+  c.fill();
+  const bank = drop => {
+    c.beginPath();
+    c.moveTo(left - 5, 430);
+    for (let x = left - 5; x <= right + 25; x += 10) {
+      const mouth = Math.abs(x - 818) < 108 ? 30 : 0;      // 小溪流進來的地方沒有白邊
+      c.lineTo(x, waveTop(x) + drop + (drop < 0 ? mouth : 0));
+    }
+    c.lineTo(right + 25, 430);
+    c.closePath();
+  };
+  c.fillStyle = '#fffaf0';
+  bank(-6);
+  c.fill();
+  c.fillStyle = juice;
+  bank(0);
+  c.fill();
+  // 果汁的波紋：長長、柔柔的亮帶
+  const dice = makeSeeded(5);
+  c.lineCap = 'round';
+  for (const [y, wide, color] of [[362, 7, 'rgba(255,238,185,.55)'], [376, 9, 'rgba(255,226,150,.5)'], [391, 7, 'rgba(255,214,130,.45)']]) {
+    c.strokeStyle = color;
+    c.lineWidth = wide;
+    for (let x = -430 + dice() * 60; x < 1640; x += 210 + dice() * 90) {
+      const long = 110 + dice() * 70;
+      c.beginPath();
+      c.moveTo(x, y);
+      c.bezierCurveTo(x + long * 0.3, y - 9, x + long * 0.6, y + 9, x + long, y - 1);
+      c.stroke();
+    }
+  }
+  c.strokeStyle = 'rgba(255,246,214,.85)';
+  c.lineWidth = 4;
+  c.beginPath();
+  c.moveTo(803, 270);
+  c.bezierCurveTo(796, 290, 846, 298, 832, 320);
+  c.bezierCurveTo(824, 334, 806, 340, 796, 350);
+  c.stroke();
+  // 泡泡
+  for (let i = 0; i < 40; i++) {
+    const r = 2 + dice() * 3.5;
+    const x = lerp(-420, 1620, dice());
+    const y = lerp(360, 394, dice());
+    c.fillStyle = 'rgba(255,250,225,.55)';
+    oval(c, x, y, r, r * 0.75);
+    c.fill();
+    c.fillStyle = 'rgba(255,255,255,.95)';
+    oval(c, x - r * 0.3, y - r * 0.3, r * 0.35, r * 0.28);
+    c.fill();
+  }
+  orangeSlice(c, 262, 373, 0.85);
+  orangeSlice(c, 900, 376, 0.95);
+  orangeSlice(c, 655, 371, 0.7);
+
+  // 空地：薄荷奶油做的草地
+  const shore = x => 398 + Math.sin(x / 130 + 1) * 6 + Math.sin(x / 47) * 2.5;
+  const land = drop => {
+    c.beginPath();
+    c.moveTo(left - 5, bottom + 5);
+    for (let x = left - 5; x <= right + 25; x += 14) c.lineTo(x, shore(x) + drop);
+    c.lineTo(right + 25, bottom + 5);
+    c.closePath();
+  };
+  c.fillStyle = 'rgba(200,100,50,.35)';
+  land(-7);
+  c.fill();
+  c.fillStyle = '#fffdf2';
+  land(0);
+  c.fill();
+  c.fillStyle = gradient(c, 'line', [0, 400, 0, 690], [[0, '#e9f8de'], [0.35, '#d8f0cf'], [1, '#bfe2bd']]);
+  land(11);
+  c.fill();
+  // 軟軟的起伏
+  for (const [x, y, rx, ry, a] of [[250, 470, 260, 34, 0.5], [820, 455, 320, 30, 0.5], [560, 590, 360, 44, 0.38], [1050, 600, 230, 40, 0.4], [90, 630, 210, 36, 0.35]]) {
+    c.save();
+    c.translate(x, y);
+    c.scale(1, ry / rx);
+    c.fillStyle = gradient(c, 'round', [0, 0, 0, 0, 0, rx], [[0, 'rgba(255,255,240,' + a + ')'], [1, 'rgba(255,255,240,0)']]);
+    oval(c, 0, 0, rx, rx);
+    c.fill();
+    c.restore();
+  }
+  // 小糖粒
+  const colors = ['#f9b7c8', '#ffe09a', '#cdb8ee', '#ffffff', '#ffc9a6'];
+  for (let i = 0; i < 150; i++) {
+    const x = lerp(-420, 1620, dice());
+    const y = lerp(426, 684, dice());
+    const near = lerp(0.6, 1.15, (y - 426) / 258);
+    c.save();
+    c.translate(x, y);
+    c.rotate(dice() * 3);
+    c.scale(near, near);
+    c.fillStyle = 'rgba(110,150,110,.25)';
+    roundBox(c, -6, -0.5, 13, 5.5, 2.7);
+    c.fill();
+    c.fillStyle = colors[Math.floor(dice() * 5)];
+    roundBox(c, -6.5, -2.5, 13, 5, 2.5);
+    c.fill();
+    c.restore();
+  }
+  // 河邊的軟糖石頭
+  const stones = [CANDY.pink, CANDY.butter, CANDY.lilac, CANDY.cream, CANDY.peach];
+  for (let i = 0, x = -430; x < 1640; i++, x += 26 + dice() * 34) {
+    const r = 8 + dice() * 8;
+    ball(c, x, shore(x) + 6, r * 1.25, r, stones[i % 5], 0.6);
+  }
+  // 兩邊的糖果圍籬，提醒走到底了
+  for (const side of [0, 1]) {
+    const shift = (WORLD.w - SHAPE.wide) / 2;
+    const at = x => (side ? WORLD.w - x : x) - shift;
+    lollipop(c, at(-24), 466, 0.95, side ? CANDY.lilac : CANDY.rose);
+    macaron(c, at(-52), 520, 0.85, side ? CANDY.pink : CANDY.butter);
+    gumdrop(c, at(-8), 560, 0.8, side ? CANDY.butter : CANDY.lilac);
+    lollipop(c, at(-60), 612, 1.05, side ? CANDY.mint : CANDY.peach);
+    macaron(c, at(-26), 668, 0.95, side ? CANDY.lilac : CANDY.pink);
+    for (const [gx, gy, gs, candy] of [[-120, 500, 1, CANDY.pink], [-150, 610, 1.2, CANDY.mint], [-200, 540, 1.1, CANDY.butter], [-250, 640, 1.3, CANDY.lilac], [-310, 560, 1.2, CANDY.peach], [-380, 650, 1.3, CANDY.pink]]) {
+      gumdrop(c, at(gx), gy, gs, candy);
+    }
+    cottonTree(c, at(-190), 480, 1, CANDY.lilac);
+    cottonTree(c, at(-330), 500, 1.1, CANDY.pink);
+  }
+}
+
+/* ============================================================
+   9. 每一格畫面
+   ============================================================ */
+const stage = $('stage');
+const pen = stage.getContext('2d');
+const backdrop = document.createElement('canvas');
+const view = { width: 0, height: 0, dpr: 1, scale: 1, left: 0, top: 0, hud: { x: 0, y: 0, u: 1 }, pad: {},
+  touch: !!(window.matchMedia && window.matchMedia('(pointer: coarse)').matches) };
+const HUD = { w: 800, h: 92 };
+
+// 空地變寬或變窄時（例如把手機轉成橫的），所有東西跟著移動
+function setWorldWidth(w) {
+  if (w === WORLD.w) return;
+  const k = w / WORLD.w;
+  WORLD.w = w;
+  FIELD.right = w - FIELD.left;
+  if (!game.items) return;
+  for (const thing of [game.chef, ...game.items, ...game.effects, ...game.bits]) if (thing.x !== undefined) thing.x *= k;
+  game.chef.x = clamp(game.chef.x, FIELD.left, FIELD.right);
+  for (const item of game.items) item.x = clamp(item.x, FIELD.left + 30, FIELD.right - 30);
+  for (const trap of game.traps) {
+    if (trap === game.chef.trap) trap.x = game.chef.x;
+    else placeTrap(trap);
+  }
+}
+
+// 決定箭頭按鈕放在哪裡，算出留給遊戲的範圍。
+// 有兩種排法：四個排在下面，或分在左右兩邊。選遊戲畫面比較大的那一種。
+function placePad(width, height) {
+  const whole = { x: 0, w: width, h: height };
+  view.pad = {};
+  $('how-keys').hidden = view.touch;
+  $('how-touch').hidden = !view.touch;
+  $('pad').hidden = !view.touch || game.state !== 'play';
+  if (!view.touch) return whole;
+  const fit = area => Math.min(area.w / WORLD.w, area.h / WORLD.h);
+  const low = clamp((width - 62) / 4, 48, 104);
+  const below = { x: 0, w: width, h: height - low - 30 };
+  const side = clamp(height * 0.19, 54, 96);
+  const sides = { x: side + 24, w: width - 3 * side - 58, h: height };
+  const useSides = fit(sides) > fit(below);
+  const size = useSides ? side : low;
+  if (useSides) {
+    const x = width - 2 * size - 24;
+    view.pad = {
+      up: { x: 12, y: height * 0.62 - size - 6 }, down: { x: 12, y: height * 0.62 + 6 },
+      left: { x, y: height * 0.68 - size / 2 }, right: { x: x + size + 12, y: height * 0.68 - size / 2 }
+    };
+  } else {
+    // 平板很寬，按鈕靠近兩邊，拇指才按得到
+    const y = height - size - 18, edge = Math.min(16, (width - 4 * size) / 5);
+    view.pad = {
+      left: { x: edge, y }, right: { x: edge + size + 10, y },
+      up: { x: width - edge - 2 * size - 10, y }, down: { x: width - edge - size, y }
+    };
+  }
+  for (const name of WAYS) {
+    const b = view.pad[name];
+    b.size = size;
+    Object.assign($('pad-' + name).style, { left: b.x + 'px', top: b.y + 'px', width: size + 'px', height: size + 'px' });
+  }
+  return useSides ? sides : below;
+}
+
+function resize() {
+  const width = Math.max(200, window.innerWidth || 0);
+  const height = Math.max(200, window.innerHeight || 0);
+  const dpr = clamp(window.devicePixelRatio || 1, 1, 2);
+  view.width = width;
+  view.height = height;
+  view.dpr = dpr;
+  setWorldWidth(width < height * 0.9 ? SHAPE.tall : SHAPE.wide);
+  const area = placePad(width, height);
+  view.scale = Math.min(area.w / WORLD.w, area.h / WORLD.h);
+  view.left = -(area.x + (area.w - WORLD.w * view.scale) / 2) / view.scale;
+  view.top = WORLD.h - area.h / view.scale;       // 地面貼著下面
+  stage.width = backdrop.width = Math.round(width * dpr);
+  stage.height = backdrop.height = Math.round(height * dpr);
+
+  // 收集欄放在上面中間，不擋到右上角的聲音按鈕
+  // 直的手機很窄，收集欄就放到聲音按鈕下面，字才夠大
+  const narrow = width < 560 && height > width;
+  const room = narrow ? width - 24 : width - 24 - 64;
+  const u = Math.min(room / HUD.w, Math.max(0.62, Math.min(1.35, height / 700)));
+  const x = narrow ? 12 : Math.min((width - HUD.w * u) / 2, width - 76 - HUD.w * u);
+  view.hud = { x: Math.max(12, x), y: narrow ? 74 : 10, u };
+
+  const c = backdrop.getContext('2d');
+  toWorld(c);
+  // 背景是照寬的畫面畫的，窄的畫面就露出中間那一段
+  const shift = (WORLD.w - SHAPE.wide) / 2;
+  c.translate(shift, 0);
+  drawBackground(c, { left: view.left - shift, top: view.top, right: view.left - shift + width / view.scale, bottom: view.top + height / view.scale });
+  drawPictures();
+}
+function toWorld(c) {
+  const k = view.scale * view.dpr;
+  c.setTransform(k, 0, 0, k, -view.left * k, -view.top * k);
+}
+// 收集欄裡的位置，換算成世界裡的位置
+function hudPoint(x, y) {
+  const h = view.hud;
+  return { x: (h.x + x * h.u) / view.scale + view.left, y: (h.y + y * h.u) / view.scale + view.top };
+}
+
+function render() {
+  const c = pen;
+  c.setTransform(1, 0, 0, 1, 0, 0);
+  c.globalAlpha = 1;
+  c.drawImage(backdrop, 0, 0);
+  toWorld(c);
+  drawRiverGlints(c);
+
+  for (const fx of game.effects) {
+    if (fx.type === 'close') drawTrap(c, fx.x, fx.y, 1 - easeInOut(fx.t / fx.life));
+  }
+  for (const trap of game.traps) drawTrap(c, trap.x, trap.y, easeBack(trap.age / 0.6));
+  if (game.state !== 'start') {
+    for (const item of game.items) drawLanding(c, item);
+    drawChefInGame(c);
+    for (const item of game.items) drawFalling(c, item);
+    for (const fx of game.effects) drawEffect(c, fx);
+    drawBits(c);
+    drawCountdown(c);
+    drawHud(c);
+  }
+}
+
+function drawRiverGlints(c) {
+  c.lineCap = 'round';
+  for (let i = 0; i < 14; i++) {
+    const t = ((game.clock || 0) * 0.05 + i / 14) % 1;
+    const x = lerp(-300, 1500, t);
+    const y = 363 + (i * 7) % 24;
+    c.globalAlpha = 0.75 * Math.sin(t * Math.PI);
+    c.strokeStyle = '#fff6d8';
+    c.lineWidth = 3.5;
+    c.beginPath();
+    c.moveTo(x, y);
+    c.quadraticCurveTo(x + 13, y - 4, x + 27, y);
+    c.stroke();
+  }
+  c.globalAlpha = 1;
+}
+
+// 地上的影子，告訴孩子食材會掉在哪裡
+function drawLanding(c, item) {
+  const near = clamp(1 - (item.landY - 26 - item.y) / 560, 0, 1);
+  const fade = clamp((RULES.restTime - item.rest) / 0.35, 0, 1);
+  c.globalAlpha = fade;
+  softShadow(c, item.x, item.landY + 2, lerp(26, 48, near), lerp(10, 18, near), lerp(0.28, 0.6, near));
+  c.globalAlpha = 1;
+}
+function drawFalling(c, item) {
+  const fade = clamp((RULES.restTime - item.rest) / 0.35, 0, 1);
+  const pop = easeBack(item.age / 0.35);
+  c.save();
+  c.translate(item.x, item.y);
+  c.globalAlpha = fade;
+  if (item.landed) {
+    const squash = Math.max(0, 1 - item.rest / 0.35) * Math.sin(item.rest * 26) * 0.16;
+    c.translate(0, 18);
+    c.scale(1 + squash, 1 - squash);
+    c.translate(0, -18);
+  } else {
+    c.rotate(Math.sin(item.age * 2.4 + item.spin) * 0.16);
+  }
+  drawItem(c, item.kind, 0, 0, pop, true);
+  c.restore();
+}
+
+function drawChefInGame(c) {
+  const chef = game.chef;
+  const clock = game.clock || 0;
+  const trapped = chef.frozen > 0;
+  const x = chef.x + chef.slideX;
+  const y = chef.y + chef.slideY;
+  const cheering = game.state === 'won';
+  const pose = {
+    faceX: cheering || trapped ? 0 : chef.faceX,
+    faceY: cheering || trapped ? 1 : chef.faceY,
+    moving: chef.moving && !trapped && game.state === 'play',
+    step: chef.walk,
+    breath: clock * 2.6,
+    blink: clock % 3.4 < 0.13,
+    mood: trapped ? 'oops' : cheering || chef.happy > 0 ? 'happy' : 'smile',
+    arms: cheering || trapped ? 'up' : 'down'
+  };
+  if (trapped) {
+    // 掉進洞裡一點點，洞口前面會擋住腳
+    const sink = easeOut((RULES.freezeTime - chef.frozen) / 0.25) * 48;
+    c.save();
+    c.beginPath();
+    c.moveTo(x - 200, y - 400);
+    c.lineTo(x + 200, y - 400);
+    c.lineTo(x + 200, y);
+    c.lineTo(x + TRAP.rx - 4, y);
+    c.ellipse(x, y + 1, TRAP.rx - 4, TRAP.ry - 4, 0, 0, Math.PI);
+    c.lineTo(x - 200, y);
+    c.closePath();
+    c.clip();
+    drawChef(c, x, y + sink, 1, pose);
+    c.restore();
+    return;
+  }
+  let lift = chef.hop > 0 ? Math.sin((1 - chef.hop / 0.35) * Math.PI) * 26 : 0;
+  if (cheering) lift = Math.abs(Math.sin(clock * 6)) * 22;
+  softShadow(c, x, y - 1, 50 - lift * 0.5, 16 - lift * 0.15, 0.55);
+  drawChef(c, x, y - lift, 1, pose);
+}
+
+function drawCountdown(c) {
+  const number = countdownNumber();
+  if (!number) return;
+  const part = 1 - (game.chef.frozen - Math.floor(game.chef.frozen - 1e-6));
+  const size = lerp(1.25, 1, easeOut(part * 4));
+  c.save();
+  c.translate(clamp(game.chef.x, 60, WORLD.w - 60), game.chef.y - 190);
+  c.scale(size, size);
+  softShadow(c, 0, 6, 56, 52, 0.35);
+  c.fillStyle = '#ffffff';
+  c.beginPath();
+  c.moveTo(-13, 34);
+  c.lineTo(0, 56);
+  c.lineTo(13, 34);
+  c.closePath();
+  c.fill();
+  oval(c, 0, 0, 43, 43);
+  c.fill();
+  ball(c, 0, 0, 37, 37, ['#fff3f6', '#ffd3de', '#f7a5bc'], 0.8);
+  drawText(c, String(number), 0, 2, 58, '#8e1f4b', 'center');
+  c.restore();
+}
+
+function drawEffect(c, fx) {
+  if (fx.type === 'fly') {
+    const t = easeInOut(fx.t / fx.life);
+    const to = hudPoint(fx.kind === 'sponge' ? 52 : 206, 46);
+    drawItem(c, fx.kind, lerp(fx.x, to.x, t), lerp(fx.y, to.y, t) - Math.sin(t * Math.PI) * 40, lerp(1, 0.6, t), true);
+  } else if (fx.type === 'merge') {
+    const at = mergePoint();
+    if (fx.t < 0.6) {
+      // 兩樣食材靠在一起
+      const t = easeInOut(fx.t / 0.6);
+      const gap = lerp(74, 4, t);
+      const up = Math.sin(t * Math.PI) * -20;
+      drawSponge(c, at.x - gap, at.y + up, 1, true);
+      drawStrawberry(c, at.x + gap, at.y + up, 1, true);
+    } else {
+      const grow = easeBack((fx.t - 0.6) / 0.3);
+      const t = easeInOut((fx.t - 1.05) / 0.5);
+      const to = hudPoint(400 + (fx.number - 1) * 74, 50);
+      const glow = clamp(1 - (fx.t - 0.6) / 0.5, 0, 1);
+      if (glow > 0) {
+        c.fillStyle = gradient(c, 'round', [at.x, at.y, 5, at.x, at.y, 110], [[0, 'rgba(255,255,235,' + 0.95 * glow + ')'], [1, 'rgba(255,240,200,0)']]);
+        oval(c, at.x, at.y, 110, 110);
+        c.fill();
+      }
+      drawCake(c, lerp(at.x, to.x, t), lerp(at.y, to.y, t), grow * lerp(1.35, 0.62, t), true);
+    }
+  }
+}
+function drawBits(c) {
+  for (const bit of game.bits) {
+    c.save();
+    c.globalAlpha = clamp(bit.life / bit.full * 2, 0, 1);
+    c.translate(bit.x, bit.y);
+    c.rotate(bit.turn);
+    c.fillStyle = bit.color;
+    roundBox(c, -bit.size, -bit.size * 0.4, bit.size * 2, bit.size * 0.8, bit.size * 0.4);
+    c.fill();
+    c.restore();
+  }
+}
+
+function drawText(c, text, x, y, size, color, align) {
+  c.font = '900 ' + size + 'px ' + FONT;
+  c.textAlign = align || 'left';
+  c.textBaseline = 'middle';
+  c.fillStyle = color;
+  c.fillText(text, x, y);
+}
+
+/* ---------- 收集欄和剩餘時間 ---------- */
+function drawHud(c) {
+  const h = view.hud;
+  const k = h.u * view.dpr;
+  c.setTransform(k, 0, 0, k, h.x * view.dpr, h.y * view.dpr);
+  const box = (x, w) => {
+    c.fillStyle = 'rgba(150,70,105,.22)';
+    roundBox(c, x, 6, w, HUD.h - 2, 40);
+    c.fill();
+    c.fillStyle = '#f5a9be';
+    roundBox(c, x, 3, w, HUD.h - 3, 40);
+    c.fill();
+    c.fillStyle = '#ffc9d7';
+    roundBox(c, x, 0, w, HUD.h - 6, 40);
+    c.fill();
+    c.fillStyle = gradient(c, 'line', [0, 6, 0, HUD.h - 12], [[0, '#ffffff'], [1, '#fff3ec']]);
+    roundBox(c, x + 6, 6, w - 12, HUD.h - 18, 34);
+    c.fill();
+  };
+  box(0, 590);
+  const pulse = name => 1 + Math.sin(game.bump[name] * Math.PI) * 0.22;
+  const mid = 43;
+  // 食材
+  for (const [kind, x] of [['sponge', 52], ['strawberry', 206]]) {
+    const have = game.shown[kind];
+    c.globalAlpha = have ? 1 : 0.42;
+    drawItem(c, kind, x, mid, 0.66 * pulse(kind));
+    c.globalAlpha = 1;
+    drawText(c, '×' + have, x + 33, mid + 2, 36, have ? '#5b2f45' : '#8d6377');
+  }
+  drawText(c, '+', 155, mid, 38, '#c23b68', 'center');
+  // 箭頭：合成
+  c.strokeStyle = '#c23b68';
+  c.lineWidth = 6;
+  c.lineCap = 'round';
+  c.lineJoin = 'round';
+  c.beginPath();
+  c.moveTo(314, mid);
+  c.lineTo(338, mid);
+  c.moveTo(330, mid - 9);
+  c.lineTo(340, mid);
+  c.lineTo(330, mid + 9);
+  c.stroke();
+  // 三個草莓蛋糕的位置
+  for (let i = 0; i < RULES.cakesToWin; i++) {
+    const x = 400 + i * 74;
+    c.fillStyle = i < game.shown.cakes ? '#ffe3a6' : '#f7dfe4';
+    oval(c, x, mid, 33, 33);
+    c.fill();
+    c.globalAlpha = i < game.shown.cakes ? 1 : 0.24;
+    const last = i === game.shown.cakes - 1;
+    drawCake(c, x, mid + 9, 0.6 * (last ? pulse('cakes') : 1));
+    c.globalAlpha = 1;
+  }
+  // 剩餘時間
+  const hurry = game.timeLeft <= 10;
+  box(604, HUD.w - 604);
+  drawClock(c, 650, mid, hurry);
+  c.save();
+  c.translate(712, mid + 2);
+  c.scale(pulse('time'), pulse('time'));
+  drawText(c, String(Math.ceil(game.timeLeft - 1e-6)), 0, 0, 44, hurry ? '#c4204f' : '#5b2f45', 'center');
+  c.restore();
+  drawText(c, '秒', 744, mid + 3, 28, '#7d4d62');
+}
+function drawClock(c, x, y, hurry) {
+  ball(c, x - 16, y - 21, 7, 6, CANDY.rose, 0);
+  ball(c, x + 16, y - 21, 7, 6, CANDY.rose, 0);
+  ball(c, x, y, 26, 26, hurry ? CANDY.rose : CANDY.pink, 0);
+  c.fillStyle = '#fffdf8';
+  oval(c, x, y, 19, 19);
+  c.fill();
+  const turn = (1 - game.timeLeft / RULES.timeLimit) * TAU - Math.PI / 2;
+  c.strokeStyle = '#8e2f55';
+  c.lineWidth = 4.5;
+  c.lineCap = 'round';
+  c.beginPath();
+  c.moveTo(x, y);
+  c.lineTo(x + Math.cos(turn) * 12, y + Math.sin(turn) * 12);
+  c.stroke();
+  c.fillStyle = '#8e2f55';
+  oval(c, x, y, 3.4, 3.4);
+  c.fill();
+}
+
+/* ============================================================
+   10. 開始和結束畫面裡的插圖
+   ============================================================ */
+const PICTURES = {
+  hello(c) {
+    softShadow(c, 125, 308, 92, 18, 0.4);
+    drawChef(c, 125, 306, 1.42, { faceY: 1, mood: 'happy', arms: 'up', breath: 0.4 });
+    drawSponge(c, 38, 42, 0.72);
+    drawStrawberry(c, 212, 44, 0.74);
+  },
+  keys(c) {
+    const cap = (x, y, turn) => {
+      c.fillStyle = '#d98aa6';
+      roundBox(c, x - 20, y - 15, 40, 37, 10);
+      c.fill();
+      c.fillStyle = gradient(c, 'line', [0, y - 18, 0, y + 16], [[0, '#fff6f8'], [1, '#ffcbd9']]);
+      roundBox(c, x - 20, y - 19, 40, 36, 10);
+      c.fill();
+      c.save();
+      c.translate(x, y - 1);
+      c.rotate(turn);
+      c.fillStyle = '#8e2f55';
+      c.beginPath();
+      c.moveTo(0, -9);
+      c.lineTo(10, 7);
+      c.lineTo(-10, 7);
+      c.closePath();
+      c.fill();
+      c.restore();
+    };
+    cap(105, 25, 0);
+    cap(61, 68, -Math.PI / 2);
+    cap(105, 68, Math.PI);
+    cap(149, 68, Math.PI / 2);
+  },
+  recipe(c) {
+    drawSponge(c, 32, 50, 0.7);
+    drawText(c, '+', 69, 49, 30, '#c23b68', 'center');
+    drawStrawberry(c, 101, 50, 0.72);
+    drawText(c, '=', 134, 49, 30, '#c23b68', 'center');
+    drawCake(c, 174, 59, 0.78);
+  },
+  goal(c) {
+    drawCake(c, 40, 58, 0.72);
+    drawCake(c, 105, 58, 0.72);
+    drawCake(c, 170, 58, 0.72);
+  },
+  trap(c) {
+    c.fillStyle = gradient(c, 'line', [0, 14, 0, 86], [[0, '#e9f8de'], [1, '#bfe2bd']]);
+    roundBox(c, 12, 12, 186, 74, 30);
+    c.fill();
+    drawTrap(c, 105, 48, 0.95);
+  },
+  win(c) {
+    softShadow(c, 300, 262, 220, 20, 0.35);
+    drawCake(c, 118, 212, 1.45);
+    drawCake(c, 482, 212, 1.45);
+    drawCake(c, 208, 230, 1.2);
+    drawChef(c, 312, 262, 1.28, { faceY: 1, mood: 'happy', arms: 'up', breath: 0.4 });
+    const dice = makeSeeded(23);
+    for (let i = 0; i < 34; i++) {
+      c.save();
+      const x = 20 + dice() * 440;       // 中間空下來，不蓋到小廚師
+      c.translate(x < 215 ? x : x + 160, 8 + dice() * 100);
+      c.rotate(dice() * 3);
+      c.fillStyle = ['#f79ab3', '#ffd978', '#a9dcb0', '#c5a9ea'][i % 4];
+      roundBox(c, -8, -3, 16, 6, 3);
+      c.fill();
+      c.restore();
+    }
+  },
+  lose(c) {
+    softShadow(c, 300, 262, 200, 18, 0.35);
+    drawSponge(c, 150, 226, 1.15);
+    drawChef(c, 300, 262, 1.28, { faceY: 1, mood: 'smile', arms: 'down', breath: 0.4 });
+    drawStrawberry(c, 450, 218, 1.15);
+  }
+};
+function drawPictures() {
+  for (const canvas of document.querySelectorAll('canvas[data-art]')) {
+    const w = Number(canvas.dataset.w);
+    const h = Number(canvas.dataset.h);
+    canvas.width = w * 3;
+    canvas.height = h * 3;
+    const c = canvas.getContext('2d');
+    c.setTransform(3, 0, 0, 3, 0, 0);
+    PICTURES[canvas.dataset.art](c);
+  }
+}
+
+/* ============================================================
+   11. 開動
+   ============================================================ */
+let lastTime = null;
+let leftover = 0;
+
+function frame(now) {
+  requestAnimationFrame(frame);
+  if (document.hidden) { lastTime = null; return; }
+  if (lastTime === null) { lastTime = now; leftover = 0; }
+  leftover += clamp((now - lastTime) / 1000, 0, 0.25);
+  lastTime = now;
+  while (leftover >= STEP) {
+    update(STEP);
+    leftover -= STEP;
+  }
+  render();
+}
+
+resize();
+resetGame();
+window.addEventListener('resize', resize);
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>
