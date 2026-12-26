@@ -9,7 +9,7 @@ HB.markRead = id => { read[id] = 1; try { localStorage.setItem('hb-read', JSON.s
 const starSVG = () => (A.mode = '', `<svg viewBox="-60 -60 120 120">${A.wrap(() => S.star(0, 2, 44, '#ffd34d') + A.E(-10, 2, 4, 6, '#5a3b00') + A.E(10, 2, 4, 6, '#5a3b00') + A.L('M-7,12Q0,18 7,12', '#5a3b00', 3.4))}</svg>`);
 const load = b => new Promise(r => { const s = document.createElement('script'); s.src = `js/books/${b.f}.js?v=${b.v}`; s.onload = () => r(1); s.onerror = () => r(0); document.head.appendChild(s); });
 const vars = b => `--c:${b.color};--tc:${b.tc || '#fff'};--ts:${b.ts || '#0006'}`;
-const drawCover = (b, cv, w) => { A.seed(77); A.mode = b.style || ''; const art = A.wrap(b.cover); A.mode = ''; return HB.raster(art, cv, Math.round(w), Math.round(w * 1.25), 1200, 1500); };
+const drawCover = (b, cv, w) => { A.seed(77); A.mode = b.style || ''; A.tall = 1; const art = A.wrap(b.cover); A.mode = ''; A.tall = 0; return HB.raster(art, cv, Math.round(w), Math.round(w * 1.25), 1200, 1500); };
 const title = b => `<span class="ttl">${b.title.replace('|', '<br>')}</span>`;
 const covers = {};
 const layout = () => {
