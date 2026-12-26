@@ -108,7 +108,7 @@ const KINDS = {
   squirrel: { ear: 'trib', muzzle: 1, tail: 'squirrel' }, kid: { ear: 'kid', muzzle: 0, tail: 0 }, deer: { ear: 'side', muzzle: 2, tail: 'nub' }, raccoon: { ear: 'round', muzzle: 1, tail: 'ring' }
 };
 A.critter = (o = {}) => {
-  const k = KINDS[o.kind || 'cat'], K = o.kind || 'cat', c = o.c || '#f2a45c', belly = o.belly || lt(c, .72), c2 = o.c2 || dk(c, .22);
+  const k = o.tail === 0 ? Object.assign({}, KINDS[o.kind || 'cat'], { tail: 0 }) : KINDS[o.kind || 'cat'], K = o.kind || 'cat', c = o.c || '#f2a45c', belly = o.belly || lt(c, .72), c2 = o.c2 || dk(c, .22);
   const look = o.look || [0, 0], fx = look[0] * 16, fy = look[1] * 9, hy = o.headY || 0, tilt = o.tilt || 0;
   const pink = '#f6a5a0', out = [];
   const sit = o.pose === 'sit', walk = o.pose === 'walk', H = -268 + hy;
