@@ -48,12 +48,12 @@ button:focus-visible{outline:4px solid #6ec6ff;outline-offset:3px}
 #bar{flex:none;display:flex;align-items:stretch;gap:10px;width:100%;height:var(--tb);padding:8px calc(12px + env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom)) calc(12px + env(safe-area-inset-left));background:var(--paper);box-shadow:0 -4px 14px #2c1c5222;position:relative;z-index:4}
 #mid{flex:1;min-width:0;display:flex;flex-direction:column}
 #text{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;cursor:pointer;overflow:hidden}
-#text p{margin:0;text-align:center;font-size:clamp(23px,min(3.500vw,5.200vh),44px);line-height:1.550;max-width:100%}
+#text p{margin:0;text-align:center;text-wrap:balance;font-size:clamp(23px,min(3.500vw,5.200vh),44px);line-height:1.550;max-width:100%}
 .nb{display:inline-flex;white-space:nowrap}
 .ch{display:inline-flex;align-items:center;transition:color .12s,transform .2s;margin:0 .03em;color:#7b6450}
 .ch b{font-weight:400}.ch.on{color:#3b2414}
 .ch.p{margin-left:-.12em}
-.zy{position:relative;display:inline-flex;flex-direction:column;align-items:center;justify-content:center;font-size:.315em;line-height:1.040;width:1.750em;padding-right:.55em;margin-left:.1em;color:#a0653a}
+.zy{position:relative;display:inline-flex;flex-direction:column;align-items:center;justify-content:center;font-size:.34em;line-height:1.030;width:1.700em;padding-right:.55em;margin-left:.1em;color:#a0653a}
 .zy i{font-style:normal}.zy em{position:absolute;right:-.02em;top:50%;transform:translateY(-15%);font-style:normal;font-size:1.200em}
 .zy .nt{line-height:.6;font-weight:700}
 body.nozy .zy{display:none}body.nozy .ch{margin:0 .02em}
@@ -94,7 +94,7 @@ body.nozy .zy{display:none}body.nozy .ch{margin:0 .02em}
 #modal>div{width:min(620px,100%);max-height:100%;overflow:auto;padding:24px 28px;border-radius:30px;background:#fffaf0;font-size:18px;line-height:1.75;user-select:text;-webkit-user-select:text}
 #modal h3{margin:0 0 6px;font-weight:400;font-size:26px}#modal h4{margin:14px 0 2px;font-weight:400;font-size:19px;color:#c4622d}#modal ul{margin:0;padding-left:1.2em}#modal .pill{background:var(--leaf);color:#fff;margin-top:16px}
 /* 角色的小動作 */
-.in *{transform-box:fill-box}
+.breathe,.head,.tail,.blink,.ear0,.ear1,.mouth,.leg0,.leg1,.float,.sway,.swing,.spin,.jig,.glowp{transform-box:fill-box}
 .actor{cursor:pointer}
 .breathe{transform-origin:50% 100%;animation:br 3.400s ease-in-out var(--d,0s) infinite}@keyframes br{50%{transform:scale(1.014,1.022)}}
 .head{transform-origin:50% 90%;animation:hd 4.600s ease-in-out var(--d,0s) infinite}@keyframes hd{50%{transform:translateY(2px) rotate(.8deg)}}
@@ -104,7 +104,7 @@ body.nozy .zy{display:none}body.nozy .ch{margin:0 .02em}
 .mouth{transform-origin:50% 0}.talk .mouth{animation:tk .26s ease-in-out infinite}@keyframes tk{50%{transform:scaleY(.35)}}
 .walking .in{animation:wk .44s ease-in-out infinite}@keyframes wk{0%,100%{transform:translateY(0) rotate(-1.500deg)}25%{transform:translateY(-11px)}50%{transform:translateY(0) rotate(1.500deg)}75%{transform:translateY(-11px)}}
 .walking .leg0{animation:lg .44s ease-in-out infinite}.walking .leg1{animation:lg .44s ease-in-out -.22s infinite}@keyframes lg{0%,100%{transform:translate(9px,0)}50%{transform:translate(-9px,-13px)}}
-.in>.breathe,.walking .in{transform-box:fill-box;transform-origin:50% 100%}
+.walking .in{transform-box:fill-box;transform-origin:50% 100%}
 .float{animation:fl 4s ease-in-out var(--d,0s) infinite}@keyframes fl{50%{transform:translateY(-14px)}}
 .sway{transform-origin:50% 100%;animation:sw 4s ease-in-out var(--d,0s) infinite}@keyframes sw{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
 .swing{transform-origin:50% 0;animation:sw 3s ease-in-out var(--d,0s) infinite}

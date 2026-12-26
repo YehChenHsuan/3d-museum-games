@@ -48,14 +48,14 @@ HB.book({
       actor('bed', 860, 860, 1, A.shadow(0, 0, 470, 34) + box(-430, -330, 60, 340, 26, '#b87446') + box(370, -210, 60, 220, 26, '#b87446') + solid('M-380,-150Q-380,-190 -330,-190H330Q380,-190 380,-150V-110H-380Z', '#fff6e6') + A.oval(-250, -210, 130, 52, '#ffffff', { k: .6 })) +
       put('mochi', 640, 860, .98, { uniform: 0, mood: 'closed', noShadow: 1, tilt: -10 }) + actor('quilt', 900, 860, 1, solid('M-330,-150C-300,-250 -120,-240 0,-230C160,-222 330,-236 372,-160L384,-60Q200,-20 0,-34T-356,-50Z', '#6e8fe0', { inner: [0, 1, 2, 3, 4, 5, 6, 7].map(i => P(S.starPath(-270 + i * 90, -110 - (i % 2) * 60, 24), '#ffe28a')).join('') }), 'data-fx="snore"') + actor('board', 860, 860, 1, box(-410, -96, 820, 92, 24, '#c98552'), 'data-fx="knock"'),
     async run(a) {
-      a.set('mochi', { x: 610, y: 890 }); let ring = true; const stop = a.loop(t => { if (ring) a.set('clock', { r: Math.sin(t / 28) * 7 }); });
+      a.set('mochi', { x: 610, y: 852 }); let ring = true; const stop = a.loop(t => { if (ring) a.set('clock', { r: Math.sin(t / 28) * 7 }); });
       await a.say('天還沒亮，小貓郵差麻糬睡得好香。'); a.sfx('snore'); await a.wait(500);
       a.sfx('alarm'); a.ask('鈴鈴鈴！鬧鐘響了，幫他按一下。'); await a.tap('clock'); ring = false; stop(); a.set('clock', { r: 0 }); a.sfx('ding');
       a.to('quilt', { x: 1010 }, 600); a.face('mochi', { mood: 'sleepy', tilt: 0 }); a.sfx('yawn'); await a.to('mochi', { y: 850 }, 600, 'back'); await a.wait(600);
       a.face('mochi', { mood: 'happy', arms: [[-130, -240], [130, -240]] }); a.hop('mochi', 36); await a.say('「早安！今天也要去送信囉。」', 'mochi');
     } },
   { /* 2 穿襪子、穿鞋子、出門 */
-    bg: () => bedroom(1) + g('translate(170,238)', B(-24, -24, 268, 500, 30, '#8a5a3c', { opacity: .5 })) + S.vignette(.35) + S.paper(.4),
+    bg: () => bedroom(1) + g('translate(170,238)', B(-24, -24, 268, 500, 30, '#7a4a30') + `<g ${A.clip(B(0, 0, 220, 470, 20))}>` + B(0, 0, 220, 300, 0, lg(['#8fc6ef', '#ffe9c4'])) + S.cloud(120, 90, .5) + P('M0,280Q110,230 220,280V470H0Z', '#8cc56a') + P('M80,470Q130,380 96,280H124Q190,390 170,470Z', '#e9cfa4') + '</g>') + S.vignette(.35) + S.paper(.4),
     act: () => actor('door', 170, 238, 1, door(), 'data-fx="knock"') + put('mochi', 800, 880, 1.2, { mood: 'happy' }),
     async run(a) {
       await a.say('麻糬戴好帽子，背上信包。'); a.ask('出門以前，要先做什麼？再做什麼？排排看。');
@@ -66,9 +66,9 @@ HB.book({
     } },
   { /* 3 送信 */
     bg: () => town() + S.fgLeaves(1, '#5f9a4a', .8) + S.vignette(.25) + S.paper(.4),
-    act: () => actor('bxF', 480, 800, .95, mailbox('#5b8fd0', icons.fish()), 'data-fx="knock"') + actor('bxC', 1000, 800, .95, mailbox('#ef8a4c', icons.carrot()), 'data-fx="knock"') + actor('bxA', 1500, 800, .95, mailbox('#6fae4a', icons.acorn()), 'data-fx="knock"') + put('cat', 270, 770, .55, {}) + put('rabbit', 800, 756, .55, {}) + put('squirrel', 1330, 770, .55, {}) + put('mochi', -200, 940, .85, { shoe: 1, sock: 1 }) + actor('l1', 560, 910, 1.1, letter('#ef8a4c', icons.carrot())) + actor('l2', 760, 925, 1.1, letter('#6fae4a', icons.acorn())) + actor('l3', 960, 910, 1.1, letter('#5b8fd0', icons.fish())),
+    act: () => actor('bxF', 480, 800, .95, mailbox('#5b8fd0', icons.fish()), 'data-fx="knock"') + actor('bxC', 1000, 800, .95, mailbox('#ef8a4c', icons.carrot()), 'data-fx="knock"') + actor('bxA', 1500, 800, .95, mailbox('#6fae4a', icons.acorn()), 'data-fx="knock"') + put('cat', 270, 770, .55, {}) + put('rabbit', 800, 756, .55, {}) + put('squirrel', 1330, 770, .55, {}) + put('mochi', -200, 960, .78, { shoe: 1, sock: 1 }) + actor('l1', 880, 915, 1.1, letter('#ef8a4c', icons.carrot())) + actor('l2', 1070, 925, 1.1, letter('#6fae4a', icons.acorn())) + actor('l3', 1260, 915, 1.1, letter('#5b8fd0', icons.fish())),
     async run(a) {
-      for (const n of ['cat', 'rabbit', 'squirrel']) a.set(n, { o: 0 }); for (const n of ['l1', 'l2', 'l3']) a.set(n, { o: 0 }); a.say('街上靜悄悄，麻糬來送信了。'); await a.walk('mochi', 330, 950, 1700); for (const n of ['l1', 'l2', 'l3']) { a.sfx('pop'); await a.show(n, 260); } await a.wait(900);
+      for (const n of ['cat', 'rabbit', 'squirrel']) a.set(n, { o: 0 }); for (const n of ['l1', 'l2', 'l3']) a.set(n, { o: 0 }); a.say('街上靜悄悄，麻糬來送信了。'); await a.walk('mochi', 650, 965, 2000); for (const n of ['l1', 'l2', 'l3']) { a.sfx('pop'); await a.show(n, 260); } await a.wait(900);
       a.ask('看看信上的圖，要送到哪一個信箱？'); const who = { bxF: 'cat', bxC: 'rabbit', bxA: 'squirrel' };
       await a.drag({ l1: 'bxC', l2: 'bxA', l3: 'bxF' }, { place: () => ({ s: .3 }), on: async (n, t) => { a.hide(n, 150); a.hop(t, 20, 260); const w = who[t]; a.set(w, { o: 1, s: .2 }); a.face(w, { mood: 'happy', mouth: 'open', arms: [[-120, -210], [104, -84]] }); a.fxs(t, -150, 'heart', 8); await a.to(w, { s: .62, y: a.s(w).y + 18 }, 420, 'back'); } });
       a.face('mochi', { mood: 'happy' }); await a.wait(400); await a.say('送到了！大家都好開心。');
