@@ -34,6 +34,8 @@ const bellT = (m, at = 0, v = .16, d = .9) => { tone(N(m), d, { at, v }); tone(N
 const FX = {
   tap: () => tone(620, .12, { to: 880, v: .16 }), pop: () => { tone(300, .11, { to: 1100, v: .26 }); }, boing: () => { tone(170, .45, { to: 420, type: 'triangle', v: .28, vib: 18 }); },
   ding: () => bellT(84), good: () => [76, 79, 84].forEach((m, i) => bellT(m, i * .09)), win: () => [72, 76, 79, 84, 88, 91].forEach((m, i) => bellT(m, i * .1, .17, 1.2)),
+  sparkle: () => [91, 98, 95, 103].forEach((m, i) => bellT(m, i * .07, .07, .5)), steam: () => noise(.9, { f: 2600, to: 900, v: .2, a: .05, q: .5 }), dig: () => [0, .18].forEach(t => noise(.13, { at: t, f: 500, to: 260, v: .3, q: .7 })),
+  cow: () => tone(150, .95, { type: 'sawtooth', to: 118, v: .24, lp: 620, vib: 5 }), elephant: () => tone(420, .8, { type: 'sawtooth', to: 700, v: .13, lp: 1800, vib: 26 }),
   oops: () => { tone(330, .18, { to: 260, type: 'triangle', v: .2 }); tone(247, .28, { at: .17, to: 190, type: 'triangle', v: .2 }); },
   whoosh: () => noise(.45, { f: 400, to: 2400, v: .22, a: .15 }), swish: () => noise(.22, { f: 1800, to: 700, v: .16, a: .04 }), splash: () => { noise(.6, { f: 1400, to: 300, v: .35, q: .6 }); [0, .08, .15].forEach(t => tone(500 + Math.random() * 500, .09, { at: t, to: 1300, v: .1 })); },
   drop: () => tone(900, .13, { to: 1700, v: .2 }), bubble: () => tone(260 + Math.random() * 260, .16, { to: 900 + Math.random() * 500, v: .2 }), step: () => noise(.07, { f: 320, v: .3, q: .8 }), snow: () => noise(.12, { f: 2600, v: .1, q: .7 }),
