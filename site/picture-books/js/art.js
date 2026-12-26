@@ -138,7 +138,7 @@ A.critter = (o = {}) => {
   const bellyS = E(fx * .5, -78, o.fat ? 78 : 56, 66, rg([[0, lt(belly, .3)], [1, belly]], .4, .3, .8));
   let bodyInner = o.dress ? o.dress : (K === 'kid' ? '' : bellyS) + (o.stripes ? [-150, -112, -74].map(y => P(`M110,${y - 12}Q62,${y - 4} 58,${y + 4}Q80,${y + 10} 112,${y + 14}Z`, c2) + P(`M-110,${y - 12}Q-62,${y - 4} -58,${y + 4}Q-80,${y + 10} -112,${y + 14}Z`, c2)).join('') : '');
   const neck = E(0, -186, 92, 34, '#2c1c52', { opacity: .22 });
-  if (K === 'sheep') { let s = ''; const w = o.wool || '#fff6ea'; for (let r = 0; r < 3; r++) for (let i = 0; i < 15 - r * 4; i++) { const a = i / (15 - r * 4) * 6.283, q = 1 - r * .34; s += A.ball(Math.cos(a) * 92 * q, -104 + Math.sin(a) * 82 * q, 34, w, { k: .55 }); } out.push(`<g class="breathe">${s}</g>`); }
+  if (K === 'sheep' && !o.bare) { let s = ''; const w = o.wool || '#fff6ea'; for (let r = 0; r < 3; r++) for (let i = 0; i < 15 - r * 4; i++) { const a = i / (15 - r * 4) * 6.283, q = 1 - r * .34; s += A.ball(Math.cos(a) * 92 * q, -104 + Math.sin(a) * 82 * q, 34, w, { k: .55 }); } out.push(`<g class="breathe">${s}</g>`); }
   else out.push(`<g class="breathe">${A.solid(bd, o.shirt || c, { inner: bodyInner, over: (['frog', 'kid', 'elephant', 'pig', 'penguin'].includes(K) || o.dress || o.shirt ? '' : A.fur(0, -90, 88, 80, dk(c, .4), 26, 14, .2) + A.fur(0, -90, 88, 80, lt(c, .7), 26, 14, .3, 5)) + neck + (o.bodyOver || '') })}</g>`);
   if (o.wear) out.push(o.wear);
   /* 手 */
@@ -183,7 +183,7 @@ A.critter = (o = {}) => {
   const furS = furry ? A.fur(0, H - 14, 126, 88, dk(c, .4), 46, 15, .2) + A.fur(0, H - 20, 126, 88, lt(c, .6), 46, 15, .3, 31) : '';
   hd.push(A.solid(headD, c, { inner: inn + furS, over: A.mode ? '' : E(-52, H - 70, 60, 26, '#fff', { opacity: .13, transform: `rotate(-24,-52,${H - 70})` }) }));
   if (k.ear === 'flop') for (const s of [-1, 1]) hd.push(g(s < 0 ? '' : 'scale(-1,1)', `<g class="ear${s < 0 ? 0 : 1}">${A.solid(`M-92,${H - 92}C-150,${H - 92} -182,${H - 20} -170,${H + 40}C-162,${H + 74} -122,${H + 70} -112,${H + 30}C-106,${H - 10} -84,${H - 40} -70,${H - 70}Z`, c2, { s: .6 })}</g>`));
-  if (K === 'sheep') { let s = ''; for (const q of [[-92, -62, 36], [92, -62, 36], [-54, -96, 42], [54, -96, 42], [0, -108, 46], [-24, -70, 34], [26, -72, 34]]) s += A.ball(q[0], H + q[1], q[2], o.wool || '#fff6ea', { k: .55 }); hd.push(s); }
+  if (K === 'sheep' && !o.bare) { let s = ''; for (const q of [[-92, -62, 36], [92, -62, 36], [-54, -96, 42], [54, -96, 42], [0, -108, 46], [-24, -70, 34], [26, -72, 34]]) s += A.ball(q[0], H + q[1], q[2], o.wool || '#fff6ea', { k: .55 }); hd.push(s); }
   if (o.hair) hd.push(o.hair);
   /* 五官 */
   const F = [], mood = o.mood || 'open', ex = K === 'frog' ? 68 : K === 'owl' ? 48 : 54, ey = K === 'frog' ? H - 92 : H + (k.muzzle === 'snout' ? -10 : 4), erx = o.eye || (K === 'owl' ? 27 : K === 'frog' ? 22 : 19), ery = erx * 1.28;
