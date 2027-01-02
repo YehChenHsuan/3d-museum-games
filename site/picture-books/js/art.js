@@ -219,6 +219,10 @@ A.critter = (o = {}) => {
   return out.join('');
 };
 A.scarf = (c, hy = 0) => g(`translate(0,${hy})`, A.solid('M44,-176C74,-150 88,-110 80,-74C66,-66 48,-68 40,-74C44,-110 34,-140 18,-160Z', dk(c, .1), { s: .4 }), A.solid('M-92,-190C-60,-160 60,-160 92,-190C104,-172 100,-152 84,-144C40,-126 -40,-126 -84,-144C-100,-152 -104,-172 -92,-190Z', c, { s: .5 }));
+/* 看不見的觸碰範圍、愛心、時鐘 */
+A.hit = (w, h, y = 0, x = 0) => '<g class="hit">' + B(x - w / 2, y - h / 2, w, h, 20, '#fff', { opacity: .01 }) + '</g>';
+A.heart = (c = '#ff7f8f', s = 1) => g(`scale(${s})`, A.solid('M0,60C-90,0 -70,-70 -20,-60Q-4,-56 0,-36Q4,-56 20,-60C70,-70 90,0 0,60Z', c, { s: .6 }));
+A.clock = (r, h, m = 0, o = {}) => { const q = (a, l, w, c) => { const t = (a - 90) * Math.PI / 180; return L(`M0,0L${f1(Math.cos(t) * l)},${f1(Math.sin(t) * l)}`, c, w); }; return A.ball(0, 0, r, o.c || '#e8a84f', { s: Math.min(1, r / 120) }) + C(0, 0, r * .84, '#fffaf0') + Array.from({ length: 12 }, (_, i) => { const t = (i + 1) * Math.PI / 6 - Math.PI / 2, big = (i + 1) % 3 === 0; return o.dots || r < 70 ? C(Math.cos(t) * r * .68, Math.sin(t) * r * .68, r * (big ? .07 : .04), big ? '#e8604f' : '#8a7a90') : `<text x="${f1(Math.cos(t) * r * .66)}" y="${f1(Math.sin(t) * r * .66 + r * .085)}" font-size="${f1(r * .24)}" font-family="Arial,sans-serif" font-weight="700" text-anchor="middle" fill="${big ? '#e8604f' : '#6a5a78'}">${i + 1}</text>`; }).join('') + (o.nohand ? '' : q(h * 30 + m / 2, r * .42, r * .1, '#3a3458') + q(m * 6, r * .6, r * .06, '#5a78c8')) + C(0, 0, r * .08, '#e8604f'); };
 /* 放一個角色到畫面上：可以命名，之後用名字讓它走路、跳、換表情 */
 A.actor = (name, x, y, s, body, extra = '') => `<g id="${name}" class="actor" data-x="${x}" data-y="${y}" data-s="${s}" ${extra} transform="translate(${x},${y}) scale(${s})"><g class="in">${body}</g></g>`;
 })(typeof window !== 'undefined' ? window : globalThis);
